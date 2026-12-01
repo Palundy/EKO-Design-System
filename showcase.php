@@ -889,11 +889,11 @@ echo new ProductCard(
                         <?php printFigure('9.1', 'With a photo and a button, and with the minimum: a name and one way to reach out.', function () {
                             echo new ContactCard(
                                 first: "Jane Doe",
-                                second: "EKO Instruments B.V.",
+                                second: "Example Company",
                                 third: "Sales Engineer",
-                                email: "jane.doe@eko.com",
+                                email: "jane.doe@example.com",
                                 phone: "+31 (0)70 123 4567",
-                                website: "www.eko-instruments.com",
+                                website: "www.example.com",
                                 image: DesignSystem::url("assets/images/user-silhouette-02.svg"),
                                 button: "Contact Jane",
                                 buttonIcon: "envelope-outline"
@@ -908,11 +908,11 @@ echo new ProductCard(
                             'PHP' => '
 echo new ContactCard(
     first: "Jane Doe",
-    second: "EKO Instruments B.V.",
+    second: "Example Company",
     third: "Sales Engineer",
     email: "jane.doe@example.com",
     phone: "+31 (0)70 123 4567",
-    website: "www.eko-instruments.com",
+    website: "www.example.com",
     image: "/assets/images/user-silhouette-02.svg",
     button: "Contact Jane",
     buttonIcon: "envelope-outline"
@@ -927,11 +927,11 @@ echo new ContactCard(
                             'Jinja' => '
 {{ eko.ContactCard(
     first = "Jane Doe",
-    second = "EKO Instruments B.V.",
+    second = "Example Company",
     third = "Sales Engineer",
     email = "jane.doe@example.com",
     phone = "+31 (0)70 123 4567",
-    website = "www.eko-instruments.com",
+    website = "www.example.com",
     image = "/assets/images/user-silhouette-02.svg",
     button = "Contact Jane",
     button_icon = "envelope-outline"
@@ -1515,6 +1515,7 @@ document.addEventListener("icf02-pincode-unlocked", () => location.reload());
                         'System state' => 'An optional last footer line (<code>footerStatus</code>), such as "Developer Mode" or "New Update Available", set off as a small bold label on a light tint.',
                         'Layout' => 'The sidebar sticks to the top and is as tall as the window (<code>--icf02-sidebar-height</code>). Put it in the first column of the page.',
                         'Pincode: pressed' => 'A key sinks in while the mouse holds it, or while its number key on the keyboard is held down.',
+                        'Pincode: auto-submit' => 'With <code>autoSubmit: true</code> the last digit submits the pincode by itself; the submit key and Enter still work.',
                         'Pincode: checking' => 'After Enter, the dots pulse and the keys pause until the app calls <code>unlock()</code> or <code>reject()</code>.',
                         'Pincode: error' => 'The lock and dots shake and turn red, and the message says the pincode was wrong. The next key starts over.',
                         'Pincode: unlocked' => 'The shackle lifts and swings open, a ring pulses out, and the lock, dots and message turn green.',

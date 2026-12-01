@@ -7,6 +7,7 @@
  *   Escape clears them and Enter submits. The keypad key that matches looks pressed while its key is held down.
  *   Typing goes to the pincode that holds the focus, otherwise to the first pincode on screen that is not unlocked,
  *   and never while the focus is in another text field.
+ * - A card with the `data-auto-submit` attribute (`autoSubmit: true` in PHP) submits as soon as its last digit is entered.
  *
  * Checking the pincode is up to the app. When a complete pincode is submitted, the card shows its checking state
  * and fires `icf02-pincode-submit` (it bubbles). The app checks the pincode and answers with `unlock()` or `reject()`:
@@ -172,6 +173,9 @@
                 value = "";
             }
             render();
+
+            // With `data-auto-submit`, the last digit submits the pincode by itself
+            if (/^[0-9]$/.test(key) && value.length === length && root.hasAttribute("data-auto-submit")) submit();
         };
 
 

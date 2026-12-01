@@ -66,6 +66,7 @@ class Pincode(Component):
         logo: str | None = None,
         logo_alt: str = "EKO",
         length: int = 4,
+        auto_submit: bool = False,
         message: str | None = None,
         state: str = "locked",
         error_message: str = "Wrong pincode. Try again.",
@@ -86,6 +87,9 @@ class Pincode(Component):
         - logo (`str`, optional): The URL of a logo image above the title. It is used as given.
         - logo_alt (`str`, optional): The logo's alternative text, "EKO" by default.
         - length (`int`, optional): The number of digits, 4 to 8. 4 by default. It must be an `int`, like PHP's strict check.
+        - auto_submit (`bool`, optional): If `True`, the pincode is submitted as soon as its last digit is entered,
+        without pressing the submit key or Enter. `False` by default.
+        It is written as the `data-auto-submit` attribute, which the script reads.
         - message (`str`, optional): The message while waiting for the pincode.
         By default "Enter your 4-digit pincode", with the length filled in.
         - state (`str`, optional): One of `_VALID_STATES`: "locked" (default), "error" or "unlocked".
@@ -132,6 +136,7 @@ class Pincode(Component):
             "role": "group",
             "aria-label": label,
             "data-length": length,
+            "data-auto-submit": True if auto_submit else None,
             "data-message": message,
             "data-error-message": error_message,
             "data-unlocked-message": unlocked_message,

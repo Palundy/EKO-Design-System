@@ -74,6 +74,10 @@ class Pincode extends Component {
      * @param int $length [optional]
      * The number of digits, 4 to 8. 4 by default.
      *
+     * @param bool $autoSubmit [optional]
+     * If `true`, the pincode is submitted as soon as its last digit is entered, without pressing the submit key or Enter.
+     * `false` by default. It is written as the `data-auto-submit` attribute, which the script reads.
+     *
      * @param string|null $message [optional]
      * The message while waiting for the pincode. By default "Enter your 4-digit pincode", with the length filled in.
      *
@@ -113,6 +117,7 @@ class Pincode extends Component {
         $logo = null,
         $logoAlt = 'EKO',
         $length = 4,
+        $autoSubmit = false,
         $message = null,
         $state = 'locked',
         $errorMessage = 'Wrong pincode. Try again.',
@@ -153,6 +158,7 @@ class Pincode extends Component {
             'role' => 'group',
             'aria-label' => $label,
             'data-length' => $length,
+            'data-auto-submit' => $autoSubmit ? true : null,
             'data-message' => $message,
             'data-error-message' => $errorMessage,
             'data-unlocked-message' => $unlockedMessage,
