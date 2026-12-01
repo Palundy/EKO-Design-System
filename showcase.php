@@ -65,9 +65,9 @@ const SHOWCASE_LOGO = 'data:image/svg+xml,' . '%3Csvg xmlns="http://www.w3.org/2
  * An empty value is the default (light) theme, which needs no attribute. Each other value needs a file in assets/css/themes/.
  */
 const THEMES = [
-    '' => 'Light',
-    'dark' => 'Dark',
-    'sky' => 'Sky',
+    '' => 'Default',
+    'dark' => 'Dark (experimental)',
+    'sky' => 'Sky (experimental)',
 ];
 
 
