@@ -1,0 +1,210 @@
+/*
+ * Accordion: a list of collapsible items, such as frequently asked questions. Each item is a title
+ * that opens a panel with more text. Built on native `<details>` and `<summary>`, so it needs no script
+ * and works with the keyboard and screen readers as it is.
+ *
+ *     <div class="accordion [accordion-numbered]">
+ *         <details class="accordion-item" [name="faq"] [open]>
+ *             <summary class="accordion-trigger">
+ *                 <span class="accordion-title">What is a pyranometer?</span>
+ *                 <span class="accordion-icon" aria-hidden="true"></span>
+ *             </summary>
+ *             <div class="accordion-panel">
+ *                 <p>A pyranometer measures the solar radiation on a flat surface.</p>
+ *             </div>
+ *         </details>
+ *     </div>
+ *
+ * - Variant `.accordion-numbered` puts "1.", "2.", … in front of the titles, from a CSS counter.
+ * - States: an item is open with the native `open` attribute; the plus in the icon turns into a minus.
+ *   Give the items the same `name` to let only one of them be open at a time (native exclusive accordion).
+ * - Where the browser supports `::details-content`, the panel slides open; elsewhere it opens at once.
+ */
+
+
+/* Base */
+.accordion {
+    /* Tokens: lines between the items */
+    --accordion-line-width: var(--border-width-thin);
+    --accordion-line-color: var(--color-border);
+
+    /* Tokens: trigger (the clickable title row) */
+    --accordion-trigger-padding-x: var(--space-medium);
+    --accordion-trigger-padding-y: var(--space-xlarge);
+    --accordion-trigger-gap: var(--space-xlarge);
+    --accordion-trigger-bg-hover: var(--color-surface-highlight);
+
+    /* Tokens: title */
+    --accordion-title-font-size: var(--font-size-large);
+    --accordion-title-font-weight: var(--font-weight-bold);
+    --accordion-title-line-height: var(--line-height-heading);
+    --accordion-title-color: var(--color-text-brand);
+    --accordion-number-display: none;
+    --accordion-number-color: var(--color-accent);
+
+    /* Tokens: icon (a plus in a circle that turns into a minus) */
+    --accordion-icon-size: 32px;
+    --accordion-icon-bar-length: 12px;
+    --accordion-icon-bar-width: var(--border-width-thick);
+    --accordion-icon-border-width: var(--border-width-thick);
+    --accordion-icon-border-color: var(--color-primary);
+    --accordion-icon-color: var(--color-primary);
+    --accordion-icon-bg: transparent;
+    --accordion-icon-open-color: var(--color-text-on-color);
+    --accordion-icon-open-bg: var(--color-primary);
+
+    /* Tokens: panel */
+    --accordion-panel-padding-x: var(--space-2xlarge);
+    --accordion-panel-padding-top: var(--space-medium);
+    --accordion-panel-padding-bottom: var(--space-2xlarge);
+    --accordion-panel-max-width: 72ch;
+    --accordion-panel-font-size: var(--font-size-body);
+    --accordion-panel-line-height: var(--line-height-body);
+    --accordion-panel-color: var(--color-text);
+    --accordion-panel-paragraph-gap: var(--space-medium);
+
+    /* Tokens: focus and motion */
+    --accordion-focus-width: var(--border-width-thick);
+    --accordion-focus-color: var(--color-border-focus);
+    --accordion-duration: var(--duration-medium);
+
+    border-top: var(--accordion-line-width) solid var(--accordion-line-color);
+    counter-reset: accordion-item;
+    interpolate-size: allow-keywords;
+}
+
+
+/* Child elements: item */
+.accordion .accordion-item {
+    border-bottom: var(--accordion-line-width) solid var(--accordion-line-color);
+    counter-increment: accordion-item;
+}
+
+/* Child elements: trigger. The native disclosure triangle is hidden, the icon replaces it */
+.accordion .accordion-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--accordion-trigger-gap);
+    padding: var(--accordion-trigger-padding-y) var(--accordion-trigger-padding-x);
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--accordion-duration);
+}
+
+.accordion .accordion-trigger::-webkit-details-marker {
+    display: none;
+}
+
+/* Child elements: title, with the number in front of it in the numbered variant */
+.accordion .accordion-title {
+    font-size: var(--accordion-title-font-size);
+    font-weight: var(--accordion-title-font-weight);
+    line-height: var(--accordion-title-line-height);
+    color: var(--accordion-title-color);
+}
+
+.accordion .accordion-title::before {
+    content: counter(accordion-item) ". ";
+    display: var(--accordion-number-display);
+    color: var(--accordion-number-color);
+}
+
+/* Child elements: icon. Two bars drawn in the text colour; the vertical one turns flat when the item opens */
+.accordion .accordion-icon {
+    position: relative;
+    flex-shrink: 0;
+    width: var(--accordion-icon-size);
+    height: var(--accordion-icon-size);
+    color: var(--accordion-icon-color);
+    background-color: var(--accordion-icon-bg);
+    border: var(--accordion-icon-border-width) solid var(--accordion-icon-border-color);
+    border-radius: var(--radius-round);
+    transition: color var(--accordion-duration), background-color var(--accordion-duration);
+}
+
+.accordion .accordion-icon::before,
+.accordion .accordion-icon::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--accordion-icon-bar-length);
+    height: var(--accordion-icon-bar-width);
+    background-color: currentColor;
+    translate: -50% -50%;
+    transition: rotate var(--accordion-duration);
+}
+
+.accordion .accordion-icon::after {
+    rotate: 90deg;
+}
+
+/* Child elements: panel. Text is kept to a readable line length */
+.accordion .accordion-panel {
+    max-width: var(--accordion-panel-max-width);
+    padding: var(--accordion-panel-padding-top) var(--accordion-panel-padding-x) var(--accordion-panel-padding-bottom);
+    font-size: var(--accordion-panel-font-size);
+    line-height: var(--accordion-panel-line-height);
+    color: var(--accordion-panel-color);
+}
+
+.accordion .accordion-panel > * {
+    margin: 0;
+}
+
+.accordion .accordion-panel > * + * {
+    margin-top: var(--accordion-panel-paragraph-gap);
+}
+
+/* Child elements: the panel's slide, where the browser supports animating `<details>` content */
+.accordion .accordion-item::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size var(--accordion-duration), content-visibility var(--accordion-duration) allow-discrete;
+}
+
+.accordion .accordion-item[open]::details-content {
+    block-size: auto;
+}
+
+
+/* Variants */
+.accordion.accordion-numbered {
+    --accordion-number-display: inline;
+}
+
+
+/* States: hover */
+.accordion .accordion-trigger:hover {
+    background-color: var(--accordion-trigger-bg-hover);
+}
+
+/* States: focus */
+.accordion .accordion-trigger:focus-visible {
+    outline: var(--accordion-focus-width) solid var(--accordion-focus-color);
+    outline-offset: calc(var(--accordion-focus-width) * -1);
+}
+
+/* States: open. The icon fills and the vertical bar lies down, so the plus becomes a minus */
+.accordion .accordion-item[open] .accordion-icon {
+    color: var(--accordion-icon-open-color);
+    background-color: var(--accordion-icon-open-bg);
+}
+
+.accordion .accordion-item[open] .accordion-icon::after {
+    rotate: 0deg;
+}
+
+
+/* Animations: switched off for visitors who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+    .accordion .accordion-trigger,
+    .accordion .accordion-icon,
+    .accordion .accordion-icon::before,
+    .accordion .accordion-icon::after,
+    .accordion .accordion-item::details-content {
+        transition: none;
+    }
+}

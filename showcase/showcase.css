@@ -714,6 +714,15 @@
     text-decoration: var(--link-hover-decoration);
 }
 
+.sc-force-hover .accordion-trigger {
+    background-color: var(--accordion-trigger-bg-hover);
+}
+
+.sc-force-focus .accordion-trigger {
+    outline: var(--accordion-focus-width) solid var(--accordion-focus-color);
+    outline-offset: calc(var(--accordion-focus-width) * -1);
+}
+
 
 /* Decorated card photos: the brand colours instead of the grey placeholder */
 .sc-photo .card-image {

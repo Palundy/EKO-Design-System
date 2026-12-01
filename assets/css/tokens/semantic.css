@@ -74,6 +74,7 @@
     --shadow-medium: var(--brand-shadow-medium);
 
     --duration-fast: var(--brand-duration-fast);
+    --duration-medium: var(--brand-duration-medium);
     --duration-spin: var(--brand-duration-spin);
 
 

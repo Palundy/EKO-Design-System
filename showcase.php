@@ -12,6 +12,7 @@ use EKO\DesignSystem\DesignSystem;
 use EKO\DesignSystem\Button;
 use EKO\DesignSystem\SectionHeading;
 use EKO\DesignSystem\SpecTable;
+use EKO\DesignSystem\Accordion;
 
 use EKO\DesignSystem\Fields\Input;
 use EKO\DesignSystem\Fields\Textarea;
@@ -70,6 +71,7 @@ const CHAPTERS = [
     'contact-card' => ['Contact card', 'A person behind the product, one click away.'],
     'image-cards' => ['Image cards', 'Applications, industries and stories, led by a photo.'],
     'spec-table' => ['Spec table', 'The full specifications, readable at a glance.'],
+    'accordion' => ['Accordion', 'Questions that open into answers, one tap at a time.'],
     'eko-data' => ['EKO Data addon', 'Status trackers that follow a deployment step by step.'],
     'icf-02' => ['ICF-02 addon', 'The calibration facility\'s main menu and its pincode sign-in.'],
 ];
@@ -1143,7 +1145,110 @@ echo new SpecTable(
         </section>
 
 
-        <!-- 12 EKO Data addon -->
+        <!-- 12 Accordion -->
+        <section class="sc-chapter" id="accordion">
+            <div class="sc-wrap">
+                <?php printChapterHead('accordion', 'Components',
+                    'A list of questions or topics that each open into a panel, for FAQs and long product details.
+                    Built on the native <code>&lt;details&gt;</code> element, so it works without a script, with the keyboard
+                    and with screen readers.'); ?>
+                <div class="sc-chapter-body">
+                    <div class="sc-stack">
+                        <?php printFigure('12.1', 'A numbered FAQ with the fourth question open. The items share a <code>name</code>, so opening one closes the others.', function () {
+                            echo "<div style=\"width: 100%\">";
+                            echo new Accordion(
+                                numbered: true,
+                                name: "showcase-faq",
+                                items: [
+                                    ["title" => "What is a pyranometer?", "content" => "A pyranometer is a sensor that measures the solar radiation on a flat surface, from the whole sky above it."],
+                                    ["title" => "What is a pyranometer used for?", "content" => "Pyranometers are used in meteorology, climate research and to monitor the performance of solar power plants."],
+                                    ["title" => "What is the difference between a pyrheliometer and a pyranometer?", "content" => "A pyranometer measures the radiation from the whole sky, a pyrheliometer only the direct beam from the sun."],
+                                    ["title" => "Who invented the pyranometer?", "open" => true, "content" => [
+                                        "The pyranometer wasn't invented by a single person: it is the result of several scientists building on each other's work.",
+                                        "In 1893, the Swedish physicist Anders Knutsson Ångström created one of the first instruments to measure total (global) solar radiation, laying the foundation.",
+                                        "EKO Instruments continues this legacy with ISO 9060 compliant models, using the same thermopile principle enhanced by quartz diffusers and smart diagnostics.",
+                                    ]],
+                                    ["title" => "What is the life span of a pyranometer?", "content" => "With regular recalibration, a good pyranometer lasts well over ten years."],
+                                ]
+                            );
+                            echo "</div>";
+                        }); ?>
+
+                        <?php printFigure('12.2', 'Without numbers or a shared name, so several items can be open at once. The second panel holds trusted HTML.', function () {
+                            echo "<div style=\"width: 100%\">";
+                            echo new Accordion([
+                                ["title" => "Delivery and lead times", "content" => "Most instruments ship from stock within two weeks."],
+                                ["title" => "What is in the box?", "open" => true, "html" => "<ul><li>MS-80SH pyranometer</li><li>10 m signal cable</li><li>Calibration certificate</li></ul>"],
+                            ]);
+                            echo "</div>";
+                        }); ?>
+
+                        <?php printFigure('12.3', 'The states of an item: closed, hover, keyboard focus and open.', function () {
+                            echo "<div style=\"display: flex; flex-direction: column; gap: 24px; width: 100%\">";
+                            echo new Accordion([["title" => "Closed", "content" => "Panel text."]]);
+                            echo new Accordion([["title" => "Hover", "content" => "Panel text."]], attributes: ["class" => "sc-force-hover"]);
+                            echo new Accordion([["title" => "Keyboard focus", "content" => "Panel text."]], attributes: ["class" => "sc-force-focus"]);
+                            echo new Accordion([["title" => "Open", "open" => true, "content" => "The icon fills and its plus turns into a minus."]]);
+                            echo "</div>";
+                        }); ?>
+
+                        <?php printCode([
+                            'PHP' => '
+// 12.1: "content" is escaped; a list gives one paragraph per entry
+echo new Accordion(
+    numbered: true,
+    name: "faq",
+    items: [
+        ["title" => "What is a pyranometer?", "content" => "A pyranometer is a sensor that measures …"],
+        ["title" => "Who invented the pyranometer?", "open" => true, "content" => [
+            "The pyranometer wasn\'t invented by a single person …",
+            "In 1893, the Swedish physicist Anders Knutsson Ångström …",
+        ]],
+    ]
+);
+
+// 12.2: "html" is inserted as given, so never pass user input there
+echo new Accordion([
+    ["title" => "Delivery and lead times", "content" => "Most instruments ship from stock within two weeks."],
+    ["title" => "What is in the box?", "html" => "<ul><li>MS-80SH pyranometer</li><li>10 m signal cable</li></ul>"],
+]);
+                            ',
+                            'Jinja' => '
+{# 12.1 #}
+{{ eko.Accordion(
+    numbered = True,
+    name = "faq",
+    items = [
+        {"title": "What is a pyranometer?", "content": "A pyranometer is a sensor that measures …"},
+        {"title": "Who invented the pyranometer?", "open": True, "content": [
+            "The pyranometer wasn\'t invented by a single person …",
+            "In 1893, the Swedish physicist Anders Knutsson Ångström …",
+        ]},
+    ]
+) }}
+
+{# 12.2 #}
+{{ eko.Accordion([
+    {"title": "Delivery and lead times", "content": "Most instruments ship from stock within two weeks."},
+    {"title": "What is in the box?", "html": "<ul><li>MS-80SH pyranometer</li><li>10 m signal cable</li></ul>"},
+]) }}
+                            ',
+                        ]); ?>
+                    </div>
+                    <?php printStates([
+                        'Closed' => 'Bold blue title with an outlined plus on the right.',
+                        'Hover' => 'The whole row gets the light highlight background.',
+                        'Focus' => 'A 2px blue outline inside the row, for keyboard users.',
+                        'Open' => 'The icon fills blue and the plus turns into a minus; the panel slides open. Set with <code>"open" =&gt; true</code>.',
+                        'Numbered' => '<code>numbered: true</code> puts a teal "1.", "2.", … before the titles.',
+                        'One at a time' => 'Give the items a shared <code>name</code> so opening one closes the others.',
+                    ]); ?>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 13 EKO Data addon -->
         <section class="sc-chapter" id="eko-data">
             <div class="sc-wrap">
                 <?php printChapterHead('eko-data', 'Addons',
@@ -1152,7 +1257,7 @@ echo new SpecTable(
                     <code>DesignSystem::enableAddon(EkoData::class)</code>; its classes and tokens start with <code>ekodata-</code>.'); ?>
                 <div class="sc-chapter-body">
                     <div class="sc-stack">
-                        <?php printFigure('12.1', 'A deployment in progress: three steps done, the image build running, two steps to go.', function () {
+                        <?php printFigure('13.1', 'A deployment in progress: three steps done, the image build running, two steps to go.', function () {
                             echo "<div style=\"width: 100%; max-width: 640px\">";
                             echo new StatusTracker(
                                 title: "Deployment status",
@@ -1171,7 +1276,7 @@ echo new SpecTable(
                             echo "</div>";
                         }); ?>
 
-                        <?php printFigure('12.2', 'A failed step turns its marker and the progress bar red, and its detail line explains why.', function () {
+                        <?php printFigure('13.2', 'A failed step turns its marker and the progress bar red, and its detail line explains why.', function () {
                             echo "<div style=\"width: 100%; max-width: 640px\">";
                             echo new StatusTracker(
                                 title: "Deployment status",
@@ -1235,7 +1340,7 @@ echo new StatusTracker(
         </section>
 
 
-        <!-- 13 ICF-02 addon -->
+        <!-- 14 ICF-02 addon -->
         <section class="sc-chapter" id="icf-02">
             <div class="sc-wrap">
                 <?php printChapterHead('icf-02', 'Addons',
@@ -1245,7 +1350,7 @@ echo new StatusTracker(
                     Switch it on with <code>DesignSystem::enableAddon(Icf02::class)</code>; its classes and tokens start with <code>icf02-</code>.'); ?>
                 <div class="sc-chapter-body">
                     <div class="sc-stack">
-                        <?php printFigure('13.1', 'The ICF-02 menu with "Calibrate" as the current page. Here it is 720px tall; in the app it fills the height of the window.', function () {
+                        <?php printFigure('14.1', 'The ICF-02 menu with "Calibrate" as the current page. Here it is 720px tall; in the app it fills the height of the window.', function () {
                             echo new Sidebar(
                                 logo: SHOWCASE_LOGO,
                                 groups: [
@@ -1333,7 +1438,7 @@ echo new Sidebar(
                             ',
                         ]); ?>
 
-                        <?php printFigure('13.2', 'The pincode card. Try it: click the keys or type on your keyboard, then press Enter. <code>1234</code> unlocks it; any other pincode is rejected.', function () {
+                        <?php printFigure('14.2', 'The pincode card. Try it: click the keys or type on your keyboard, then press Enter. <code>1234</code> unlocks it; any other pincode is rejected.', function () {
                             echo new Pincode(
                                 title: "ICF-02 · Unit 005",
                                 logo: SHOWCASE_LOGO,
@@ -1342,7 +1447,7 @@ echo new Sidebar(
                             );
                         }, 'sc-stage-raised'); ?>
 
-                        <?php printFigure('13.3', 'The two answers: a wrong pincode shakes and turns red, a right one opens the shackle and turns green.', function () {
+                        <?php printFigure('14.3', 'The two answers: a wrong pincode shakes and turns red, a right one opens the shackle and turns green.', function () {
                             echo new Pincode(title: "ICF-02 · Unit 005", state: "error");
                             echo new Pincode(title: "ICF-02 · Unit 005", state: "unlocked", unlockedMessage: "Welcome back");
                         }, 'sc-stage-raised'); ?>
@@ -1474,7 +1579,7 @@ document.addEventListener("icf02-pincode-unlocked", () => location.reload());
             window.addEventListener('scroll', updateProgress, { passive: true });
             updateProgress();
 
-            // ICF-02 pincode demo (figure 13.2): 1234 unlocks it, any other pincode is rejected, as a server would answer.
+            // ICF-02 pincode demo (figure 14.2): 1234 unlocks it, any other pincode is rejected, as a server would answer.
             // Once unlocked, the card locks again after a moment so it can be tried again
             document.addEventListener('icf02-pincode-submit', function (event) {
                 setTimeout(function () {

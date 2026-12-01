@@ -107,5 +107,6 @@
 
     /* Motion */
     --brand-duration-fast: 100ms;
+    --brand-duration-medium: 200ms;
     --brand-duration-spin: 800ms;
 }

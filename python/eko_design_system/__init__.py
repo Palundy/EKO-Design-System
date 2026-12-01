@@ -5,7 +5,7 @@ with the same classes, arguments and output as the PHP components in `php/`.
 The top-level components are imported from the package itself, the others from sub-packages,
 like the PHP namespaces:
 ```python
-from eko_design_system import DesignSystem, Button, SectionHeading, SpecTable
+from eko_design_system import DesignSystem, Button, SectionHeading, SpecTable, Accordion
 from eko_design_system.fields import Input, Textarea, Dropdown
 from eko_design_system.cards import ProductCard, ContactCard, ApplicationCard, IndustryCard, ArticleCard
 from eko_design_system.navigation import Breadcrumb, NavItem
@@ -23,6 +23,7 @@ from .design_system import DesignSystem
 from .button import Button
 from .section_heading import SectionHeading
 from .spec_table import SpecTable
+from .accordion import Accordion
 
 
-__all__ = ["Component", "Addon", "DesignSystem", "Button", "SectionHeading", "SpecTable"]
+__all__ = ["Component", "Addon", "DesignSystem", "Button", "SectionHeading", "SpecTable", "Accordion"]

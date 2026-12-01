@@ -5,7 +5,7 @@ from pathlib import Path
 from flask import Blueprint, Flask
 from markupsafe import Markup
 
-from eko_design_system import Addon, Button, DesignSystem, SectionHeading, SpecTable
+from eko_design_system import Accordion, Addon, Button, DesignSystem, SectionHeading, SpecTable
 from eko_design_system.cards import ApplicationCard, ArticleCard, ContactCard, IndustryCard, ProductCard
 from eko_design_system.fields import Dropdown, Input, Textarea
 from eko_design_system.navigation import Breadcrumb, NavItem
@@ -34,6 +34,7 @@ class TemplateHelpers:
     Button = Button
     SectionHeading = SectionHeading
     SpecTable = SpecTable
+    Accordion = Accordion
     Input = Input
     Textarea = Textarea
     Dropdown = Dropdown
