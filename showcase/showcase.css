@@ -80,8 +80,11 @@
     display: flex;
     align-items: flex-end;
     gap: var(--space-small);
+}
+
+.sc-logo-link {
+    display: flex;
     color: var(--color-text-brand);
-    text-decoration: none;
 }
 
 /* The EKO logo (assets/images/eko-logo.svg), used as a mask over the brand text colour so it follows the theme.
@@ -97,6 +100,7 @@
 .sc-wordmark-label {
     font-size: var(--font-size-small);
     color: var(--color-text-muted);
+    text-decoration: none;
 }
 
 .sc-topbar-links {

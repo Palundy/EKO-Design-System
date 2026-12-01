@@ -256,10 +256,13 @@ function escapeHtml($value) {
     <!-- Top bar -->
     <header class="sc-topbar">
         <div class="sc-wrap">
-            <a class="sc-wordmark" href="#top">
-                <span class="sc-logo" role="img" aria-label="EKO Instruments" style="--sc-logo-url: url('<?= escapeHtml(DesignSystem::url('assets/images/eko-logo.svg')) ?>')"></span>
-                <span class="sc-wordmark-label">Design System</span>
-            </a>
+            <div class="sc-wordmark">
+                <!-- The logo leads to the home page of the site the showcase runs on -->
+                <a class="sc-logo-link" href="/" aria-label="EKO Instruments home">
+                    <span class="sc-logo" aria-hidden="true" style="--sc-logo-url: url('<?= escapeHtml(DesignSystem::url('assets/images/eko-logo.svg')) ?>')"></span>
+                </a>
+                <a class="sc-wordmark-label" href="#top">Design System</a>
+            </div>
             <nav class="sc-topbar-links" aria-label="Chapters">
                 <a class="nav-item" href="#foundations">Foundations</a>
                 <a class="nav-item" href="#buttons">Components</a>
