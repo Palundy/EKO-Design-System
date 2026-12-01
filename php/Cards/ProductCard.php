@@ -18,7 +18,7 @@ use InvalidArgumentException;
  *     <div class="card-title">{title}</div>
  *     <div class="card-description">{description}</div>
  *     <table class="card-table">...</table>
- *     <a class="card-cta" href="{ctaUrl}">{cta}</a>
+ *     <a class="card-cta" href="{ctaUrl}">{cta} <span aria-hidden="true">→</span></a>
  * </div>
  * ```
  *
@@ -165,9 +165,11 @@ class ProductCard extends Card {
      * The call to action's HTML.
      */
     private static function renderCta($cta, $ctaUrl) {
+        // The arrow is decorative, like the one in the section heading's link, so screen readers skip it
+        $arrow = " <span aria-hidden=\"true\">→</span>";
         if (self::isFilled($ctaUrl)) {
-            return "<a class=\"card-cta\" href=\"" . self::escape($ctaUrl) . "\">" . self::escape($cta) . "</a>";
+            return "<a class=\"card-cta\" href=\"" . self::escape($ctaUrl) . "\">" . self::escape($cta) . $arrow . "</a>";
         }
-        return "<div class=\"card-cta\">" . self::escape($cta) . "</div>";
+        return "<div class=\"card-cta\">" . self::escape($cta) . $arrow . "</div>";
     }
 }

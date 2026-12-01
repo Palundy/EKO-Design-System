@@ -18,7 +18,7 @@ class ProductCard(Card):
         <div class="card-title">{title}</div>
         <div class="card-description">{description}</div>
         <table class="card-table">...</table>
-        <a class="card-cta" href="{cta_url}">{cta}</a>
+        <a class="card-cta" href="{cta_url}">{cta} <span aria-hidden="true">→</span></a>
     </div>
     ```
 
@@ -156,6 +156,8 @@ class ProductCard(Card):
         ### Returns
         - `str`: The call to action's HTML.
         """
+        # The arrow is decorative, like the one in the section heading's link, so screen readers skip it
+        arrow = " <span aria-hidden=\"true\">→</span>"
         if ProductCard._is_filled(cta_url):
-            return f"<a class=\"card-cta\" href=\"{ProductCard._escape(cta_url)}\">{ProductCard._escape(cta)}</a>"
-        return f"<div class=\"card-cta\">{ProductCard._escape(cta)}</div>"
+            return f"<a class=\"card-cta\" href=\"{ProductCard._escape(cta_url)}\">{ProductCard._escape(cta)}{arrow}</a>"
+        return f"<div class=\"card-cta\">{ProductCard._escape(cta)}{arrow}</div>"

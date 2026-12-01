@@ -7,7 +7,7 @@
  *         <div class="card-title">…</div>
  *         <div class="card-description">…</div>
  *         <table class="card-table">…</table>
- *         <a class="card-cta">…</a>
+ *         <a class="card-cta">… <span aria-hidden="true">→</span></a>
  *     </div>
  *
  * The child class names are shared with the contact card, so they are always scoped by `.product-card`.
