@@ -61,6 +61,10 @@ composer install
 You should see `EKO design system: published … files to public/design-system`.
 Add `public/design-system/` to your `.gitignore`, just like `vendor/`.
 
+The showcase is published as well: every component in all of its states, with the code to use it.
+Open it at `/design-system/showcase/` on your own site (it needs PHP, so serve `public/` with PHP as in step 4).
+To leave it out, for example in production, add `"showcase": false` next to `public-dir`.
+
 ### 3. Build your first page
 
 Create `public/index.php`:
@@ -278,5 +282,6 @@ An addon's own icons go by name with its prefix, such as `icon: "eko-data:gauge-
 
 ## See every component
 
-Clone this repository, run `composer install` and `php -S localhost:8000` in it, and open <http://localhost:8000/showcase.php>.
-It shows every component in all of its states, with the code to use it.
+The showcase shows every component in all of its states, with the code to use it.
+In a Composer project it is published with the assets (step 2), so open `/design-system/showcase/` on your own site.
+Or clone this repository, run `composer install` and `php -S localhost:8000` in it, and open <http://localhost:8000/showcase.php>.

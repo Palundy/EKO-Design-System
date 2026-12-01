@@ -34,6 +34,13 @@ use RuntimeException;
  * Then point the components at the folder's URL, once, before any component is rendered:
  * `DesignSystem::setBaseUrl('/design-system');`
  *
+ * By default the showcase (every component in all of its states, with its code) is published too, as a `showcase/`
+ * folder next to `assets/`. Open it at the folder's URL plus `showcase/` (e.g., /design-system/showcase/).
+ * Its `index.php` is a small generated page that includes the showcase from the Composer package, so it always matches
+ * the installed version; it needs a web server that runs PHP in that folder. The demo images it uses (`assets/images`)
+ * are published with it. To leave the showcase out, for example in production, set `"showcase": false` next to
+ * `public-dir`, pass `--no-showcase` to `eko-publish-assets`, or call `AssetPublisher::publish($destination, showcase: false)`.
+ *
  * The publisher owns the folder: on every run it empties it and copies the current files, so icons that were
  * removed in a newer version disappear too. To protect the app's own files, it only does this to a folder that
  * is new, empty, or was created by the publisher (it leaves a `.eko-design-system` marker file).
@@ -54,11 +61,27 @@ class AssetPublisher {
         'assets/addons',
     ];
 
+    /**
+     * The extra folders that are published with the showcase, relative to the package root:
+     * its stylesheet (`showcase/`) and the demo images its examples use.
+     */
+    public const SHOWCASE_FOLDERS = [
+        'assets/images',
+        'showcase',
+    ];
 
-    /** The top-level folders the publisher creates in the destination, and empties before each run. */
+
+    /**
+     * The top-level folders the publisher creates in the destination, and empties before each run.
+     * `showcase` is emptied too when the showcase is left out, so an earlier published showcase disappears.
+     */
     private const OWNED_FOLDERS = [
         'assets',
+        'showcase',
     ];
+
+    /** The showcase page in the package, relative to the package root. */
+    private const SHOWCASE_PAGE = 'showcase.php';
 
     /** The file that marks a folder as created by the publisher. It holds the published version. */
     private const MARKER_FILE = '.eko-design-system';
@@ -77,13 +100,17 @@ class AssetPublisher {
      * The folder to publish to (e.g., "public/design-system"). A relative path is relative to the current working directory.
      * It is created if needed. It must be new, empty, or created by an earlier publish.
      *
+     * @param bool $showcase [optional]
+     * If `true` (the default), the showcase is published too, at `showcase/` in `$destination`, with the demo images.
+     * If `false`, it is left out, and a showcase from an earlier publish is removed.
+     *
      * @return int
-     * The number of files that were copied.
+     * The number of files that were copied or written.
      *
      * @throws RuntimeException if `$destination` is empty, is a file, is not empty and was not created by the publisher,
-     * lies inside the published folders, or a file or folder cannot be created, copied or removed.
+     * lies inside the published folders, or a file or folder cannot be created, copied, written or removed.
      */
-    public static function publish($destination) {
+    public static function publish($destination, $showcase = true) {
         $source = dirname(__DIR__);
         $destination = rtrim(str_replace('\\', '/', (string) $destination), '/');
         if ($destination === '') {
@@ -112,8 +139,13 @@ class AssetPublisher {
             }
         }
         $count = 0;
-        foreach (self::FOLDERS as $folder) {
+        $folders = $showcase ? [...self::FOLDERS, ...self::SHOWCASE_FOLDERS] : self::FOLDERS;
+        foreach ($folders as $folder) {
             $count += self::copyDirectory("$source/$folder", "$destination/$folder");
+        }
+        if ($showcase) {
+            self::writeShowcasePage($source, "$destination/showcase");
+            $count++;
         }
 
         // Mark the folder as the publisher's, so the next run may empty it
@@ -132,6 +164,7 @@ class AssetPublisher {
      * Publishes the files from a Composer script, to the folder set in the app's composer.json
      * (`extra.eko-design-system.public-dir`). See the class description for the setup.
      * Without that setting, it prints a warning and publishes nothing.
+     * The showcase is published unless `extra.eko-design-system.showcase` is `false`.
      *
      * @param \Composer\Script\Event $event
      * The event Composer passes to the script.
@@ -142,6 +175,7 @@ class AssetPublisher {
         $io = $event->getIO();
         $extra = $event->getComposer()->getPackage()->getExtra();
         $publicDir = $extra[self::EXTRA_KEY]['public-dir'] ?? null;
+        $showcase = ($extra[self::EXTRA_KEY]['showcase'] ?? true) !== false;
 
         if (!is_string($publicDir) || $publicDir === '') {
             $io->writeError(
@@ -151,8 +185,46 @@ class AssetPublisher {
             return;
         }
 
-        $count = self::publish($publicDir);
+        $count = self::publish($publicDir, $showcase);
         $io->write("<info>EKO design system:</info> published $count files to $publicDir");
+        if ($showcase) {
+            $io->write("<info>EKO design system:</info> the showcase is at $publicDir/showcase/");
+        }
+    }
+
+
+    /**
+     * Writes the published showcase's `index.php`: it sets `EKO_SHOWCASE_BASE_URL` to the URL of the published folder
+     * (the parent of the page's own folder, read from the request) and includes the showcase page from the package.
+     * The package is found by a path relative to the page, so the app keeps working when its folder is moved as a whole.
+     *
+     * @param string $source
+     * The package root.
+     *
+     * @param string $directory
+     * The published showcase folder. It must exist.
+     *
+     * @throws RuntimeException if the page cannot be written.
+     */
+    private static function writeShowcasePage($source, $directory) {
+        $target = realpath("$source/" . self::SHOWCASE_PAGE);
+        if ($target === false) {
+            throw new RuntimeException("The design system's showcase page is missing: $source/" . self::SHOWCASE_PAGE);
+        }
+        $target = str_replace('\\', '/', $target);
+
+        // On Windows the page and the package can be on different drives; then only the absolute path works
+        $relative = self::relativePath(str_replace('\\', '/', realpath($directory)), $target);
+        $include = $relative === null ? var_export($target, true) : "__DIR__ . " . var_export("/$relative", true);
+
+        $php = "<?php\n"
+            . "// Generated by " . self::class . ". Do not edit: it is replaced on every publish.\n"
+            . "// The EKO design system showcase, included from the Composer package.\n"
+            . "define('EKO_SHOWCASE_BASE_URL', dirname(str_replace('\\\\', '/', \$_SERVER['SCRIPT_NAME']), 2));\n"
+            . "require $include;\n";
+        if (file_put_contents("$directory/index.php", $php) === false) {
+            throw new RuntimeException("Cannot write the showcase page in: $directory");
+        }
     }
 
 
@@ -260,6 +332,35 @@ class AssetPublisher {
                 throw new RuntimeException("Cannot publish into the design system's own $folder folder: $destination");
             }
         }
+    }
+
+
+    /**
+     * Builds the path of a file relative to a folder (e.g., "../../vendor/eko-instruments/design-system/showcase.php").
+     *
+     * @param string $from
+     * The folder, as an absolute path with forward slashes.
+     *
+     * @param string $to
+     * The file, as an absolute path with forward slashes.
+     *
+     * @return string|null
+     * The relative path, or `null` when the two have no common root (on Windows: different drives).
+     */
+    private static function relativePath($from, $to) {
+        $fromParts = explode('/', rtrim($from, '/'));
+        $toParts = explode('/', $to);
+
+        // Skip the folders both paths share; the first part is the root ("" on Linux and macOS, the drive on Windows)
+        $shared = 0;
+        while ($shared < count($fromParts) && $shared < count($toParts) - 1
+            && self::normalisePath($fromParts[$shared]) === self::normalisePath($toParts[$shared])) {
+            $shared++;
+        }
+        if ($shared === 0) {
+            return null;
+        }
+        return str_repeat('../', count($fromParts) - $shared) . implode('/', array_slice($toParts, $shared));
     }
 
 

@@ -3,10 +3,20 @@
  * The EKO design system showcase: a magazine-style tour of every component and its states.
  * Every example on this page is rendered by the real PHP components, so it always shows the current design system.
  *
- * Serve it from the repository root (`php -S localhost:8000`, then open /showcase.php),
- * because the icon URLs are root-absolute.
+ * There are two ways to open it:
+ * - In this repository: serve it from the repository root (`php -S localhost:8000`, then open /showcase.php).
+ * - In an app that installed the package with Composer: `AssetPublisher` publishes it with the assets, so it opens
+ *   at the published folder's `showcase/` URL (e.g., /design-system/showcase/). That page is a small generated
+ *   `index.php` that sets `EKO_SHOWCASE_BASE_URL` to the published folder's URL and then includes this file from the package.
  */
-require_once __DIR__ . '/vendor/autoload.php';
+
+// Load Composer's autoloader: this repository's own, or the app's when the page runs from vendor/eko-instruments/design-system
+foreach ([__DIR__ . '/vendor/autoload.php', __DIR__ . '/../../autoload.php'] as $autoloader) {
+    if (is_file($autoloader)) {
+        require_once $autoloader;
+        break;
+    }
+}
 
 use EKO\DesignSystem\DesignSystem;
 use EKO\DesignSystem\Button;
@@ -33,6 +43,9 @@ use EKO\DesignSystem\Addons\Icf02\Icf02;
 use EKO\DesignSystem\Addons\Icf02\Pincode;
 use EKO\DesignSystem\Addons\Icf02\Sidebar;
 
+
+// In this repository the files are served from the web root; a published showcase gets its folder's URL from the generated page
+DesignSystem::setBaseUrl(defined('EKO_SHOWCASE_BASE_URL') ? EKO_SHOWCASE_BASE_URL : '/');
 
 // The showcase shows every addon too, so their stylesheets are linked in the head
 DesignSystem::enableAddon(EkoData::class);
@@ -235,7 +248,7 @@ function escapeHtml($value) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EKO Design System</title>
     <?= DesignSystem::stylesheet() ?>
-    <link rel="stylesheet" href="/showcase/showcase.css">
+    <link rel="stylesheet" href="<?= escapeHtml(DesignSystem::url('showcase/showcase.css')) ?>">
     <?= DesignSystem::scripts() ?>
 </head>
 <body class="sc-page">
@@ -600,7 +613,7 @@ echo new Textarea("Message", name: "message", placeholder: "How can we help?",
                             foreach ($sets as $name => $icons) {
                                 echo "<span class=\"sc-matrix-label\">$name</span>";
                                 foreach ($icons as $icon) {
-                                    echo "<span class=\"icon\" style=\"--icon-url: url('/assets/icons/$icon.svg')\" title=\"$icon\" aria-hidden=\"true\"></span>";
+                                    echo "<span class=\"icon\" style=\"--icon-url: url('" . escapeHtml(DesignSystem::icon($icon)) . "')\" title=\"$icon\" aria-hidden=\"true\"></span>";
                                 }
                             }
                             echo "</div>";
@@ -608,7 +621,7 @@ echo new Textarea("Message", name: "message", placeholder: "How can we help?",
 
                         <?php printFigure('5.2', 'One icon, many colours: each one simply takes the colour of its text.', function () {
                             foreach (['var(--color-primary)', 'var(--color-accent)', 'var(--color-text-accent)', 'var(--color-error)', 'var(--color-success)', 'var(--color-text-muted)'] as $colour) {
-                                echo "<span class=\"icon\" style=\"--icon-url: url('/assets/icons/sun-outline.svg'); --icon-width: 40px; --icon-height: 40px; color: $colour\" aria-hidden=\"true\"></span>";
+                                echo "<span class=\"icon\" style=\"--icon-url: url('" . escapeHtml(DesignSystem::icon('sun-outline')) . "'); --icon-width: 40px; --icon-height: 40px; color: $colour\" aria-hidden=\"true\"></span>";
                             }
                         }); ?>
 
@@ -742,7 +755,7 @@ echo new SectionHeading("About EKO");
                                 title: "MS-80SH",
                                 label: "Class A",
                                 description: "Class A pyranometer with ventilator and heater for utility-scale PV",
-                                image: "/assets/images/ms80sh.png",
+                                image: DesignSystem::url("assets/images/ms80sh.png"),
                                 imageAlt: "MS-80SH Pyranometer",
                                 table: [
                                     "ISO 9060:2018" => "spectrally flat, Class A",
@@ -757,7 +770,7 @@ echo new SectionHeading("About EKO");
                                 title: "ICF-02",
                                 label: "New!",
                                 description: "From ISO standards and uncertainty budgets to fully automated indoor calibration, everything your lab needs to know, in one place.",
-                                image: "assets/images/icf-02.png",
+                                image: DesignSystem::url("assets/images/icf-02.png"),
                                 imageAlt: "EKO Instruments ICF-02 - Indoor Calibration Facility",
                                 table: [
                                     ["Standard", "IS0 9847:2023"],
@@ -875,7 +888,7 @@ echo new ProductCard(
                                 email: "jane.doe@example.com",
                                 phone: "+31 (0)70 123 4567",
                                 website: "www.eko-instruments.com",
-                                image: "/assets/images/user-silhouette-02.svg",
+                                image: DesignSystem::url("assets/images/user-silhouette-02.svg"),
                                 button: "Contact Jane",
                                 buttonIcon: "envelope-outline"
                             );
@@ -952,7 +965,7 @@ echo new ContactCard(
                 <div class="sc-chapter-body sc-full">
                     <div class="sc-stack">
                         <?php printFigure('10.1', 'Application card and article card. The article title and description stop after three lines, and the share buttons open LinkedIn, X, Facebook or email.', function () {
-                            echo "<div class=\"sc-photo\" style=\"--sc-photo-icon: url('/assets/icons/sun-outline.svg')\">";
+                            echo "<div class=\"sc-photo\" style=\"--sc-photo-icon: url('" . escapeHtml(DesignSystem::icon('sun-outline')) . "')\">";
                             echo new ApplicationCard(
                                 title: "Solar Energy",
                                 description: "Resource assessment, performance monitoring and plant optimization.",
@@ -968,7 +981,7 @@ echo new ContactCard(
                                 readTime: "6 minutes read",
                                 share: true
                             );
-                            echo "<div class=\"sc-photo\" style=\"--sc-photo-icon: url('/assets/icons/temperature-outline.svg')\">";
+                            echo "<div class=\"sc-photo\" style=\"--sc-photo-icon: url('" . escapeHtml(DesignSystem::icon('temperature-outline')) . "')\">";
                             echo new ApplicationCard(
                                 title: "Meteorology",
                                 description: "Accurate radiation data for weather and climate networks.",
@@ -979,7 +992,7 @@ echo new ContactCard(
                         }, 'sc-stage-raised', 'background:var(--color-surface);'); ?>
 
                         <?php printFigure('10.2', 'Industry card. The whole card is a link; hover it to see the title underline.', function () {
-                            echo "<div class=\"sc-photo\" style=\"--sc-photo-icon: url('/assets/icons/bolt-outline.svg')\">";
+                            echo "<div class=\"sc-photo\" style=\"--sc-photo-icon: url('" . escapeHtml(DesignSystem::icon('bolt-outline')) . "')\">";
                             echo new IndustryCard(
                                 title: "Solar Energy",
                                 description: "Precision instruments for solar resource assessment, PV performance monitoring, and weather station integration.",
