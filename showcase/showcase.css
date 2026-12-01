@@ -78,18 +78,23 @@
 
 .sc-wordmark {
     display: flex;
-    align-items: baseline;
+    align-items: flex-end;
     gap: var(--space-small);
     color: var(--color-text-brand);
     text-decoration: none;
 }
 
-.sc-wordmark strong {
-    font-size: var(--font-size-2xlarge);
-    letter-spacing: var(--letter-spacing-heading);
+/* The EKO logo (assets/images/eko-logo.svg), used as a mask over the brand text colour so it follows the theme.
+   It is as tall as the "EKO" wordmark text it replaced, so the top bar keeps its height. */
+.sc-logo {
+    flex-shrink: 0;
+    height: var(--font-size-2xlarge);
+    aspect-ratio: 202 / 42;
+    background-color: currentColor;
+    mask: var(--sc-logo-url) no-repeat center / contain;
 }
 
-.sc-wordmark span {
+.sc-wordmark-label {
     font-size: var(--font-size-small);
     color: var(--color-text-muted);
 }

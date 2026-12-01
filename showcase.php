@@ -256,7 +256,10 @@ function escapeHtml($value) {
     <!-- Top bar -->
     <header class="sc-topbar">
         <div class="sc-wrap">
-            <a class="sc-wordmark" href="#top"><strong>EKO</strong><span>Design System</span></a>
+            <a class="sc-wordmark" href="#top">
+                <span class="sc-logo" role="img" aria-label="EKO Instruments" style="--sc-logo-url: url('<?= escapeHtml(DesignSystem::url('assets/images/eko-logo.svg')) ?>')"></span>
+                <span class="sc-wordmark-label">Design System</span>
+            </a>
             <nav class="sc-topbar-links" aria-label="Chapters">
                 <a class="nav-item" href="#foundations">Foundations</a>
                 <a class="nav-item" href="#buttons">Components</a>
@@ -885,7 +888,7 @@ echo new ProductCard(
                                 first: "Jane Doe",
                                 second: "EKO Instruments B.V.",
                                 third: "Sales Engineer",
-                                email: "jane.doe@example.com",
+                                email: "jane.doe@eko.com",
                                 phone: "+31 (0)70 123 4567",
                                 website: "www.eko-instruments.com",
                                 image: DesignSystem::url("assets/images/user-silhouette-02.svg"),
