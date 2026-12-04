@@ -9,6 +9,7 @@ from eko_design_system import Accordion, Addon, Button, DesignSystem, SectionHea
 from eko_design_system.cards import ApplicationCard, ArticleCard, ContactCard, IndustryCard, ProductCard
 from eko_design_system.fields import Dropdown, Input, Search, Textarea
 from eko_design_system.navigation import Breadcrumb, NavItem
+from eko_design_system.toggles import Checkbox, Toggle
 
 
 class TemplateHelpers:
@@ -39,6 +40,8 @@ class TemplateHelpers:
     Textarea = Textarea
     Dropdown = Dropdown
     Search = Search
+    Toggle = Toggle
+    Checkbox = Checkbox
     ProductCard = ProductCard
     ContactCard = ContactCard
     ApplicationCard = ApplicationCard

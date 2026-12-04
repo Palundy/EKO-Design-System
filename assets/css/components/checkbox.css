@@ -1,0 +1,137 @@
+/*
+ * Checkbox: a native checkbox with a drawn box and a label (EKO Q/Checkbox).
+ *
+ *     <label class="checkbox">
+ *         <input type="checkbox" class="checkbox-input" name="sensors[]" value="12" checked>
+ *         <span class="checkbox-box" aria-hidden="true"></span>
+ *         <span class="checkbox-label">Sensor #12 Northeast</span>
+ *     </label>
+ *
+ * The native input is hidden visually but stays focusable, keyboard operable and part of the form.
+ * The box follows it as its next sibling, so every state hangs on the input:
+ * hover, `:focus-visible`, `:checked`, `:disabled` and `:disabled:checked`.
+ * The tick is a mask over `--checkbox-check-color`, so it takes any colour.
+ */
+
+
+/* Base */
+.checkbox {
+    /* Tokens: size and type */
+    --checkbox-size: var(--icon-size-medium);
+    --checkbox-gap: var(--space-small);
+    --checkbox-border-width: var(--border-width-thin);
+    --checkbox-border-radius: 3px;
+    --checkbox-font-size: var(--font-size-medium);
+    --checkbox-focus-width: var(--border-width-thick);
+    --checkbox-focus-offset: var(--space-3xsmall);
+    --checkbox-transition-duration: var(--duration-fast);
+    --checkbox-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='black' stroke-width='2.4'%3E%3Cpath d='M2.5 7.5l3 3 6-7'/%3E%3C/svg%3E");
+    --checkbox-check-size: 14px;
+
+    /* Tokens: colours */
+    --checkbox-bg: var(--color-surface);
+    --checkbox-border-color: var(--color-border-strong);
+    --checkbox-text: var(--color-text);
+    --checkbox-checked-bg: var(--color-primary);
+    --checkbox-check-color: var(--color-text-on-color);
+    --checkbox-hover-border-color: var(--color-border-brand);
+    --checkbox-focus-color: var(--color-border-focus);
+    --checkbox-disabled-bg: var(--color-surface-disabled);
+    --checkbox-disabled-border-color: var(--color-border);
+    --checkbox-disabled-checked-bg: var(--color-disabled);
+    --checkbox-disabled-text: var(--color-text-muted);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--checkbox-gap);
+    font-size: var(--checkbox-font-size);
+    color: var(--checkbox-text);
+    cursor: pointer;
+    user-select: none;
+}
+
+
+/* Child elements: the native input, hidden visually but still focusable and part of the form */
+.checkbox .checkbox-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    clip-path: inset(50%);
+    overflow: hidden;
+    opacity: 0;
+}
+
+/* Child elements: the drawn box with its tick */
+.checkbox .checkbox-box {
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    width: var(--checkbox-size);
+    height: var(--checkbox-size);
+    background-color: var(--checkbox-bg);
+    border: var(--checkbox-border-width) solid var(--checkbox-border-color);
+    border-radius: var(--checkbox-border-radius);
+    transition: background-color var(--checkbox-transition-duration) ease, border-color var(--checkbox-transition-duration) ease;
+}
+
+.checkbox .checkbox-box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: var(--checkbox-check-size);
+    height: var(--checkbox-check-size);
+    background-color: var(--checkbox-check-color);
+    mask: var(--checkbox-check-icon) center / contain no-repeat;
+    opacity: 0;
+}
+
+
+/* States: hover */
+.checkbox:hover .checkbox-input:enabled:not(:checked) + .checkbox-box {
+    border-color: var(--checkbox-hover-border-color);
+}
+
+/* States: focus */
+.checkbox .checkbox-input:focus-visible + .checkbox-box {
+    outline: var(--checkbox-focus-width) solid var(--checkbox-focus-color);
+    outline-offset: var(--checkbox-focus-offset);
+}
+
+/* States: disabled */
+.checkbox:has(.checkbox-input:disabled) {
+    color: var(--checkbox-disabled-text);
+    cursor: not-allowed;
+}
+
+.checkbox .checkbox-input:disabled + .checkbox-box {
+    background-color: var(--checkbox-disabled-bg);
+    border-color: var(--checkbox-disabled-border-color);
+}
+
+/* States: checked (after disabled, so a disabled checked box gets its own fill below) */
+.checkbox .checkbox-input:checked + .checkbox-box {
+    background-color: var(--checkbox-checked-bg);
+    border-color: var(--checkbox-checked-bg);
+}
+
+.checkbox .checkbox-input:checked + .checkbox-box::after {
+    opacity: 1;
+}
+
+.checkbox .checkbox-input:disabled:checked + .checkbox-box {
+    background-color: var(--checkbox-disabled-checked-bg);
+    border-color: var(--checkbox-disabled-checked-bg);
+}
+
+
+/* Animations and media queries */
+@media (prefers-reduced-motion: reduce) {
+    .checkbox .checkbox-box {
+        transition: none;
+    }
+}

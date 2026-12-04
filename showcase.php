@@ -38,6 +38,9 @@ use EKO\DesignSystem\Cards\ArticleCard;
 use EKO\DesignSystem\Navigation\Breadcrumb;
 use EKO\DesignSystem\Navigation\NavItem;
 
+use EKO\DesignSystem\Toggles\Checkbox;
+use EKO\DesignSystem\Toggles\Toggle;
+
 use EKO\DesignSystem\Addons\EkoData\EkoData;
 use EKO\DesignSystem\Addons\EkoData\StatusTracker;
 use EKO\DesignSystem\Addons\Icf02\Icf02;
@@ -86,6 +89,8 @@ const CHAPTERS = [
     'image-cards' => ['Image cards', 'Applications, industries and stories, led by a photo.'],
     'spec-table' => ['Spec table', 'The full specifications, readable at a glance.'],
     'accordion' => ['Accordion', 'Questions that open into answers, one tap at a time.'],
+    'toggle' => ['Toggle', 'Two or more ways to look at the same thing, one tap apart.'],
+    'checkbox' => ['Checkbox', 'Yes or no, for each item on its own.'],
     'eko-data' => ['EKO Data addon', 'Status trackers that follow a deployment step by step.'],
     'icf-02' => ['ICF-02 addon', 'The calibration facility\'s main menu and its pincode sign-in.'],
 ];
@@ -1292,7 +1297,150 @@ echo new Accordion([
         </section>
 
 
-        <!-- 13 EKO Data addon -->
+        <!-- 13 Toggle -->
+        <section class="sc-chapter" id="toggle">
+            <div class="sc-wrap">
+                <?php printChapterHead('toggle', 'Components',
+                    'A row of joined options of which exactly one is selected, such as a map and a list view of the same results.
+                    Every option is a native radio button, so it works with a mouse, a touch screen and the arrow keys,
+                    and it submits its value with a form. Every option can start its own action.'); ?>
+                <div class="sc-chapter-body">
+                    <div class="sc-stack">
+                        <?php printFigure('13.1', 'Map and list view, with "List View" selected. Try it: each option runs its own <code>onchange</code> action, which writes the line below.', function () {
+                            echo "<div style=\"display: flex; flex-direction: column; align-items: center; gap: 16px\">";
+                            echo new Toggle(name: "sc-view", label: "View", value: "list", options: [
+                                ["label" => "Map View", "value" => "map", "icon" => "map-outline", "attributes" => ["onchange" => "document.getElementById('sc-view-output').textContent = 'Showing the results on a map.'"]],
+                                ["label" => "List View", "value" => "list", "icon" => "list-ul-solid", "attributes" => ["onchange" => "document.getElementById('sc-view-output').textContent = 'Showing the results as a list.'"]],
+                            ]);
+                            echo "<p id=\"sc-view-output\" aria-live=\"polite\">Showing the results as a list.</p>";
+                            echo "</div>";
+                        }); ?>
+
+                        <?php printFigure('13.2', 'Any number of options, with or without icons. "Year" is disabled.', function () {
+                            echo new Toggle(name: "sc-period", label: "Period", value: "week", options: [
+                                ["label" => "Day"],
+                                ["label" => "Week", "value" => "week"],
+                                ["label" => "Month"],
+                                ["label" => "Year", "disabled" => true],
+                            ]);
+                        }); ?>
+
+                        <?php printFigure('13.3', 'The states, frozen: hover and pressed on "Map View", keyboard focus on the selected option.', function () {
+                            echo "<div style=\"display: flex; flex-direction: column; align-items: center; gap: 24px\">";
+                            $options = [
+                                ["label" => "Map View", "value" => "map", "icon" => "map-outline"],
+                                ["label" => "List View", "value" => "list", "icon" => "list-ul-solid"],
+                            ];
+                            echo new Toggle(name: "sc-view-hover", label: "View", value: "list", options: $options, attributes: ["class" => "sc-force-hover"]);
+                            echo new Toggle(name: "sc-view-pressed", label: "View", value: "list", options: $options, attributes: ["class" => "sc-force-pressed"]);
+                            echo new Toggle(name: "sc-view-focus", label: "View", value: "list", options: $options, attributes: ["class" => "sc-force-focus"]);
+                            echo "</div>";
+                        }); ?>
+
+                        <?php printCode([
+                            'PHP' => '
+// 13.1: every option starts its own action
+echo new Toggle(name: "view", label: "View", value: "list", options: [
+    ["label" => "Map View", "value" => "map", "icon" => "map-outline", "attributes" => ["onchange" => "showMap()"]],
+    ["label" => "List View", "value" => "list", "icon" => "list-ul-solid", "attributes" => ["onchange" => "showList()"]],
+]);
+
+// 13.2: the value defaults to the label
+echo new Toggle(name: "period", label: "Period", value: "Week", options: [
+    ["label" => "Day"], ["label" => "Week"], ["label" => "Month"], ["label" => "Year", "disabled" => true],
+]);
+                            ',
+                            'Jinja' => '
+{# 13.1 #}
+{{ eko.Toggle(name = "view", label = "View", value = "list", options = [
+    {"label": "Map View", "value": "map", "icon": "map-outline", "attributes": {"onchange": "showMap()"}},
+    {"label": "List View", "value": "list", "icon": "list-ul-solid", "attributes": {"onchange": "showList()"}},
+]) }}
+
+{# 13.2 #}
+{{ eko.Toggle(name = "period", label = "Period", value = "Week", options = [
+    {"label": "Day"}, {"label": "Week"}, {"label": "Month"}, {"label": "Year", "disabled": True},
+]) }}
+                            ',
+                        ]); ?>
+                    </div>
+                    <?php printStates([
+                        'Default' => 'Blue outline, blue text and icon, divided by thin blue lines.',
+                        'Selected' => 'Filled blue with white text. Exactly one option is selected; it defaults to the first.',
+                        'Hover' => 'The light highlight background; the selected option turns a shade darker.',
+                        'Pressed' => 'A darker blue while the pointer is held down.',
+                        'Focus' => 'A 2px ring inside the option in its text colour (white on the selected one), for keyboard users. The arrow keys move the selection.',
+                        'Disabled' => 'Grey text, and it cannot be chosen. Set with <code>"disabled" =&gt; true</code>.',
+                        'Actions' => 'Give each option its own <code>onchange</code> in <code>"attributes"</code>, or listen once for <code>change</code> on the toggle.' . footnoteRef('toggle-events', 1),
+                    ]); ?>
+                </div>
+                <?php printFootnotes([
+                    'toggle-events' => '<code>change</code> fires when an option becomes selected, by click, touch or the arrow keys,
+                        and bubbles up to the toggle: <code>document.querySelector("#view-toggle").addEventListener("change", e =&gt; show(e.target.value));</code>
+                        It does not fire when the selected option is clicked again. Inside a <code>&lt;form&gt;</code>, the chosen value is
+                        submitted under the toggle\'s <code>name</code>.',
+                ]); ?>
+            </div>
+        </section>
+
+
+        <!-- 14 Checkbox -->
+        <section class="sc-chapter" id="checkbox">
+            <div class="sc-wrap">
+                <?php printChapterHead('checkbox', 'Components',
+                    'A box the user checks or clears, each one on its own, such as the sensors to include in an analysis.
+                    It is a native checkbox, so it works with a mouse, a touch screen and the space bar,
+                    and it submits its value with a form.'); ?>
+                <div class="sc-chapter-body">
+                    <div class="sc-stack">
+                        <?php printFigure('14.1', 'A list of sensors. Try it: each checkbox runs an <code>onchange</code> action, which counts the checked boxes below.', function () {
+                            $count = "this.closest('.sc-checkbox-list').querySelector('output').textContent = this.closest('.sc-checkbox-list').querySelectorAll(':checked').length + ' selected'";
+                            echo "<div class=\"sc-checkbox-list\" style=\"display: flex; flex-direction: column; align-items: flex-start; gap: 12px\">";
+                            echo new Checkbox("Sensor #12 Northeast", name: "sc-sensors[]", value: "12", checked: true, attributes: ["onchange" => $count]);
+                            echo new Checkbox("Sensor #34 Southeast", name: "sc-sensors[]", value: "34", attributes: ["onchange" => $count]);
+                            echo new Checkbox("Sensor #08 South", name: "sc-sensors[]", value: "8", disabled: true);
+                            echo "<output aria-live=\"polite\">1 selected</output>";
+                            echo "</div>";
+                        }); ?>
+
+                        <?php printFigure('14.2', 'The states: unchecked, checked, disabled, disabled and checked, and keyboard focus (frozen).', function () {
+                            echo "<div style=\"display: flex; flex-wrap: wrap; justify-content: center; gap: 24px\">";
+                            echo new Checkbox("Unchecked", name: "sc-check-states");
+                            echo new Checkbox("Checked", name: "sc-check-states", checked: true);
+                            echo new Checkbox("Disabled", name: "sc-check-states", disabled: true);
+                            echo new Checkbox("Disabled checked", name: "sc-check-states", checked: true, disabled: true);
+                            echo new Checkbox("Focus", name: "sc-check-states", checked: true, attributes: ["class" => "sc-force-focus"]);
+                            echo "</div>";
+                        }); ?>
+
+                        <?php printCode([
+                            'PHP' => '
+// 14.1: several checkboxes submit as one list under "sensors[]"
+echo new Checkbox("Sensor #12 Northeast", name: "sensors[]", value: "12", checked: true,
+    attributes: ["onchange" => "toggleSensor(this.value, this.checked)"]);
+echo new Checkbox("Sensor #08 South", name: "sensors[]", value: "8", disabled: true);
+                            ',
+                            'Jinja' => '
+{# 14.1 #}
+{{ eko.Checkbox("Sensor #12 Northeast", name = "sensors[]", value = "12", checked = True,
+    attributes = {"onchange": "toggleSensor(this.value, this.checked)"}) }}
+{{ eko.Checkbox("Sensor #08 South", name = "sensors[]", value = "8", disabled = True) }}
+                            ',
+                        ]); ?>
+                    </div>
+                    <?php printStates([
+                        'Unchecked' => 'A white 20px box with a grey border; the border turns blue on hover.',
+                        'Checked' => 'Filled blue with a white tick. Set with <code>checked: true</code>.',
+                        'Focus' => 'A 2px blue ring around the box, for keyboard users. The space bar checks and clears it.',
+                        'Disabled' => 'A grey box and grey text, and it cannot be changed. Checked, the box is filled grey.',
+                        'Actions' => 'Give it an <code>onchange</code> in <code>attributes</code> and read <code>this.checked</code>, or listen once for the bubbling <code>change</code> on a list or form.',
+                    ]); ?>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 15 EKO Data addon -->
         <section class="sc-chapter" id="eko-data">
             <div class="sc-wrap">
                 <?php printChapterHead('eko-data', 'Addons',
@@ -1301,7 +1449,7 @@ echo new Accordion([
                     <code>DesignSystem::enableAddon(EkoData::class)</code>; its classes and tokens start with <code>ekodata-</code>.'); ?>
                 <div class="sc-chapter-body">
                     <div class="sc-stack">
-                        <?php printFigure('13.1', 'A deployment in progress: three steps done, the image build running, two steps to go.', function () {
+                        <?php printFigure('15.1', 'A deployment in progress: three steps done, the image build running, two steps to go.', function () {
                             echo "<div style=\"width: 100%; max-width: 640px\">";
                             echo new StatusTracker(
                                 title: "Deployment status",
@@ -1320,7 +1468,7 @@ echo new Accordion([
                             echo "</div>";
                         }); ?>
 
-                        <?php printFigure('13.2', 'A failed step turns its marker and the progress bar red, and its detail line explains why.', function () {
+                        <?php printFigure('15.2', 'A failed step turns its marker and the progress bar red, and its detail line explains why.', function () {
                             echo "<div style=\"width: 100%; max-width: 640px\">";
                             echo new StatusTracker(
                                 title: "Deployment status",
@@ -1384,7 +1532,7 @@ echo new StatusTracker(
         </section>
 
 
-        <!-- 14 ICF-02 addon -->
+        <!-- 16 ICF-02 addon -->
         <section class="sc-chapter" id="icf-02">
             <div class="sc-wrap">
                 <?php printChapterHead('icf-02', 'Addons',
@@ -1394,7 +1542,7 @@ echo new StatusTracker(
                     Switch it on with <code>DesignSystem::enableAddon(Icf02::class)</code>; its classes and tokens start with <code>icf02-</code>.'); ?>
                 <div class="sc-chapter-body">
                     <div class="sc-stack">
-                        <?php printFigure('14.1', 'The ICF-02 menu with "Calibrate" as the current page. Here it is 720px tall; in the app it fills the height of the window.', function () {
+                        <?php printFigure('16.1', 'The ICF-02 menu with "Calibrate" as the current page. Here it is 720px tall; in the app it fills the height of the window.', function () {
                             echo new Sidebar(
                                 logo: SHOWCASE_LOGO,
                                 groups: [
@@ -1482,7 +1630,7 @@ echo new Sidebar(
                             ',
                         ]); ?>
 
-                        <?php printFigure('14.2', 'The pincode card. Try it: click the keys or type on your keyboard, then press Enter. <code>1234</code> unlocks it; any other pincode is rejected.', function () {
+                        <?php printFigure('16.2', 'The pincode card. Try it: click the keys or type on your keyboard, then press Enter. <code>1234</code> unlocks it; any other pincode is rejected.', function () {
                             echo new Pincode(
                                 title: "ICF-02 · Unit 005",
                                 logo: SHOWCASE_LOGO,
@@ -1491,7 +1639,7 @@ echo new Sidebar(
                             );
                         }, 'sc-stage-raised'); ?>
 
-                        <?php printFigure('14.3', 'The two answers: a wrong pincode shakes and turns red, a right one opens the shackle and turns green.', function () {
+                        <?php printFigure('16.3', 'The two answers: a wrong pincode shakes and turns red, a right one opens the shackle and turns green.', function () {
                             echo new Pincode(title: "ICF-02 · Unit 005", state: "error");
                             echo new Pincode(title: "ICF-02 · Unit 005", state: "unlocked", unlockedMessage: "Welcome back");
                         }, 'sc-stage-raised'); ?>
@@ -1624,7 +1772,7 @@ document.addEventListener("icf02-pincode-unlocked", () => location.reload());
             window.addEventListener('scroll', updateProgress, { passive: true });
             updateProgress();
 
-            // ICF-02 pincode demo (figure 14.2): 1234 unlocks it, any other pincode is rejected, as a server would answer.
+            // ICF-02 pincode demo (figure 16.2): 1234 unlocks it, any other pincode is rejected, as a server would answer.
             // Once unlocked, the card locks again after a moment so it can be tried again
             document.addEventListener('icf02-pincode-submit', function (event) {
                 setTimeout(function () {

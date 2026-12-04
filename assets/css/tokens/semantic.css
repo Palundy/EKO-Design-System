@@ -109,6 +109,7 @@
 
     /* Colour: borders */
     --color-border: var(--brand-light-grey);
+    --color-border-strong: var(--brand-eko-grey);
     --color-border-brand: var(--brand-eko-blue);
     --color-border-focus: var(--brand-eko-blue);
 

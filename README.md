@@ -247,6 +247,8 @@ Replace `vX.Y.Z` with the release you want and update the tag in your `requireme
 | Accordion (collapsible list, e.g. FAQ) | `use EKO\DesignSystem\Accordion;` | `from eko_design_system import Accordion` |
 | Input, Textarea, Dropdown, Search | `use EKO\DesignSystem\Fields\Input;` | `from eko_design_system.fields import Input` |
 | Product, contact, application, industry and article cards | `use EKO\DesignSystem\Cards\ProductCard;` | `from eko_design_system.cards import ProductCard` |
+| Toggle (joined options, one selected, e.g. map/list view) | `use EKO\DesignSystem\Toggles\Toggle;` | `from eko_design_system.toggles import Toggle` |
+| Checkbox | `use EKO\DesignSystem\Toggles\Checkbox;` | `from eko_design_system.toggles import Checkbox` |
 | Breadcrumb, navigation item | `use EKO\DesignSystem\Navigation\Breadcrumb;` | `from eko_design_system.navigation import Breadcrumb` |
 
 In Jinja templates, every component is also available as `eko.<Name>`, such as `{{ eko.ProductCard(title = "MS-80SH") }}`.

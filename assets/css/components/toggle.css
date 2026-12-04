@@ -1,0 +1,139 @@
+/*
+ * Toggle: a row of two or more joined options, of which exactly one is selected (e.g., "Map View" / "List View").
+ * Each option is a native radio button, so it works without a script, with the arrow keys and in forms:
+ *
+ *     <div class="toggle" role="radiogroup" aria-label="View">
+ *         <label class="toggle-option">
+ *             <input type="radio" class="toggle-input" name="view" value="map" checked>
+ *             <span class="icon" style="--icon-url: url('…')" aria-hidden="true"></span>
+ *             <span class="toggle-label">Map View</span>
+ *         </label>
+ *         …
+ *     </div>
+ *
+ * The radio is hidden visually; the label is the visible button. States: hover, `:focus-visible` (on the radio),
+ * `:checked` (the selected option, filled) and `:disabled` (per option).
+ */
+
+
+/* Base */
+.toggle {
+    /* Tokens: size and type (EKO Q/View toggle: the same size as a medium button) */
+    --toggle-height: 32px;
+    --toggle-padding-x: var(--space-large);
+    --toggle-gap: var(--space-small);
+    --toggle-border-width: var(--border-width-thin);
+    --toggle-border-radius: var(--radius-medium);
+    --toggle-font-size: var(--font-size-medium);
+    --toggle-font-weight: var(--font-weight-regular);
+    --toggle-icon-size: var(--icon-size-medium);
+    --toggle-focus-width: var(--border-width-thick);
+    --toggle-focus-offset: var(--space-3xsmall);
+    --toggle-transition-duration: var(--duration-fast);
+
+    /* Tokens: colours */
+    --toggle-bg: var(--color-surface);
+    --toggle-text: var(--color-primary);
+    --toggle-border-color: var(--color-primary);
+    --toggle-selected-bg: var(--color-primary);
+    --toggle-selected-text: var(--color-text-on-color);
+    --toggle-disabled-text: var(--color-text-disabled);
+
+    /* Tokens: derived state colours */
+    --toggle-bg-hover: var(--color-surface-highlight);
+    --toggle-selected-bg-hover: color-mix(in srgb, var(--toggle-selected-bg), var(--state-overlay-color) var(--state-hover-overlay));
+    --toggle-selected-bg-active: color-mix(in srgb, var(--toggle-selected-bg), var(--state-overlay-color) var(--state-active-overlay));
+
+    display: inline-flex;
+    vertical-align: middle;
+    max-width: 100%;
+    overflow: hidden;
+    background-color: var(--toggle-bg);
+    border: var(--toggle-border-width) solid var(--toggle-border-color);
+    border-radius: var(--toggle-border-radius);
+}
+
+
+/* Child elements: the options, divided by a line */
+.toggle .toggle-option {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--toggle-gap);
+    box-sizing: border-box;
+    height: var(--toggle-height);
+    padding: 0 var(--toggle-padding-x);
+    color: var(--toggle-text);
+    font-size: var(--toggle-font-size);
+    font-weight: var(--toggle-font-weight);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--toggle-transition-duration) ease;
+}
+
+.toggle .toggle-option + .toggle-option {
+    border-left: var(--toggle-border-width) solid var(--toggle-border-color);
+}
+
+.toggle .icon {
+    --icon-width: var(--toggle-icon-size);
+    --icon-height: var(--toggle-icon-size);
+    flex: none;
+}
+
+/* Child elements: the radio, hidden visually but still focusable and part of the form */
+.toggle .toggle-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    clip-path: inset(50%);
+    overflow: hidden;
+    opacity: 0;
+}
+
+
+/* States: hover */
+.toggle .toggle-option:hover:not(:has(.toggle-input:checked, .toggle-input:disabled)) {
+    background-color: var(--toggle-bg-hover);
+}
+
+.toggle .toggle-option:hover:has(.toggle-input:checked:enabled) {
+    background-color: var(--toggle-selected-bg-hover);
+}
+
+/* States: active */
+.toggle .toggle-option:active:has(.toggle-input:enabled) {
+    background-color: var(--toggle-selected-bg-active);
+    color: var(--toggle-selected-text);
+}
+
+/* States: focus. The ring takes the option's text colour, so it shows on the filled option too */
+.toggle .toggle-option:has(.toggle-input:focus-visible) {
+    outline: var(--toggle-focus-width) solid currentColor;
+    outline-offset: calc((var(--toggle-focus-width) + var(--toggle-focus-offset)) * -1);
+}
+
+/* States: disabled */
+.toggle .toggle-option:has(.toggle-input:disabled) {
+    color: var(--toggle-disabled-text);
+    cursor: not-allowed;
+}
+
+/* States: selected */
+.toggle .toggle-option:has(.toggle-input:checked) {
+    background-color: var(--toggle-selected-bg);
+    color: var(--toggle-selected-text);
+}
+
+
+/* Animations and media queries */
+@media (prefers-reduced-motion: reduce) {
+    .toggle .toggle-option {
+        transition: none;
+    }
+}

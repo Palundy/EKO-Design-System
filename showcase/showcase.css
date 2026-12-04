@@ -732,6 +732,25 @@
     outline-offset: calc(var(--accordion-focus-width) * -1);
 }
 
+.toggle.sc-force-hover .toggle-option:not(:has(.toggle-input:checked, .toggle-input:disabled)) {
+    background-color: var(--toggle-bg-hover);
+}
+
+.toggle.sc-force-pressed .toggle-option:not(:has(.toggle-input:checked, .toggle-input:disabled)) {
+    background-color: var(--toggle-selected-bg-active);
+    color: var(--toggle-selected-text);
+}
+
+.toggle.sc-force-focus .toggle-option:has(.toggle-input:checked) {
+    outline: var(--toggle-focus-width) solid currentColor;
+    outline-offset: calc((var(--toggle-focus-width) + var(--toggle-focus-offset)) * -1);
+}
+
+.checkbox .checkbox-input.sc-force-focus + .checkbox-box {
+    outline: var(--checkbox-focus-width) solid var(--checkbox-focus-color);
+    outline-offset: var(--checkbox-focus-offset);
+}
+
 
 /* Decorated card photos: the brand colours instead of the grey placeholder */
 .sc-photo .card-image {

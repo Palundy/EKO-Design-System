@@ -43,6 +43,7 @@
 
     /* Colour: borders */
     --color-border: var(--brand-sky-ice);
+    --color-border-strong: var(--brand-sky-slate);
     --color-border-brand: var(--brand-sky-blue);
     --color-border-focus: var(--brand-sky-aqua);
 

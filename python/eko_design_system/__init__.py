@@ -9,6 +9,7 @@ from eko_design_system import DesignSystem, Button, SectionHeading, SpecTable, A
 from eko_design_system.fields import Input, Textarea, Dropdown, Search
 from eko_design_system.cards import ProductCard, ContactCard, ApplicationCard, IndustryCard, ArticleCard
 from eko_design_system.navigation import Breadcrumb, NavItem
+from eko_design_system.toggles import Toggle, Checkbox
 ```
 
 Addons (application-specific components) live in `eko_design_system.addons.<name>`, a namespace package,
