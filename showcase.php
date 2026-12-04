@@ -50,6 +50,7 @@ use EKO\DesignSystem\Addons\Icf02\Icf02;
 use EKO\DesignSystem\Addons\Icf02\Pincode;
 use EKO\DesignSystem\Addons\Icf02\Sidebar;
 use EKO\DesignSystem\Addons\EkoQ\EkoQ;
+use EKO\DesignSystem\Addons\EkoQ\LocationCard as EkoQLocationCard;
 use EKO\DesignSystem\Addons\EkoQ\Table as EkoQTable;
 
 
@@ -99,7 +100,7 @@ const CHAPTERS = [
     'checkbox' => ['Checkbox', 'Yes or no, for each item on its own.'],
     'eko-data' => ['EKO Data addon', 'Status trackers that follow a deployment step by step.'],
     'icf-02' => ['ICF-02 addon', 'The calibration facility\'s main menu and its pincode sign-in.'],
-    'eko-q' => ['EKO Q addon', 'The sensor table of the EKO Q app, sorted with one click.'],
+    'eko-q' => ['EKO Q addon', 'The sensor table of the EKO Q app, sorted with one click, and its location cards.'],
 ];
 
 
@@ -125,7 +126,7 @@ const FIGURE_TITLES = [
     '14.1' => 'A list of sensors', '14.2' => 'States',
     '15.1' => 'In progress', '15.2' => 'A failed step',
     '16.1' => 'Sidebar', '16.2' => 'Pincode', '16.3' => 'Wrong and right',
-    '17.1' => 'Sensors table', '17.2' => 'Empty table',
+    '17.1' => 'Sensors table', '17.2' => 'Empty table', '17.3' => 'Location cards',
 ];
 
 
@@ -1876,7 +1877,7 @@ document.addEventListener("icf02-pincode-unlocked", () => location.reload());
             <div class="sc-wrap">
                 <?php printChapterHead('eko-q', 'Addons',
                     'The EKO Q addon holds the components of the EKO Q app. Its table lists sensors with their model, position and actions,
-                    and sorts by any column with one click. Switch it on with <code>DesignSystem::enableAddon(EkoQ::class)</code>;
+                    and sorts by any column with one click; its location cards show a site in the map and list views. Switch it on with <code>DesignSystem::enableAddon(EkoQ::class)</code>;
                     its classes and tokens start with <code>ekoq-</code>.'); ?>
                 <div class="sc-chapter-body">
                     <div class="sc-stack">
@@ -1992,6 +1993,62 @@ document.addEventListener("ekoq-table-sort", (event) => {
 </script>
                             ',
                         ]); ?>
+
+                        <?php printFigure('17.3', 'Location cards: the site name links to the site, the info and more icons are its actions, and the rows give its position. Without a <code>url</code> the title is plain text; empty rows are left out.', function () {
+                            $actions = fn($site) => [
+                                ["label" => "Site information", "icon" => "info-outline", "url" => "#fig-17-3"],
+                                ["label" => "More actions", "icon" => "ellipsis-v-solid", "attributes" => ["data-site" => $site]],
+                            ];
+                            echo new EkoQLocationCard(
+                                title: "Belgium",
+                                url: "#fig-17-3",
+                                rows: ["Latitude" => "49.8411° (N)", "Longitude" => "10.2981° (E)", "Altitude" => "10 m"],
+                                actions: $actions("belgium")
+                            );
+                            echo new EkoQLocationCard(
+                                title: "Den Haag Rooftop Station",
+                                url: "#fig-17-3",
+                                rows: ["Latitude" => "52.0705° (N)", "Longitude" => "4.3007° (E)", "Altitude" => null],
+                                actions: $actions("den-haag")
+                            );
+                            echo new EkoQLocationCard(
+                                title: "Tokyo",
+                                rows: ["Latitude" => "35.6762° (N)", "Longitude" => "139.6503° (E)", "Altitude" => "40 m"]
+                            );
+                        }); ?>
+
+                        <?php printCode([
+                            'PHP' => '
+use EKO\DesignSystem\Addons\EkoQ\LocationCard;
+
+echo new LocationCard(
+    title: "Belgium",
+    url: "/sites/belgium",       // leave out for a plain title
+    rows: [
+        "Latitude" => "49.8411° (N)",   // the colon after the label comes from CSS
+        "Longitude" => "10.2981° (E)",
+        "Altitude" => "10 m",
+    ],
+    actions: [
+        ["label" => "Site information", "icon" => "info-outline", "url" => "/sites/belgium/info"],
+        ["label" => "More actions", "icon" => "ellipsis-v-solid", "attributes" => ["data-site" => "belgium"]],
+    ],
+    headingLevel: 3
+);
+                            ',
+                            'Jinja' => '
+{{ eko.eko_q.LocationCard(
+    title = "Belgium",
+    url = "/sites/belgium",
+    rows = {"Latitude": "49.8411° (N)", "Longitude": "10.2981° (E)", "Altitude": "10 m"},
+    actions = [
+        {"label": "Site information", "icon": "info-outline", "url": "/sites/belgium/info"},
+        {"label": "More actions", "icon": "ellipsis-v-solid", "attributes": {"data-site": "belgium"}},
+    ],
+    heading_level = 3
+) }}
+                            ',
+                        ]); ?>
                     </div>
                     <?php printStates([
                         'Sorted column' => 'Its header is bold and blue with an arrow: down for descending, up for ascending. It carries <code>aria-sort</code>, so screen readers announce the order.',
@@ -2001,6 +2058,7 @@ document.addEventListener("ekoq-table-sort", (event) => {
                         'Links and actions' => 'A cell with a <code>url</code> is a blue link that underlines on hover. Actions are grey icon buttons that turn blue on hover; their label is the tooltip and the name for screen readers.',
                         'Narrow screens' => 'The table keeps its columns and scrolls sideways.',
                         'Empty' => 'One row with <code>emptyText</code> ("No rows to show" by default).',
+                        'Location card' => 'The title link loses its underline on hover; a long title ends in an ellipsis. Actions are grey icons that turn blue on hover, named by their label. Keyboard focus shows an outline on the link and the actions.',
                     ]); ?>
                 </div>
             </div>

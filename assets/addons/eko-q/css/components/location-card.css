@@ -1,0 +1,169 @@
+/*
+ * EKO Q location card (EKO Q/Card/Location, for the sites in the map and list views): a white card with a blue
+ * border, the site's name as an underlined title, icon-only actions next to it and label/value rows.
+ *
+ *     <article class="ekoq-location-card">
+ *         <div class="ekoq-location-card-head">
+ *             <h3 class="ekoq-location-card-title"><a href="…">Belgium</a></h3>
+ *             <div class="ekoq-location-card-actions">
+ *                 <button type="button" class="ekoq-location-card-action" aria-label="More actions"><span class="icon" aria-hidden="true"></span></button>
+ *             </div>
+ *         </div>
+ *         <dl class="ekoq-location-card-rows">
+ *             <div class="ekoq-location-card-row"><dt>Latitude</dt><dd>49.8411° (N)</dd></div>
+ *         </dl>
+ *     </article>
+ *
+ * The colon after each label is added here (`--ekoq-location-card-label-suffix`). A long title is cut off with an ellipsis.
+ * States: the title link loses its underline on hover; the actions turn blue on hover; keyboard focus shows an outline.
+ */
+
+
+/* Base */
+.ekoq-location-card {
+    /* Tokens: card */
+    --ekoq-location-card-width: 289px;
+    --ekoq-location-card-min-height: 155px;
+    --ekoq-location-card-padding: var(--space-medium);
+    --ekoq-location-card-gap: var(--space-large);
+    --ekoq-location-card-bg: var(--color-surface);
+    --ekoq-location-card-border-width: var(--border-width-thin);
+    --ekoq-location-card-border-color: var(--color-border-brand);
+    --ekoq-location-card-border-radius: var(--radius-large);
+    --ekoq-location-card-letter-spacing: 1px;
+
+    /* Tokens: title */
+    --ekoq-location-card-title-font-size: 24px;
+    --ekoq-location-card-title-line-height: 32px;
+    --ekoq-location-card-title-font-weight: var(--font-weight-medium);
+    --ekoq-location-card-title-color: var(--color-text-brand);
+
+    /* Tokens: actions */
+    --ekoq-location-card-actions-gap: 9px;
+    --ekoq-location-card-action-color: var(--color-text-muted);
+    --ekoq-location-card-action-hover-color: var(--color-text-brand);
+    --ekoq-location-card-action-icon-size: var(--icon-size-medium);
+
+    /* Tokens: rows */
+    --ekoq-location-card-rows-gap: 5px;
+    --ekoq-location-card-row-font-size: 14px;
+    --ekoq-location-card-row-line-height: 24px;
+    --ekoq-location-card-row-font-weight: var(--font-weight-medium);
+    --ekoq-location-card-label-width: 87px;
+    --ekoq-location-card-label-color: var(--color-text-brand);
+    --ekoq-location-card-label-suffix: ":";
+    --ekoq-location-card-value-color: var(--color-text);
+
+    /* Tokens: focus */
+    --ekoq-location-card-focus-width: var(--border-width-thick);
+    --ekoq-location-card-focus-color: var(--color-border-focus);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--ekoq-location-card-gap);
+    box-sizing: border-box;
+    width: var(--ekoq-location-card-width);
+    max-width: 100%;
+    min-height: var(--ekoq-location-card-min-height);
+    padding: var(--ekoq-location-card-padding);
+    letter-spacing: var(--ekoq-location-card-letter-spacing);
+    background-color: var(--ekoq-location-card-bg);
+    border: var(--ekoq-location-card-border-width) solid var(--ekoq-location-card-border-color);
+    border-radius: var(--ekoq-location-card-border-radius);
+}
+
+
+/* Child elements: the head, title and actions on one line */
+.ekoq-location-card .ekoq-location-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-small);
+}
+
+.ekoq-location-card .ekoq-location-card-title {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    font-size: var(--ekoq-location-card-title-font-size);
+    line-height: var(--ekoq-location-card-title-line-height);
+    font-weight: var(--ekoq-location-card-title-font-weight);
+    color: var(--ekoq-location-card-title-color);
+    text-decoration: underline;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.ekoq-location-card .ekoq-location-card-title a {
+    color: inherit;
+    text-decoration: inherit;
+}
+
+.ekoq-location-card .ekoq-location-card-actions {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--ekoq-location-card-actions-gap);
+}
+
+.ekoq-location-card .ekoq-location-card-action {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    color: var(--ekoq-location-card-action-color);
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.ekoq-location-card .ekoq-location-card-action .icon {
+    --icon-width: var(--ekoq-location-card-action-icon-size);
+    --icon-height: var(--ekoq-location-card-action-icon-size);
+}
+
+/* Child elements: the rows, label and value in a fixed-width grid */
+.ekoq-location-card .ekoq-location-card-rows {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ekoq-location-card-rows-gap);
+    margin: 0;
+}
+
+.ekoq-location-card .ekoq-location-card-row {
+    display: grid;
+    grid-template-columns: var(--ekoq-location-card-label-width) auto;
+    font-size: var(--ekoq-location-card-row-font-size);
+    line-height: var(--ekoq-location-card-row-line-height);
+    font-weight: var(--ekoq-location-card-row-font-weight);
+}
+
+.ekoq-location-card .ekoq-location-card-row dt {
+    color: var(--ekoq-location-card-label-color);
+}
+
+.ekoq-location-card .ekoq-location-card-row dt::after {
+    content: var(--ekoq-location-card-label-suffix);
+}
+
+.ekoq-location-card .ekoq-location-card-row dd {
+    margin: 0;
+    color: var(--ekoq-location-card-value-color);
+    white-space: nowrap;
+}
+
+
+/* States: hover */
+.ekoq-location-card .ekoq-location-card-title a:hover {
+    text-decoration: none;
+}
+
+.ekoq-location-card .ekoq-location-card-action:hover {
+    color: var(--ekoq-location-card-action-hover-color);
+}
+
+/* States: focus */
+.ekoq-location-card .ekoq-location-card-title a:focus-visible,
+.ekoq-location-card .ekoq-location-card-action:focus-visible {
+    outline: var(--ekoq-location-card-focus-width) solid var(--ekoq-location-card-focus-color);
+    outline-offset: var(--border-width-thin);
+}
