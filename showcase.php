@@ -49,6 +49,8 @@ use EKO\DesignSystem\Addons\EkoData\StatusTracker;
 use EKO\DesignSystem\Addons\Icf02\Icf02;
 use EKO\DesignSystem\Addons\Icf02\Pincode;
 use EKO\DesignSystem\Addons\Icf02\Sidebar;
+use EKO\DesignSystem\Addons\EkoQ\EkoQ;
+use EKO\DesignSystem\Addons\EkoQ\Table as EkoQTable;
 
 
 // In this repository the files are served from the web root; a published showcase gets its folder's URL from the generated page
@@ -57,6 +59,7 @@ DesignSystem::setBaseUrl(defined('EKO_SHOWCASE_BASE_URL') ? EKO_SHOWCASE_BASE_UR
 // The showcase shows every addon too, so their stylesheets are linked in the head
 DesignSystem::enableAddon(EkoData::class);
 DesignSystem::enableAddon(Icf02::class);
+DesignSystem::enableAddon(EkoQ::class);
 
 
 /** The EKO logo for the ICF-02 sidebar example. The addon ships no logo (apps pass their own URL), so the showcase inlines one. */
@@ -96,6 +99,7 @@ const CHAPTERS = [
     'checkbox' => ['Checkbox', 'Yes or no, for each item on its own.'],
     'eko-data' => ['EKO Data addon', 'Status trackers that follow a deployment step by step.'],
     'icf-02' => ['ICF-02 addon', 'The calibration facility\'s main menu and its pincode sign-in.'],
+    'eko-q' => ['EKO Q addon', 'The sensor table of the EKO Q app, sorted with one click.'],
 ];
 
 
@@ -121,6 +125,7 @@ const FIGURE_TITLES = [
     '14.1' => 'A list of sensors', '14.2' => 'States',
     '15.1' => 'In progress', '15.2' => 'A failed step',
     '16.1' => 'Sidebar', '16.2' => 'Pincode', '16.3' => 'Wrong and right',
+    '17.1' => 'Sensors table', '17.2' => 'Empty table',
 ];
 
 
@@ -1860,6 +1865,142 @@ document.addEventListener("icf02-pincode-unlocked", () => location.reload());
                         'Pincode: error' => 'The lock and dots shake and turn red, and the message says the pincode was wrong. The next key starts over.',
                         'Pincode: unlocked' => 'The shackle lifts and swings open, a ring pulses out, and the lock, dots and message turn green.',
                         'Reduced motion' => 'No shaking, swinging or pulsing; the colours and the message still show every state.',
+                    ]); ?>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 17 EKO Q addon -->
+        <section class="sc-chapter" id="eko-q">
+            <div class="sc-wrap">
+                <?php printChapterHead('eko-q', 'Addons',
+                    'The EKO Q addon holds the components of the EKO Q app. Its table lists sensors with their model, position and actions,
+                    and sorts by any column with one click. Switch it on with <code>DesignSystem::enableAddon(EkoQ::class)</code>;
+                    its classes and tokens start with <code>ekoq-</code>.'); ?>
+                <div class="sc-chapter-body">
+                    <div class="sc-stack">
+                        <?php printFigure('17.1', 'The sensors table, sorted by name. Try it: click a column header to sort by it, and again to reverse it. Altitudes sort as numbers (184 m before 1,284 m), latitudes by their <code>sort</code> value, so south comes before north.', function () {
+                            $actions = fn($id) => ["actions" => [
+                                ["label" => "Sensor information", "icon" => "info-outline", "attributes" => ["data-sensor" => $id]],
+                                ["label" => "More actions", "icon" => "ellipsis-v-solid", "attributes" => ["data-sensor" => $id]],
+                            ]];
+                            $sensor = fn($name) => ["text" => $name, "url" => "#fig-17-1"];
+                            $latitude = fn($degrees) => ["text" => abs($degrees) . "° " . ($degrees < 0 ? "S" : "N"), "sort" => $degrees];
+                            echo "<div style=\"width: 100%\">";
+                            echo new EkoQTable(
+                                columns: [
+                                    "name" => "Sensor Name",
+                                    "model" => "Sensor Model",
+                                    "latitude" => "Latitude",
+                                    "longitude" => "Longitude",
+                                    "tilt" => "Tilt",
+                                    "azimuth" => "Azimuth",
+                                    "altitude" => "Altitude",
+                                    "actions" => ["label" => "Actions", "sortable" => false],
+                                ],
+                                rows: [
+                                    ["name" => $sensor("Sensor Irradiance"), "model" => "MS-80SH", "latitude" => $latitude(34.12), "longitude" => "118.24° W", "tilt" => "34°", "azimuth" => "24° (Northeast)", "altitude" => "1,284 m", "actions" => $actions(1)],
+                                    ["name" => $sensor("Sensor #34 Southeast"), "model" => "MS-80SH", "latitude" => $latitude(41.87), "longitude" => "87.62° W", "tilt" => "32°", "azimuth" => "61° (Northeast)", "altitude" => "184 m", "actions" => $actions(34)],
+                                    ["name" => $sensor("Sensor #12 Northeast"), "model" => "MS-60", "latitude" => $latitude(-33.87), "longitude" => "151.21° E", "tilt" => "30°", "azimuth" => "0° (North)", "altitude" => "58 m", "actions" => $actions(12)],
+                                    ["name" => $sensor("Sensor #2 Roof"), "model" => "MS-40", "latitude" => $latitude(52.07), "longitude" => "4.30° E", "tilt" => "0°", "azimuth" => "180° (South)", "altitude" => "1 m", "actions" => $actions(2)],
+                                    ["name" => $sensor("Sensor #7 Tracker"), "model" => "MS-80SH", "latitude" => $latitude(35.68), "longitude" => "139.69° E", "tilt" => "", "azimuth" => "", "altitude" => "40 m", "actions" => $actions(7)],
+                                ],
+                                sort: "name",
+                                label: "Sensors"
+                            );
+                            echo "</div>";
+                        }); ?>
+
+                        <?php printFigure('17.2', 'Without rows, the table says so in a single row. Change the text with <code>emptyText</code>.', function () {
+                            echo "<div style=\"width: 100%\">";
+                            echo new EkoQTable(
+                                columns: ["name" => "Sensor Name", "model" => "Sensor Model", "altitude" => "Altitude"],
+                                rows: [],
+                                emptyText: "No sensors added yet.",
+                                label: "Sensors"
+                            );
+                            echo "</div>";
+                        }); ?>
+
+                        <?php printCode([
+                            'PHP' => '
+use EKO\DesignSystem\DesignSystem;
+use EKO\DesignSystem\Addons\EkoQ\EkoQ;
+use EKO\DesignSystem\Addons\EkoQ\Table;
+
+DesignSystem::enableAddon(EkoQ::class);   // once, before DesignSystem::stylesheet() and scripts()
+
+echo new Table(
+    columns: [
+        "name" => "Sensor Name",
+        "model" => "Sensor Model",
+        "latitude" => "Latitude",
+        "altitude" => "Altitude",
+        "actions" => ["label" => "Actions", "sortable" => false],
+    ],
+    rows: [
+        [
+            "name" => ["text" => "Sensor #34 Southeast", "url" => "/sensors/34"],
+            "model" => "MS-80SH",
+            "latitude" => ["text" => "41.87° N", "sort" => 41.87],   // sorts by the signed number
+            "altitude" => "184 m",
+            "actions" => ["actions" => [
+                ["label" => "Sensor information", "icon" => "info-outline", "url" => "/sensors/34"],
+                ["label" => "More actions", "icon" => "ellipsis-v-solid", "attributes" => ["data-sensor" => 34]],
+            ]],
+        ],
+    ],
+    sort: "name",                 // sorted when the page loads; sortDirection: "descending" reverses it
+    label: "Sensors",
+    emptyText: "No sensors added yet."
+);
+                            ',
+                            'Jinja' => '
+{# In the app: EkoDesignSystem(app, addons = [EkoQ]) #}
+{{ eko.eko_q.Table(
+    columns = {
+        "name": "Sensor Name",
+        "model": "Sensor Model",
+        "latitude": "Latitude",
+        "altitude": "Altitude",
+        "actions": {"label": "Actions", "sortable": False},
+    },
+    rows = [
+        {
+            "name": {"text": "Sensor #34 Southeast", "url": "/sensors/34"},
+            "model": "MS-80SH",
+            "latitude": {"text": "41.87° N", "sort": 41.87},
+            "altitude": "184 m",
+            "actions": {"actions": [
+                {"label": "Sensor information", "icon": "info-outline", "url": "/sensors/34"},
+                {"label": "More actions", "icon": "ellipsis-v-solid", "attributes": {"data-sensor": 34}},
+            ]},
+        },
+    ],
+    sort = "name",
+    label = "Sensors",
+    empty_text = "No sensors added yet."
+) }}
+
+{# Sort on the server instead: cancel the browser sort and reload with the column #}
+<script>
+document.addEventListener("ekoq-table-sort", (event) => {
+    event.preventDefault();
+    location.search = `?sort=${event.detail.column}&direction=${event.detail.direction}`;
+});
+</script>
+                            ',
+                        ]); ?>
+                    </div>
+                    <?php printStates([
+                        'Sorted column' => 'Its header is bold and blue with an arrow: down for descending, up for ascending. It carries <code>aria-sort</code>, so screen readers announce the order.',
+                        'Sortable column' => 'Its header is a button; hover or keyboard focus shows a faint arrow. Columns with <code>"sortable" =&gt; false</code> (such as Actions) are plain text.',
+                        'Sort order' => 'Numbers as numbers, text in natural order ("Sensor #2" before "Sensor #12"). Empty cells always go last; equal values keep their order. A cell\'s <code>sort</code> value overrides its text, and a column\'s <code>type</code> forces numbers or text.',
+                        'Sort event' => 'Every click first fires <code>ekoq-table-sort</code> (column key, direction). Call <code>preventDefault()</code> to sort on the server instead.',
+                        'Links and actions' => 'A cell with a <code>url</code> is a blue link that underlines on hover. Actions are grey icon buttons that turn blue on hover; their label is the tooltip and the name for screen readers.',
+                        'Narrow screens' => 'The table keeps its columns and scrolls sideways.',
+                        'Empty' => 'One row with <code>emptyText</code> ("No rows to show" by default).',
                     ]); ?>
                 </div>
             </div>

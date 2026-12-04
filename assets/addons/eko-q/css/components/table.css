@@ -1,0 +1,226 @@
+/*
+ * EKO Q table (EKO Q/Table, EKO Q/Table/Header, EKO Q/Table/Row, as in the Sensors list): a light data table
+ * with a tinted header row, sortable columns, links in the cells and icon-only actions.
+ *
+ *     <div class="ekoq-table-scroll">
+ *         <table class="ekoq-table" aria-label="Sensors" data-ekoq-table>
+ *             <thead><tr>
+ *                 <th scope="col" aria-sort="ascending"><button type="button" class="ekoq-table-sort">Sensor Name <svg class="ekoq-table-sort-icon">…</svg></button></th>
+ *                 <th scope="col">Actions</th>
+ *             </tr></thead>
+ *             <tbody><tr>
+ *                 <td data-sort-value="…"><a class="ekoq-table-link" href="…">Sensor #34 Southeast</a></td>
+ *                 <td><div class="ekoq-table-actions"><button type="button" class="ekoq-table-action" aria-label="…"><span class="icon"></span></button></div></td>
+ *             </tr></tbody>
+ *         </table>
+ *     </div>
+ *
+ * assets/addons/eko-q/js/table.js sorts the rows when a `.ekoq-table-sort` button is clicked.
+ * States: the sorted column's header (`aria-sort`) is bold and blue with its arrow (down: descending, up: ascending);
+ * the other sortable headers show a faint arrow on hover and keyboard focus. Links underline on hover.
+ * The reference's four table colours are not EKO Library 2027 variables yet, so they map to the closest roles.
+ */
+
+
+/* Base */
+.ekoq-table {
+    /* Tokens: table */
+    --ekoq-table-bg: var(--color-surface);
+    --ekoq-table-border-width: var(--border-width-thin);
+    --ekoq-table-line-color: var(--color-border);
+    --ekoq-table-border-radius: var(--radius-xsmall);
+    --ekoq-table-font-size: 13px;
+    --ekoq-table-color: var(--color-text);
+    --ekoq-table-cell-padding-x: var(--space-medium);
+    --ekoq-table-edge-padding-x: var(--space-xlarge);
+
+    /* Tokens: header */
+    --ekoq-table-head-height: 40px;
+    --ekoq-table-head-bg: color-mix(in srgb, var(--color-surface-highlight) 60%, var(--color-surface));
+    --ekoq-table-head-color: var(--color-text-placeholder);
+    --ekoq-table-head-font-weight: var(--font-weight-regular);
+    --ekoq-table-sorted-color: var(--color-text-brand);
+    --ekoq-table-sorted-font-size: var(--font-size-xsmall);
+    --ekoq-table-sorted-font-weight: var(--font-weight-bold);
+    --ekoq-table-sort-gap: var(--space-small);
+    --ekoq-table-sort-icon-size: 14px;
+    --ekoq-table-sort-hint-opacity: 0.4;
+
+    /* Tokens: rows */
+    --ekoq-table-row-height: 30px;
+    --ekoq-table-link-color: var(--color-text-brand);
+    --ekoq-table-empty-color: var(--color-text-placeholder);
+
+    /* Tokens: actions */
+    --ekoq-table-actions-gap: 18px;
+    --ekoq-table-action-color: var(--color-text-muted);
+    --ekoq-table-action-hover-color: var(--color-text-brand);
+    --ekoq-table-action-icon-size: var(--icon-size-small);
+
+    /* Tokens: focus and motion */
+    --ekoq-table-focus-width: var(--border-width-thick);
+    --ekoq-table-focus-color: var(--color-border-focus);
+    --ekoq-table-transition-duration: var(--duration-medium);
+
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--ekoq-table-font-size);
+    text-align: left;
+    color: var(--ekoq-table-color);
+    background-color: var(--ekoq-table-bg);
+    border: var(--ekoq-table-border-width) solid var(--ekoq-table-line-color);
+    border-radius: var(--ekoq-table-border-radius);
+}
+
+
+/* Child elements: the wrapper, which scrolls the table sideways on narrow screens */
+.ekoq-table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Child elements: cells */
+.ekoq-table th,
+.ekoq-table td {
+    padding: 0 var(--ekoq-table-cell-padding-x);
+    white-space: nowrap;
+}
+
+.ekoq-table th:first-child,
+.ekoq-table td:first-child {
+    padding-left: var(--ekoq-table-edge-padding-x);
+}
+
+.ekoq-table th:last-child,
+.ekoq-table td:last-child {
+    padding-right: var(--ekoq-table-edge-padding-x);
+}
+
+/* Child elements: the header row */
+.ekoq-table thead th {
+    height: var(--ekoq-table-head-height);
+    font-weight: var(--ekoq-table-head-font-weight);
+    color: var(--ekoq-table-head-color);
+    background-color: var(--ekoq-table-head-bg);
+}
+
+.ekoq-table thead th:first-child {
+    border-top-left-radius: var(--ekoq-table-border-radius);
+}
+
+.ekoq-table thead th:last-child {
+    border-top-right-radius: var(--ekoq-table-border-radius);
+}
+
+/* Child elements: the sort button, which looks like the header text until its column is sorted */
+.ekoq-table .ekoq-table-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ekoq-table-sort-gap);
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.ekoq-table .ekoq-table-sort-icon {
+    flex: none;
+    width: var(--ekoq-table-sort-icon-size);
+    height: var(--ekoq-table-sort-icon-size);
+    fill: currentColor;
+    opacity: 0;
+    transition: transform var(--ekoq-table-transition-duration) ease, opacity var(--ekoq-table-transition-duration) ease;
+}
+
+/* Child elements: body rows */
+.ekoq-table tbody td {
+    height: var(--ekoq-table-row-height);
+    border-bottom: var(--ekoq-table-border-width) solid var(--ekoq-table-line-color);
+}
+
+.ekoq-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.ekoq-table .ekoq-table-link {
+    color: var(--ekoq-table-link-color);
+    text-decoration: none;
+}
+
+.ekoq-table .ekoq-table-empty td {
+    color: var(--ekoq-table-empty-color);
+}
+
+/* Child elements: icon-only actions */
+.ekoq-table .ekoq-table-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--ekoq-table-actions-gap);
+}
+
+.ekoq-table .ekoq-table-action {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    color: var(--ekoq-table-action-color);
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.ekoq-table .ekoq-table-action .icon {
+    --icon-width: var(--ekoq-table-action-icon-size);
+    --icon-height: var(--ekoq-table-action-icon-size);
+}
+
+
+/* States: hover */
+.ekoq-table .ekoq-table-sort:hover .ekoq-table-sort-icon {
+    opacity: var(--ekoq-table-sort-hint-opacity);
+}
+
+.ekoq-table .ekoq-table-link:hover {
+    text-decoration: underline;
+}
+
+.ekoq-table .ekoq-table-action:hover {
+    color: var(--ekoq-table-action-hover-color);
+}
+
+/* States: focus */
+.ekoq-table .ekoq-table-sort:focus-visible,
+.ekoq-table .ekoq-table-link:focus-visible,
+.ekoq-table .ekoq-table-action:focus-visible {
+    outline: var(--ekoq-table-focus-width) solid var(--ekoq-table-focus-color);
+    outline-offset: var(--border-width-thin);
+}
+
+.ekoq-table .ekoq-table-sort:focus-visible .ekoq-table-sort-icon {
+    opacity: var(--ekoq-table-sort-hint-opacity);
+}
+
+/* States: the sorted column, bold and blue with its arrow; down is descending, up is ascending */
+.ekoq-table th[aria-sort] {
+    font-size: var(--ekoq-table-sorted-font-size);
+    font-weight: var(--ekoq-table-sorted-font-weight);
+    color: var(--ekoq-table-sorted-color);
+}
+
+.ekoq-table th[aria-sort] .ekoq-table-sort-icon {
+    opacity: 1;
+}
+
+.ekoq-table th[aria-sort="ascending"] .ekoq-table-sort-icon {
+    transform: rotate(180deg);
+}
+
+
+/* Animations and media queries */
+@media (prefers-reduced-motion: reduce) {
+    .ekoq-table .ekoq-table-sort-icon {
+        transition: none;
+    }
+}
