@@ -8,7 +8,7 @@ like the PHP namespaces:
 from eko_design_system import DesignSystem, Button, SectionHeading, SpecTable, Accordion
 from eko_design_system.fields import Input, Textarea, Dropdown, Search
 from eko_design_system.cards import ProductCard, ContactCard, ApplicationCard, IndustryCard, ArticleCard
-from eko_design_system.navigation import Breadcrumb, NavItem
+from eko_design_system.navigation import Breadcrumb, NavItem, DocsNav
 from eko_design_system.toggles import Toggle, Checkbox
 ```
 

@@ -226,14 +226,14 @@ class DesignSystem {
 
 
     /**
-     * Builds the `<script>` tags the components need (`assets/js/dropdowns.js`, for `Fields\Dropdown`),
-     * followed by those of every enabled addon.
+     * Builds the `<script>` tags the components need (`assets/js/dropdowns.js`, for `Fields\Dropdown`,
+     * and `assets/js/docs-nav.js`, for `Navigation\DocsNav`), followed by those of every enabled addon.
      *
      * @return string
      * The tags' HTML, one per line.
      */
     public static function scripts() {
-        $paths = ['assets/js/dropdowns.js'];
+        $paths = ['assets/js/dropdowns.js', 'assets/js/docs-nav.js'];
         foreach (self::$_addons as $addon) {
             foreach ($addon::SCRIPTS as $file) {
                 $paths[] = $addon::path($file);

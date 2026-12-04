@@ -51,6 +51,7 @@
 
     /* Typography */
     --brand-font-primary: "reader", sans-serif;
+    --brand-font-mono: "SF Mono", Menlo, Consolas, monospace;
 
     --brand-font-weight-regular: 400;
     --brand-font-weight-medium: 500;

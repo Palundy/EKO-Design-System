@@ -36,6 +36,7 @@ use EKO\DesignSystem\Cards\IndustryCard;
 use EKO\DesignSystem\Cards\ArticleCard;
 
 use EKO\DesignSystem\Navigation\Breadcrumb;
+use EKO\DesignSystem\Navigation\DocsNav;
 use EKO\DesignSystem\Navigation\NavItem;
 
 use EKO\DesignSystem\Toggles\Checkbox;
@@ -82,7 +83,7 @@ const CHAPTERS = [
     'fields' => ['Form fields', 'Inputs, text areas, dropdowns and search fields that explain themselves.'],
     'links' => ['Links', 'Quiet inline links and bold calls to action.'],
     'icons' => ['Icons', 'Around 1,600 icons that take on the colour around them.'],
-    'navigation' => ['Navigation', 'Menu items and breadcrumbs that show where you are.'],
+    'navigation' => ['Navigation', 'Menu items, breadcrumbs and a contents column that show where you are.'],
     'section-heading' => ['Section heading', 'The title that opens every part of a page.'],
     'product-card' => ['Product card', 'An instrument at a glance, with its key specifications.'],
     'contact-card' => ['Contact card', 'A person behind the product, one click away.'],
@@ -93,6 +94,30 @@ const CHAPTERS = [
     'checkbox' => ['Checkbox', 'Yes or no, for each item on its own.'],
     'eko-data' => ['EKO Data addon', 'Status trackers that follow a deployment step by step.'],
     'icf-02' => ['ICF-02 addon', 'The calibration facility\'s main menu and its pincode sign-in.'],
+];
+
+
+/**
+ * The short title of every figure, for the contents column: figure number => title.
+ * The number's first part is the chapter's position in `CHAPTERS`. When you add a figure, add its title here.
+ */
+const FIGURE_TITLES = [
+    '1.1' => 'Colour roles', '1.2' => 'Type scale', '1.3' => 'Spacing scale',
+    '2.1' => 'Variants and states', '2.2' => 'With an icon',
+    '3.1' => 'Text input', '3.2' => 'Dropdown and text area', '3.3' => 'Search field',
+    '4.1' => 'Inline links', '4.2' => 'Action links',
+    '5.1' => 'Outline and solid', '5.2' => 'Icon colours',
+    '6.1' => 'Navigation items', '6.2' => 'Breadcrumb', '6.3' => 'Docs navigation',
+    '7.1' => 'With and without a link',
+    '8.1' => 'Complete and minimal',
+    '9.1' => 'Complete and minimal',
+    '10.1' => 'Application and article', '10.2' => 'Industry card',
+    '11.1' => 'Comparison table', '11.2' => 'Key/value table',
+    '12.1' => 'Numbered FAQ', '12.2' => 'Several open', '12.3' => 'Item states',
+    '13.1' => 'Map and list view', '13.2' => 'More options', '13.3' => 'States',
+    '14.1' => 'A list of sensors', '14.2' => 'States',
+    '15.1' => 'In progress', '15.2' => 'A failed step',
+    '16.1' => 'Sidebar', '16.2' => 'Pincode', '16.3' => 'Wrong and right',
 ];
 
 
@@ -139,7 +164,7 @@ function printChapterHead($anchor, $kicker, $lede) {
  * Extra inline styles for the stage (e.g., "background: var(--color-surface);").
  */
 function printFigure($number, $caption, $render, $stageClass = '', $style = '') {
-    echo "<figure class=\"sc-figure\">";
+    echo "<figure class=\"sc-figure\" id=\"fig-" . str_replace('.', '-', $number) . "\">";
     echo "<div class=\"sc-stage $stageClass\" style=\"$style\">";
     $render();
     echo "</div>";
@@ -246,6 +271,28 @@ function printCode($code, $language = 'PHP') {
 function escapeHtml($value) {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
+
+/**
+ * Builds the items of the page's contents column: one numbered group per chapter, with a link to each of its figures.
+ *
+ * @return array
+ * The items for `DocsNav`.
+ */
+function contentsItems() {
+    $items = [];
+    $chapter = 0;
+    foreach (CHAPTERS as $anchor => [$title]) {
+        $chapter++;
+        $item = ["label" => $title, "url" => "#$anchor", "number" => "$chapter.0"];
+        foreach (FIGURE_TITLES as $figure => $figureTitle) {
+            if (strtok($figure, '.') === (string) $chapter) {
+                $item["items"][] = ["label" => $figureTitle, "url" => "#fig-" . str_replace('.', '-', $figure), "number" => $figure];
+            }
+        }
+        $items[] = $item;
+    }
+    return $items;
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -258,8 +305,26 @@ function escapeHtml($value) {
     <?= DesignSystem::scripts() ?>
 </head>
 <body class="sc-page">
+<div class="sc-shell">
 
-    <!-- Top bar -->
+    <!-- Contents column: the design system's own DocsNav. Its logo is drawn as a mask (showcase.css), so it follows the theme -->
+    <?= new DocsNav(
+        items: contentsItems(),
+        logo: DesignSystem::url('assets/images/eko-logo.svg'),
+        logoAlt: 'EKO Instruments home',
+        title: 'Design system · Showcase',
+        metadata: [
+            'Chapters' => count(CHAPTERS),
+            'Source' => 'EKO Library 2027',
+        ],
+        label: 'Contents',
+        id: 'sc-nav',
+        attributes: ['class' => 'sc-nav', 'style' => "--sc-logo-url: url('" . DesignSystem::url('assets/images/eko-logo.svg') . "')"],
+    ) ?>
+
+    <div class="sc-body">
+
+    <!-- Top bar: the wordmark only shows on small screens, where the contents column is a menu button -->
     <header class="sc-topbar">
         <div class="sc-wrap">
             <div class="sc-wordmark">
@@ -269,13 +334,6 @@ function escapeHtml($value) {
                 </a>
                 <a class="sc-wordmark-label" href="#top">Design System</a>
             </div>
-            <nav class="sc-topbar-links" aria-label="Chapters">
-                <a class="nav-item" href="#foundations">Foundations</a>
-                <a class="nav-item" href="#buttons">Components</a>
-                <a class="nav-item" href="#product-card">Cards</a>
-                <a class="nav-item" href="#spec-table">Tables</a>
-                <a class="nav-item" href="#eko-data">Addons</a>
-            </nav>
             <?php echo new Button("Theme: Light", state: "negative", icon: "color-palette-outline", attributes: ["id" => "sc-theme-toggle", "data-themes" => json_encode(THEMES), "title" => "Switch to the next theme"]); ?>
         </div>
         <div class="sc-progress" aria-hidden="true"></div>
@@ -703,6 +761,33 @@ echo new Search(name: "q", state: "disabled");
                             echo "</div>";
                         }, 'sc-stage-flush'); ?>
 
+                        <?php printFigure('6.3', 'The docs navigation, the contents column of a documentation page, with "How to use" as the current page and the Button group folded. The column on the left of this page is one too: scroll, and the chapter and figure in view light up. Here it is 520px tall; on a page it fills the height of the window. Below 900px it becomes a menu button.', function () {
+                            echo new DocsNav(
+                                items: [
+                                    ["label" => "Getting started", "url" => "#fig-6-3", "number" => "1.0", "items" => [
+                                        ["label" => "How to use", "url" => "#fig-6-3", "number" => "1.1", "active" => true],
+                                        ["label" => "Files", "url" => "#fig-6-3", "number" => "1.2"],
+                                    ]],
+                                    ["label" => "Foundations", "url" => "#fig-6-3", "number" => "2.0", "items" => [
+                                        ["label" => "Colour", "url" => "#fig-6-3", "number" => "2.1"],
+                                        ["label" => "Type", "url" => "#fig-6-3", "number" => "2.2"],
+                                    ]],
+                                    ["label" => "Button", "url" => "#fig-6-3", "number" => "3.0", "open" => false, "items" => [
+                                        ["label" => "Playground", "url" => "#fig-6-3", "number" => "3.1"],
+                                    ]],
+                                ],
+                                logo: DesignSystem::url("assets/images/eko-logo.svg"),
+                                title: "Dev handoff · EKO Library 2027",
+                                metadata: [
+                                    "v04 · 30 Nov 2026",
+                                    "Source" => "EKO Library 2027 (Figma)",
+                                    "Contact" => ["text" => "Design team", "url" => "#fig-6-3"],
+                                ],
+                                id: "sc-docs-nav-example",
+                                attributes: ["class" => "sc-nav-example", "style" => "--docs-nav-height: 520px"]
+                            );
+                        }, '', 'justify-content: flex-start; padding: 0'); ?>
+
                         <?php printCode([
                             'PHP' => '
 // 6.1
@@ -716,6 +801,26 @@ echo new Breadcrumb([
     "Home" => "/", "Pyranometers" => "/pyranometers", "MS-80SH" => "/products/ms-80sh",
     "Talk to an Expert",
 ]);
+
+// 6.3: sections link to #anchors on the page; metadata lines are "Label" => value, or a bare value
+echo new DocsNav(
+    logo: "/images/eko-q.svg",
+    title: "Dev handoff · EKO Library 2027",
+    items: [
+        ["label" => "Getting started", "url" => "#s1", "number" => "1.0", "items" => [
+            ["label" => "How to use", "url" => "#s1-1", "number" => "1.1"],
+            ["label" => "Files", "url" => "#s1-2", "number" => "1.2"],
+        ]],
+        ["label" => "Button", "url" => "#s3", "number" => "3.0", "open" => false, "items" => [
+            ["label" => "Playground", "url" => "#s3-1", "number" => "3.1"],
+        ]],
+    ],
+    metadata: [
+        "v04 · 30 Nov 2026",
+        "Source" => "EKO Library 2027 (Figma)",
+        "Contact" => ["text" => "Design team", "url" => "#fig-6-3"],
+    ],
+);
                             ',
                             'Jinja' => '
 {# 6.1 #}
@@ -729,6 +834,26 @@ echo new Breadcrumb([
     "Home": "/", "Pyranometers": "/pyranometers", "MS-80SH": "/products/ms-80sh",
     "Talk to an Expert": None,
 }) }}
+
+{# 6.3: an int key gives a metadata line without a label #}
+{{ eko.DocsNav(
+    logo = "/images/eko-q.svg",
+    title = "Dev handoff · EKO Library 2027",
+    items = [
+        {"label": "Getting started", "url": "#s1", "number": "1.0", "items": [
+            {"label": "How to use", "url": "#s1-1", "number": "1.1"},
+            {"label": "Files", "url": "#s1-2", "number": "1.2"},
+        ]},
+        {"label": "Button", "url": "#s3", "number": "3.0", "open": False, "items": [
+            {"label": "Playground", "url": "#s3-1", "number": "3.1"},
+        ]},
+    ],
+    metadata = {
+        0: "v04 · 30 Nov 2026",
+        "Source": "EKO Library 2027 (Figma)",
+        "Contact": {"text": "design@eko-instruments.com", "url": "mailto:design@eko-instruments.com"},
+    }
+) }}
                             ',
                         ]); ?>
                     </div>
@@ -737,6 +862,9 @@ echo new Breadcrumb([
                         'Active' => 'Bold, with a 2px blue line under the text and chevron. Set with <code>aria-current</code>.',
                         'Breadcrumb link' => 'Underlines on hover.',
                         'Current page' => 'The last item, bold and not clickable.',
+                        'Docs: section in view' => 'Filled blue while its section is on screen; its group\'s heading gets a blue bar. For a navigation across pages, mark the current page with <code>"active" =&gt; true</code>.',
+                        'Docs: folded group' => 'The chevron points right and the links slide away. Start folded with <code>"open" =&gt; false</code>.',
+                        'Docs: filter' => 'Shows only the groups that contain the text and unfolds them; Enter goes to the first match.',
                     ]); ?>
                 </div>
             </div>
@@ -1717,6 +1845,9 @@ document.addEventListener("icf02-pincode-unlocked", () => location.reload());
             </div>
         </div>
     </footer>
+
+    </div>
+</div>
 
     <script>
         // Theme switch: cycles through the THEMES list from PHP and remembers the choice in this browser

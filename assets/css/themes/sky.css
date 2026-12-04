@@ -28,6 +28,7 @@
     /* Colour: text */
     --color-text: var(--brand-sky-ink);
     --color-text-brand: var(--brand-sky-deep);
+    --color-text-brand-secondary: var(--brand-sky-aqua);
     --color-text-muted: var(--brand-sky-slate);
     --color-text-placeholder: var(--brand-sky-slate);
     --color-text-disabled: var(--brand-sky-ice);
@@ -40,6 +41,7 @@
     --color-surface-disabled: var(--brand-sky-mist);
     --color-surface-highlight: var(--brand-sky-ice);
     --color-surface-placeholder: var(--brand-sky-ice);
+    --color-scrim: color-mix(in srgb, var(--brand-sky-ink) 30%, transparent);
 
     /* Colour: borders */
     --color-border: var(--brand-sky-ice);

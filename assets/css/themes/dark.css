@@ -27,6 +27,7 @@
     /* Colour: text */
     --color-text: var(--brand-white);
     --color-text-brand: var(--brand-eko-soft);
+    --color-text-brand-secondary: var(--brand-eko-cyan);
     --color-text-muted: var(--brand-eko-grey);
     --color-text-placeholder: var(--brand-mid-grey);
     --color-text-disabled: var(--brand-dark-600);
@@ -39,6 +40,7 @@
     --color-surface-disabled: var(--brand-dark-800);
     --color-surface-highlight: var(--brand-dark-700);
     --color-surface-placeholder: var(--brand-dark-700);
+    --color-scrim: color-mix(in srgb, var(--brand-black) 60%, transparent);
 
     /* Colour: borders */
     --color-border: var(--brand-dark-600);

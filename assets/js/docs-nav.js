@@ -1,0 +1,165 @@
+/*
+ * Docs navigation (assets/css/components/docs-nav.css): folds the groups, filters them, marks the section in view
+ * and opens the panel from the menu button on small screens. Works for every `[data-docs-nav]` on the page.
+ *
+ * - Disclosure buttons fold and unfold their group (`aria-expanded`).
+ * - "Collapse all" / "Expand all" folds or unfolds every group; its text follows the state.
+ *   Override the texts with `data-collapse-text` and `data-expand-text` on the button.
+ * - The filter hides groups whose heading and links don't contain the text, unfolds the ones that do,
+ *   and Enter goes to the first match. The empty message comes from `data-empty-text` on the navigation,
+ *   where `{query}` is replaced by the text typed.
+ * - Scroll spy: links to `#sections` on this page get `aria-current="location"` while their section is in view.
+ *   Sections may be nested (e.g. figures inside chapters): the innermost one in view is marked. The column scrolls
+ *   by itself to keep the marked link visible. It is off when a link already has `aria-current="page"`,
+ *   or with `data-scroll-spy="false"`.
+ * - Small screens: the menu button opens the panel; a link click, Escape or a click outside closes it again.
+ */
+(() => {
+    const DEFAULT_EMPTY_TEXT = "No section matches “{query}”.";
+
+    document.querySelectorAll("[data-docs-nav]").forEach((nav) => {
+        const menuButton = nav.querySelector(".docs-nav-menu-button");
+        const panel = nav.querySelector(".docs-nav-panel");
+        const filter = nav.querySelector(".docs-nav-filter");
+        const toggleAll = nav.querySelector(".docs-nav-toggle-all");
+        const empty = nav.querySelector(".docs-nav-empty");
+        const groups = Array.from(nav.querySelectorAll(".docs-nav-group"));
+        const disclosures = Array.from(nav.querySelectorAll(".docs-nav-disclosure"));
+
+
+        // Folding: one group, or all of them, and the "Collapse all" text that follows
+        const setOpen = (disclosure, open) => disclosure.setAttribute("aria-expanded", open ? "true" : "false");
+
+        const syncToggleAll = () => {
+            if (!toggleAll) return;
+            const anyOpen = disclosures.some((disclosure) => disclosure.getAttribute("aria-expanded") === "true");
+            toggleAll.textContent = anyOpen
+                ? (toggleAll.dataset.collapseText || "Collapse all")
+                : (toggleAll.dataset.expandText || "Expand all");
+            toggleAll.dataset.action = anyOpen ? "collapse" : "expand";
+        };
+
+        disclosures.forEach((disclosure) => disclosure.addEventListener("click", () => {
+            setOpen(disclosure, disclosure.getAttribute("aria-expanded") !== "true");
+            syncToggleAll();
+        }));
+
+        if (toggleAll) {
+            toggleAll.hidden = disclosures.length === 0;
+            toggleAll.addEventListener("click", () => {
+                const open = toggleAll.dataset.action === "expand";
+                disclosures.forEach((disclosure) => setOpen(disclosure, open));
+                syncToggleAll();
+            });
+            syncToggleAll();
+        }
+
+
+        // Filter: show the groups whose text contains the query, and unfold them
+        if (filter) {
+            groups.forEach((group) => {
+                group.dataset.search = group.textContent.replace(/\s+/g, " ").trim().toLowerCase();
+            });
+
+            filter.addEventListener("input", () => {
+                const query = filter.value.trim().toLowerCase();
+                let matches = 0;
+                groups.forEach((group) => {
+                    const hit = query === "" || group.dataset.search.includes(query);
+                    group.hidden = !hit;
+                    if (hit) {
+                        matches++;
+                        const disclosure = group.querySelector(".docs-nav-disclosure");
+                        if (query !== "" && disclosure) setOpen(disclosure, true);
+                    }
+                });
+                if (empty) {
+                    empty.hidden = matches > 0;
+                    empty.textContent = (nav.dataset.emptyText || DEFAULT_EMPTY_TEXT).replace("{query}", filter.value.trim());
+                }
+                syncToggleAll();
+            });
+
+            filter.addEventListener("keydown", (event) => {
+                if (event.key !== "Enter") return;
+                const first = nav.querySelector(".docs-nav-group:not([hidden]) .docs-nav-link");
+                if (first) {
+                    event.preventDefault();
+                    first.click();
+                }
+            });
+        }
+
+
+        // Small screens: the menu button opens the panel, a link, Escape or a click outside closes it
+        const isOpen = () => menuButton && menuButton.getAttribute("aria-expanded") === "true";
+        const setMenu = (open, returnFocus) => {
+            if (!menuButton) return;
+            menuButton.setAttribute("aria-expanded", open ? "true" : "false");
+            if (open) (filter || nav.querySelector(".docs-nav-link"))?.focus();
+            else if (returnFocus) menuButton.focus();
+        };
+
+        if (menuButton) {
+            menuButton.addEventListener("click", () => setMenu(!isOpen(), false));
+            panel.addEventListener("click", (event) => {
+                if (event.target.closest(".docs-nav-link") && isOpen()) setMenu(false, false);
+            });
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape" && isOpen()) setMenu(false, true);
+            });
+            document.addEventListener("click", (event) => {
+                if (isOpen() && !nav.contains(event.target)) setMenu(false, false);
+            });
+        }
+
+
+        // Scroll spy: mark the link of the section in view, only for links to sections on this page
+        const links = Array.from(nav.querySelectorAll(".docs-nav-link[href^='#']"));
+        const serverMarked = nav.querySelector(".docs-nav-link[aria-current='page']");
+        if (nav.dataset.scrollSpy === "false" || serverMarked || links.length === 0 || !("IntersectionObserver" in window)) return;
+
+        const linksById = new Map();
+        links.forEach((link) => {
+            const id = decodeURIComponent(link.getAttribute("href").slice(1));
+            if (!id) return;
+            if (!linksById.has(id)) linksById.set(id, []);
+            linksById.get(id).push(link);
+        });
+
+        // Keep the marked link visible when the column scrolls on its own; only the panel scrolls, never the page
+        const keepInView = (link) => {
+            if (link.checkVisibility && !link.checkVisibility({ visibilityProperty: true })) return;
+            const panelBox = panel.getBoundingClientRect();
+            const linkBox = link.getBoundingClientRect();
+            if (linkBox.top < panelBox.top || linkBox.bottom > panelBox.bottom) {
+                panel.scrollTop += linkBox.top - panelBox.top - panelBox.height / 3;
+            }
+        };
+
+        // The sections in the band near the top of the window. Sections may be nested (figures inside a chapter):
+        // the last one in document order is the innermost, so that one is marked. When none is in the band, the mark stays
+        const inView = new Set();
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) inView.add(entry.target);
+                else inView.delete(entry.target);
+            });
+            if (inView.size === 0) return;
+
+            const current = Array.from(inView).reduce((last, target) =>
+                last.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING ? target : last);
+            const currentLinks = linksById.get(current.id) || [];
+            if (currentLinks.some((link) => link.hasAttribute("aria-current"))) return;
+
+            links.forEach((link) => link.removeAttribute("aria-current"));
+            currentLinks.forEach((link) => link.setAttribute("aria-current", "location"));
+            if (currentLinks[0]) keepInView(currentLinks[0]);
+        }, { rootMargin: "-20% 0px -70% 0px" });
+
+        linksById.forEach((_, id) => {
+            const target = document.getElementById(id);
+            if (target) observer.observe(target);
+        });
+    });
+})();

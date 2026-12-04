@@ -1,0 +1,459 @@
+/*
+ * Docs navigation: the contents column of a documentation page (EKO Q dev handoff), with numbered sections
+ * that fold open and closed, a filter, and a footer with metadata such as the version, source and contact.
+ *
+ *     <aside class="docs-nav" id="docs-nav" data-docs-nav>
+ *         <button type="button" class="docs-nav-menu-button" aria-controls="docs-nav-panel" aria-expanded="false">Contents</button>
+ *         <div class="docs-nav-panel" id="docs-nav-panel">
+ *             <div class="docs-nav-header">
+ *                 <a class="docs-nav-logo" href="/"><img src="…" alt="EKO"></a>
+ *                 <span class="docs-nav-title">Dev handoff</span>
+ *             </div>
+ *             <div class="docs-nav-search"><input type="search" class="docs-nav-filter" placeholder="Find a section" aria-label="Find a section"></div>
+ *             <div class="docs-nav-tools"><button type="button" class="docs-nav-toggle-all">Collapse all</button></div>
+ *             <nav class="docs-nav-groups" aria-label="Contents">
+ *                 <ul class="docs-nav-list">
+ *                     <li class="docs-nav-group">
+ *                         <div class="docs-nav-group-head">
+ *                             <a class="docs-nav-link" href="#s1"><span class="docs-nav-number">1.0</span><span class="docs-nav-label">Getting started</span></a>
+ *                             <button type="button" class="docs-nav-disclosure" aria-expanded="true" aria-controls="docs-nav-group-1" aria-label="Getting started"><svg …></svg></button>
+ *                         </div>
+ *                         <div class="docs-nav-group-body" id="docs-nav-group-1">
+ *                             <ul class="docs-nav-sublist"><li><a class="docs-nav-link" href="#s1-1"><span class="docs-nav-number">1.1</span><span class="docs-nav-label">How to use</span></a></li></ul>
+ *                         </div>
+ *                     </li>
+ *                 </ul>
+ *                 <p class="docs-nav-empty" hidden></p>
+ *             </nav>
+ *             <footer class="docs-nav-footer">
+ *                 <ul class="docs-nav-meta"><li><span class="docs-nav-meta-label">Source</span> EKO Library 2027</li></ul>
+ *             </footer>
+ *         </div>
+ *     </aside>
+ *
+ * assets/js/docs-nav.js is required: it folds the groups, filters them, marks the section in view and opens the menu on small screens.
+ * The header, filter, tools, numbers and footer are all optional.
+ * States: a link with `aria-current` (the current page, or the section in view) is filled blue; its group's heading gets a bar
+ * on its left edge. A group is folded when its disclosure button has `aria-expanded="false"`.
+ * The column sticks to the top of the viewport and is as tall as it. Below 900px it shrinks to the menu button,
+ * which slides the panel in from the left.
+ */
+
+
+/* Base */
+.docs-nav {
+    /* Tokens: column */
+    --docs-nav-width: 300px;
+    --docs-nav-height: 100vh;
+    --docs-nav-padding-x: var(--space-2xlarge);
+    --docs-nav-bg: var(--color-surface);
+    --docs-nav-border-width: var(--border-width-thin);
+    --docs-nav-line-color: color-mix(in srgb, var(--color-border-brand) 17%, transparent);
+    --docs-nav-color: var(--color-text-brand);
+    --docs-nav-mono-font-family: var(--font-family-mono);
+    --docs-nav-mono-font-size: 10.5px;
+    --docs-nav-mono-color: var(--color-text-brand-secondary);
+    --docs-nav-transition-duration: var(--duration-medium);
+
+    /* Tokens: header */
+    --docs-nav-header-padding-top: var(--space-2xlarge);
+    --docs-nav-header-padding-bottom: var(--space-xlarge);
+    --docs-nav-logo-width: 104px;
+    --docs-nav-title-gap: var(--space-medium);
+    --docs-nav-title-font-size: var(--font-size-2xsmall);
+    --docs-nav-title-letter-spacing: 0.18em;
+
+    /* Tokens: filter */
+    --docs-nav-search-padding-y: var(--space-medium);
+    --docs-nav-filter-height: 32px;
+    --docs-nav-filter-padding-x: var(--space-small);
+    --docs-nav-filter-font-size: 14px;
+    --docs-nav-filter-color: var(--color-text);
+    --docs-nav-filter-placeholder-color: var(--color-text-placeholder);
+    --docs-nav-filter-border-color: var(--color-border-brand);
+    --docs-nav-filter-border-radius: var(--radius-medium);
+
+    /* Tokens: tools */
+    --docs-nav-tool-padding-y: 10px;
+    --docs-nav-tool-letter-spacing: 0.12em;
+
+    /* Tokens: groups and links */
+    --docs-nav-groups-padding-top: var(--space-small);
+    --docs-nav-groups-padding-bottom: var(--space-large);
+    --docs-nav-group-gap: var(--space-small);
+    --docs-nav-number-width: 38px;
+    --docs-nav-number-gap: 10px;
+    --docs-nav-number-font-size: var(--font-size-2xsmall);
+    --docs-nav-head-padding-y: var(--space-small);
+    --docs-nav-head-font-size: 13.5px;
+    --docs-nav-head-font-weight: var(--font-weight-bold);
+    --docs-nav-head-letter-spacing: 0.03em;
+    --docs-nav-head-number-font-size: var(--docs-nav-mono-font-size);
+    --docs-nav-link-padding-y: 5px;
+    --docs-nav-link-font-size: 13px;
+    --docs-nav-link-indent: var(--space-medium);
+    --docs-nav-disclosure-width: 34px;
+    --docs-nav-chevron-size: 11px;
+    --docs-nav-hover-bg: var(--color-surface-highlight);
+    --docs-nav-current-bg: var(--color-primary);
+    --docs-nav-current-color: var(--color-text-on-color);
+    --docs-nav-current-number-color: color-mix(in srgb, var(--color-text-on-color) 80%, transparent);
+    --docs-nav-current-bar-width: 4px;
+    --docs-nav-current-bar-color: var(--color-primary);
+    --docs-nav-focus-width: var(--border-width-thick);
+    --docs-nav-focus-color: var(--color-border-focus);
+    --docs-nav-empty-padding-y: var(--space-medium);
+    --docs-nav-empty-color: var(--color-text-placeholder);
+
+    /* Tokens: footer */
+    --docs-nav-footer-padding-top: 14px;
+    --docs-nav-footer-padding-bottom: var(--space-xlarge);
+    --docs-nav-footer-line-height: 1.9;
+
+    /* Tokens: small screens */
+    --docs-nav-menu-button-margin: var(--space-medium);
+    --docs-nav-menu-button-padding-x: var(--space-medium);
+    --docs-nav-menu-button-padding-y: var(--space-2xsmall);
+    --docs-nav-menu-button-border-radius: var(--radius-medium);
+    --docs-nav-scrim: var(--color-scrim);
+
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    box-sizing: border-box;
+    width: var(--docs-nav-width);
+    height: var(--docs-nav-height);
+    color: var(--docs-nav-color);
+    background-color: var(--docs-nav-bg);
+    border-right: var(--docs-nav-border-width) solid var(--docs-nav-line-color);
+}
+
+
+/* Child elements: the panel holding everything, scrolling on its own */
+.docs-nav .docs-nav-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--docs-nav-color) transparent;
+}
+
+/* Child elements: the menu button, only shown on small screens */
+.docs-nav .docs-nav-menu-button {
+    display: none;
+}
+
+/* Child elements: header with the logo and a small title */
+.docs-nav .docs-nav-header {
+    padding: var(--docs-nav-header-padding-top) var(--docs-nav-padding-x) var(--docs-nav-header-padding-bottom);
+    border-bottom: var(--docs-nav-border-width) solid var(--docs-nav-line-color);
+}
+
+.docs-nav .docs-nav-logo {
+    display: block;
+    width: var(--docs-nav-logo-width);
+}
+
+.docs-nav .docs-nav-logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.docs-nav .docs-nav-title {
+    display: block;
+    font-family: var(--docs-nav-mono-font-family);
+    font-size: var(--docs-nav-title-font-size);
+    letter-spacing: var(--docs-nav-title-letter-spacing);
+    text-transform: uppercase;
+    color: var(--docs-nav-mono-color);
+}
+
+.docs-nav .docs-nav-logo + .docs-nav-title {
+    margin-top: var(--docs-nav-title-gap);
+}
+
+/* Child elements: filter */
+.docs-nav .docs-nav-search {
+    padding: var(--docs-nav-search-padding-y) var(--docs-nav-padding-x);
+    border-bottom: var(--docs-nav-border-width) solid var(--docs-nav-line-color);
+}
+
+.docs-nav .docs-nav-filter {
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--docs-nav-filter-height);
+    padding: 0 var(--docs-nav-filter-padding-x);
+    font-size: var(--docs-nav-filter-font-size);
+    color: var(--docs-nav-filter-color);
+    background-color: var(--docs-nav-bg);
+    border: var(--docs-nav-border-width) solid var(--docs-nav-filter-border-color);
+    border-radius: var(--docs-nav-filter-border-radius);
+}
+
+.docs-nav .docs-nav-filter::placeholder {
+    color: var(--docs-nav-filter-placeholder-color);
+    opacity: 1;
+}
+
+/* Child elements: tools (collapse and expand all) */
+.docs-nav .docs-nav-tools {
+    border-bottom: var(--docs-nav-border-width) solid var(--docs-nav-line-color);
+}
+
+.docs-nav .docs-nav-toggle-all {
+    display: block;
+    width: 100%;
+    padding: var(--docs-nav-tool-padding-y) var(--docs-nav-padding-x);
+    font-family: var(--docs-nav-mono-font-family);
+    font-size: var(--docs-nav-mono-font-size);
+    letter-spacing: var(--docs-nav-tool-letter-spacing);
+    text-align: left;
+    text-transform: uppercase;
+    color: var(--docs-nav-mono-color);
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+/* Child elements: groups */
+.docs-nav .docs-nav-groups {
+    padding: var(--docs-nav-groups-padding-top) 0 var(--docs-nav-groups-padding-bottom);
+}
+
+.docs-nav .docs-nav-list,
+.docs-nav .docs-nav-sublist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.docs-nav .docs-nav-group {
+    margin-top: var(--docs-nav-group-gap);
+}
+
+.docs-nav .docs-nav-group-head {
+    display: flex;
+}
+
+/* Child elements: links, with an optional number column */
+.docs-nav .docs-nav-link {
+    display: block;
+    padding: var(--docs-nav-link-padding-y) var(--docs-nav-padding-x);
+    font-size: var(--docs-nav-link-font-size);
+    color: inherit;
+    text-decoration: none;
+}
+
+.docs-nav .docs-nav-link:has(.docs-nav-number) {
+    display: grid;
+    grid-template-columns: var(--docs-nav-number-width) 1fr;
+    gap: var(--docs-nav-number-gap);
+    align-items: baseline;
+}
+
+.docs-nav .docs-nav-number {
+    font-family: var(--docs-nav-mono-font-family);
+    font-size: var(--docs-nav-number-font-size);
+    font-weight: var(--font-weight-regular);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--docs-nav-mono-color);
+}
+
+.docs-nav .docs-nav-group-head .docs-nav-link {
+    flex: 1;
+    min-width: 0;
+    padding-top: var(--docs-nav-head-padding-y);
+    padding-bottom: var(--docs-nav-head-padding-y);
+    font-size: var(--docs-nav-head-font-size);
+    font-weight: var(--docs-nav-head-font-weight);
+    letter-spacing: var(--docs-nav-head-letter-spacing);
+    text-transform: uppercase;
+}
+
+.docs-nav .docs-nav-group-head .docs-nav-number {
+    font-size: var(--docs-nav-head-number-font-size);
+}
+
+/* Without numbers, the links of a group are indented under its heading */
+.docs-nav .docs-nav-sublist .docs-nav-link:not(:has(.docs-nav-number)) {
+    padding-left: calc(var(--docs-nav-padding-x) + var(--docs-nav-link-indent));
+}
+
+/* Child elements: the disclosure button that folds a group */
+.docs-nav .docs-nav-disclosure {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: var(--docs-nav-disclosure-width);
+    padding: 0;
+    color: var(--docs-nav-mono-color);
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.docs-nav .docs-nav-chevron {
+    width: var(--docs-nav-chevron-size);
+    height: var(--docs-nav-chevron-size);
+    transition: transform var(--docs-nav-transition-duration) ease;
+}
+
+/* Child elements: the group's links, which slide open and closed */
+.docs-nav .docs-nav-group-body {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows var(--docs-nav-transition-duration) ease;
+}
+
+.docs-nav .docs-nav-group-body > .docs-nav-sublist {
+    min-height: 0;
+    overflow: hidden;
+    transition: visibility 0s linear;
+}
+
+/* Child elements: the message when the filter matches nothing */
+.docs-nav .docs-nav-empty {
+    margin: 0;
+    padding: var(--docs-nav-empty-padding-y) var(--docs-nav-padding-x);
+    font-size: var(--docs-nav-link-font-size);
+    color: var(--docs-nav-empty-color);
+}
+
+/* Child elements: footer with metadata */
+.docs-nav .docs-nav-footer {
+    margin-top: auto;
+    padding: var(--docs-nav-footer-padding-top) var(--docs-nav-padding-x) var(--docs-nav-footer-padding-bottom);
+    font-family: var(--docs-nav-mono-font-family);
+    font-size: var(--docs-nav-mono-font-size);
+    line-height: var(--docs-nav-footer-line-height);
+    color: var(--docs-nav-mono-color);
+    border-top: var(--docs-nav-border-width) solid var(--docs-nav-line-color);
+}
+
+.docs-nav .docs-nav-meta {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.docs-nav .docs-nav-meta-label::after {
+    content: ":";
+}
+
+.docs-nav .docs-nav-meta-link {
+    color: inherit;
+}
+
+
+/* States: hover */
+.docs-nav .docs-nav-link:hover,
+.docs-nav .docs-nav-disclosure:hover,
+.docs-nav .docs-nav-toggle-all:hover {
+    background-color: var(--docs-nav-hover-bg);
+}
+
+.docs-nav .docs-nav-toggle-all:hover {
+    color: var(--docs-nav-color);
+}
+
+/* States: focus, a ring inside the row so it is never cut off by the panel's edge */
+.docs-nav .docs-nav-link:focus-visible,
+.docs-nav .docs-nav-disclosure:focus-visible,
+.docs-nav .docs-nav-toggle-all:focus-visible,
+.docs-nav .docs-nav-menu-button:focus-visible,
+.docs-nav .docs-nav-filter:focus-visible {
+    outline: var(--docs-nav-focus-width) solid var(--docs-nav-focus-color);
+    outline-offset: calc(var(--docs-nav-focus-width) * -1);
+}
+
+.docs-nav .docs-nav-link:focus-visible,
+.docs-nav .docs-nav-disclosure:focus-visible,
+.docs-nav .docs-nav-toggle-all:focus-visible {
+    background-color: var(--docs-nav-hover-bg);
+}
+
+/* States: current page or section in view */
+.docs-nav .docs-nav-link[aria-current] {
+    color: var(--docs-nav-current-color);
+    background-color: var(--docs-nav-current-bg);
+}
+
+.docs-nav .docs-nav-link[aria-current] .docs-nav-number {
+    color: var(--docs-nav-current-number-color);
+}
+
+.docs-nav .docs-nav-link[aria-current]:focus-visible {
+    outline-color: var(--docs-nav-current-color);
+}
+
+/* States: a group with the current link inside gets a bar on its heading */
+.docs-nav .docs-nav-group:has(.docs-nav-sublist [aria-current]) .docs-nav-group-head .docs-nav-link {
+    box-shadow: inset var(--docs-nav-current-bar-width) 0 0 var(--docs-nav-current-bar-color);
+}
+
+/* States: folded group */
+.docs-nav .docs-nav-group:has(.docs-nav-disclosure[aria-expanded="false"]) .docs-nav-group-body {
+    grid-template-rows: 0fr;
+}
+
+.docs-nav .docs-nav-group:has(.docs-nav-disclosure[aria-expanded="false"]) .docs-nav-group-body > .docs-nav-sublist {
+    visibility: hidden;
+    transition-delay: var(--docs-nav-transition-duration);
+}
+
+.docs-nav .docs-nav-disclosure[aria-expanded="false"] .docs-nav-chevron {
+    transform: rotate(-90deg);
+}
+
+
+/* Animations and media queries: small screens, the column becomes a menu button and a sliding panel */
+@media (max-width: 900px) {
+    .docs-nav {
+        width: auto;
+        height: auto;
+        background-color: transparent;
+        border-right: 0;
+    }
+
+    .docs-nav .docs-nav-menu-button {
+        display: inline-flex;
+        margin: var(--docs-nav-menu-button-margin);
+        padding: var(--docs-nav-menu-button-padding-y) var(--docs-nav-menu-button-padding-x);
+        font: inherit;
+        color: var(--docs-nav-color);
+        background-color: var(--docs-nav-bg);
+        border: var(--docs-nav-border-width) solid var(--docs-nav-filter-border-color);
+        border-radius: var(--docs-nav-menu-button-border-radius);
+        cursor: pointer;
+    }
+
+    .docs-nav .docs-nav-panel {
+        position: fixed;
+        inset: 0 auto 0 0;
+        box-sizing: border-box;
+        width: min(var(--docs-nav-width), 100vw);
+        background-color: var(--docs-nav-bg);
+        border-right: var(--docs-nav-border-width) solid var(--docs-nav-line-color);
+        visibility: hidden;
+        transform: translateX(-100%);
+        transition: transform var(--docs-nav-transition-duration) ease, visibility 0s linear var(--docs-nav-transition-duration);
+    }
+
+    .docs-nav:has(.docs-nav-menu-button[aria-expanded="true"]) .docs-nav-panel {
+        visibility: visible;
+        transform: none;
+        box-shadow: 0 0 0 100vmax var(--docs-nav-scrim);
+        transition-delay: 0s;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .docs-nav .docs-nav-chevron,
+    .docs-nav .docs-nav-group-body,
+    .docs-nav .docs-nav-panel {
+        transition: none;
+    }
+}

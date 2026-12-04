@@ -249,6 +249,7 @@ Replace `vX.Y.Z` with the release you want and update the tag in your `requireme
 | Product, contact, application, industry and article cards | `use EKO\DesignSystem\Cards\ProductCard;` | `from eko_design_system.cards import ProductCard` |
 | Toggle (joined options, one selected, e.g. map/list view) | `use EKO\DesignSystem\Toggles\Toggle;` | `from eko_design_system.toggles import Toggle` |
 | Checkbox | `use EKO\DesignSystem\Toggles\Checkbox;` | `from eko_design_system.toggles import Checkbox` |
+| Docs navigation (contents column for documentation pages) | `use EKO\DesignSystem\Navigation\DocsNav;` | `from eko_design_system.navigation import DocsNav` |
 | Breadcrumb, navigation item | `use EKO\DesignSystem\Navigation\Breadcrumb;` | `from eko_design_system.navigation import Breadcrumb` |
 
 In Jinja templates, every component is also available as `eko.<Name>`, such as `{{ eko.ProductCard(title = "MS-80SH") }}`.

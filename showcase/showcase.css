@@ -15,6 +15,8 @@
     --sc-chapter-padding-y: calc(var(--space-4xlarge) * 1.5);
     --sc-column-gap: var(--space-4xlarge);
     --sc-stack-gap: var(--space-3xlarge);
+    --sc-topbar-height: 64px;
+    --sc-menu-button-space: 96px;
 
     /* Tokens: type */
     --sc-display-size: calc(var(--font-size-4xlarge) * 2);
@@ -59,6 +61,34 @@
 }
 
 
+/* Page layout: the contents column (DocsNav) on the left, the magazine next to it */
+.sc-shell {
+    display: flex;
+    align-items: flex-start;
+}
+
+.sc-body {
+    flex: 1;
+    min-width: 0;
+}
+
+/* The logo is drawn as a mask in the column's brand colour (not the link colour of its <a>), so it follows the theme */
+.sc-nav .docs-nav-logo {
+    background-color: var(--docs-nav-color);
+    mask: var(--sc-logo-url) no-repeat left center / contain;
+}
+
+.sc-nav .docs-nav-logo img {
+    opacity: 0;
+}
+
+/* The example in figure 6.3 stays in its stage instead of sticking to the window */
+.sc-nav-example {
+    position: relative;
+    z-index: auto;
+}
+
+
 /* Top bar with the reading progress */
 .sc-topbar {
     position: sticky;
@@ -73,11 +103,12 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-2xlarge);
-    min-height: 64px;
+    min-height: var(--sc-topbar-height);
 }
 
+/* The contents column carries the logo on wide screens, so the top bar only shows it on small ones (see the media query) */
 .sc-wordmark {
-    display: flex;
+    display: none;
     align-items: flex-end;
     gap: var(--space-small);
 }
@@ -103,9 +134,9 @@
     text-decoration: none;
 }
 
-.sc-topbar-links {
-    display: flex;
-    gap: var(--space-2xlarge);
+.sc-topbar .btn {
+    margin-left: auto;
+    white-space: nowrap;
 }
 
 .sc-progress {
@@ -267,7 +298,7 @@
 /* Chapters */
 .sc-chapter {
     padding: var(--sc-chapter-padding-y) 0;
-    scroll-margin-top: 64px;
+    scroll-margin-top: var(--sc-topbar-height);
 }
 
 .sc-chapter:nth-of-type(odd) {
@@ -331,6 +362,7 @@
 .sc-figure {
     margin: 0;
     min-width: 0;
+    scroll-margin-top: calc(var(--sc-topbar-height) + var(--space-2xlarge));
 }
 
 .sc-stage {
@@ -373,7 +405,7 @@
 /* State index: the sidebar with every state of a component */
 .sc-states {
     position: sticky;
-    top: calc(64px + var(--space-2xlarge));
+    top: calc(var(--sc-topbar-height) + var(--space-2xlarge));
     margin: 0;
     padding: var(--space-2xlarge) 0 0;
     border-top: var(--sc-brand-rule-height) solid var(--color-border-brand);
@@ -441,7 +473,7 @@
 .sc-footnotes li {
     padding: var(--space-2xsmall) var(--space-small);
     border-radius: var(--radius-small);
-    scroll-margin-top: calc(64px + var(--space-2xlarge));
+    scroll-margin-top: calc(var(--sc-topbar-height) + var(--space-2xlarge));
 }
 
 .sc-footnotes li::marker {
@@ -816,7 +848,33 @@
         margin-top: var(--space-4xlarge);
     }
 
-    .sc-topbar-links {
+}
+
+/* Small screens: the contents column becomes a menu button, held in the top bar's left corner */
+@media (max-width: 900px) {
+    .sc-shell {
+        display: block;
+    }
+
+    .sc-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        height: var(--sc-topbar-height);
+    }
+
+    .sc-topbar .sc-wrap {
+        padding-left: calc(var(--sc-gutter) + var(--sc-menu-button-space));
+    }
+
+    .sc-wordmark {
+        display: flex;
+    }
+
+    .sc-wordmark-label {
         display: none;
     }
 }
@@ -848,7 +906,8 @@
     }
 
     .sc-topbar,
-    .sc-progress {
+    .sc-progress,
+    .sc-nav {
         display: none;
     }
 

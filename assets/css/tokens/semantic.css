@@ -16,6 +16,7 @@
 :root {
     /* Typography */
     --font-family: var(--brand-font-primary);
+    --font-family-mono: var(--brand-font-mono);
 
     --font-weight-regular: var(--brand-font-weight-regular);
     --font-weight-medium: var(--brand-font-weight-medium);
@@ -94,6 +95,7 @@
     /* Colour: text */
     --color-text: var(--brand-black);
     --color-text-brand: var(--brand-eko-blue);
+    --color-text-brand-secondary: var(--brand-eko-cyan);
     --color-text-muted: var(--brand-eko-grey);
     --color-text-placeholder: var(--brand-mid-grey);
     --color-text-disabled: var(--brand-light-grey);
@@ -106,6 +108,7 @@
     --color-surface-disabled: var(--brand-card);
     --color-surface-highlight: var(--brand-eko-sky);
     --color-surface-placeholder: var(--brand-eko-grey);
+    --color-scrim: color-mix(in srgb, var(--brand-black) 30%, transparent);
 
     /* Colour: borders */
     --color-border: var(--brand-light-grey);
