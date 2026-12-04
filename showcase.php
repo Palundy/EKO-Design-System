@@ -28,6 +28,8 @@ use EKO\DesignSystem\Fields\Input;
 use EKO\DesignSystem\Fields\Textarea;
 use EKO\DesignSystem\Fields\Dropdown;
 use EKO\DesignSystem\Fields\Search;
+use EKO\DesignSystem\Fields\DateField;
+use EKO\DesignSystem\Fields\DateRange;
 
 use EKO\DesignSystem\Cards\ProductCard;
 use EKO\DesignSystem\Cards\ContactCard;
@@ -80,7 +82,7 @@ const THEMES = [
 const CHAPTERS = [
     'foundations' => ['Foundations', 'Colour, type and space: the tokens every component is built from.'],
     'buttons' => ['Buttons', 'Four colours, six states, one consistent way to act.'],
-    'fields' => ['Form fields', 'Inputs, text areas, dropdowns and search fields that explain themselves.'],
+    'fields' => ['Form fields', 'Inputs, text areas, dropdowns, search and date fields that explain themselves.'],
     'links' => ['Links', 'Quiet inline links and bold calls to action.'],
     'icons' => ['Icons', 'Around 1,600 icons that take on the colour around them.'],
     'navigation' => ['Navigation', 'Menu items, breadcrumbs and a contents column that show where you are.'],
@@ -105,6 +107,7 @@ const FIGURE_TITLES = [
     '1.1' => 'Colour roles', '1.2' => 'Type scale', '1.3' => 'Spacing scale',
     '2.1' => 'Variants and states', '2.2' => 'With an icon',
     '3.1' => 'Text input', '3.2' => 'Dropdown and text area', '3.3' => 'Search field',
+    '3.4' => 'Date field', '3.5' => 'Date range',
     '4.1' => 'Inline links', '4.2' => 'Action links',
     '5.1' => 'Outline and solid', '5.2' => 'Icon colours',
     '6.1' => 'Navigation items', '6.2' => 'Breadcrumb', '6.3' => 'Docs navigation',
@@ -577,6 +580,18 @@ echo new Button("Contact sales", state: "negative", icon: "call-outline");
                             echo new Search(name: "sc-search-disabled", state: "disabled");
                         }); ?>
 
+                        <?php printFigure('3.4', 'Date field. Try it: the calendar opens below the field, with today outlined. Picking a day fills the field straight away; the date shows as YYYY-MMM-DD and is submitted as YYYY-MM-DD. The second field only allows dates up to today.', function () {
+                            echo new DateField("Installation date", name: "sc-installed", info: "When the instrument was mounted.");
+                            echo new DateField("Installation date", name: "sc-installed-filled", value: "2020-08-15");
+                            echo new DateField("Calibration date", name: "sc-calibrated", max: date("Y-m-d"), required: true, state: "error", info: "Please choose the date of the last calibration.");
+                            echo new DateField("Installation date", name: "sc-installed-disabled", value: "2020-08-15", state: "disabled");
+                        }, '', 'overflow: visible'); ?>
+
+                        <?php printFigure('3.5', 'Date range, the Period of Analysis. Both dates open one picker that shows the whole period as a band: from the start date, the first click sets the start and the next the end; from the end date, a click moves the end.', function () {
+                            echo new DateRange("Period of Analysis", name: "sc-period", startValue: "2025-03-03", endValue: "2025-03-14");
+                            echo new DateRange("Measurement period", name: "sc-period-empty", max: date("Y-m-d"), required: true, labelHidden: false, info: "Up to today.");
+                        }, '', 'overflow: visible'); ?>
+
                         <?php printCode([
                             'PHP' => '
 // 3.1
@@ -602,6 +617,17 @@ echo new Search("Search products", name: "q", placeholder: "Product name or mode
            info: "Search by name or model number.");
 echo new Search(name: "q", value: "xyz", state: "error", info: "No results for this query.");
 echo new Search(name: "q", state: "disabled");
+
+// 3.4: dates are "YYYY-MM-DD" strings or DateTimeInterface objects
+echo new DateField("Installation date", name: "installed", info: "When the instrument was mounted.");
+echo new DateField("Installation date", name: "installed", value: "2020-08-15");
+echo new DateField("Calibration date", name: "calibrated", max: date("Y-m-d"), required: true,
+                   state: "error", info: "Please choose the date of the last calibration.");
+
+// 3.5: submitted as period_start and period_end
+echo new DateRange("Period of Analysis", name: "period", startValue: "2025-03-03", endValue: "2025-03-14");
+echo new DateRange("Measurement period", name: "period", max: date("Y-m-d"), required: true,
+                   labelHidden: false, info: "Up to today.");
                             ',
                             'Jinja' => '
 {# 3.1 #}
@@ -627,6 +653,17 @@ echo new Search(name: "q", state: "disabled");
               info = "Search by name or model number.") }}
 {{ eko.Search(name = "q", value = "xyz", state = "error", info = "No results for this query.") }}
 {{ eko.Search(name = "q", state = "disabled") }}
+
+{# 3.4: dates are "YYYY-MM-DD" strings or datetime.date objects #}
+{{ eko.DateField("Installation date", name = "installed", info = "When the instrument was mounted.") }}
+{{ eko.DateField("Installation date", name = "installed", value = "2020-08-15") }}
+{{ eko.DateField("Calibration date", name = "calibrated", max = today, required = True,
+                 state = "error", info = "Please choose the date of the last calibration.") }}
+
+{# 3.5: submitted as period_start and period_end #}
+{{ eko.DateRange("Period of Analysis", name = "period", start_value = "2025-03-03", end_value = "2025-03-14") }}
+{{ eko.DateRange("Measurement period", name = "period", max = today, required = True,
+                 label_hidden = False, info = "Up to today.") }}
                             ',
                         ]); ?>
                     </div>
@@ -637,6 +674,8 @@ echo new Search(name: "q", state: "disabled");
                         'Success' => 'Green border and green help text, after a successful check.',
                         'Disabled' => 'Grey background, greyed label. The value is not submitted.',
                         'Dropdown options' => 'Hover and keyboard focus get a light blue background; the selected option is bold and blue.',
+                        'Date picker' => 'Today has a blue outline, the chosen day is a blue circle, days of the next or previous month are grey, and days outside <code>min</code> and <code>max</code> cannot be picked. A range is a light blue band.',
+                        'Date keyboard' => 'Arrow keys move a day or a week, Page Up and Page Down a month (with Shift a year), Enter picks, Escape closes.',
                         'Events' => 'React to typing or a new choice through the <code>attributes</code> argument.' . footnoteRef('fields-events', 1),
                     ]); ?>
                 </div>

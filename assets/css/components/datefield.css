@@ -1,0 +1,333 @@
+/*
+ * Date field and date range (EKO/Date field, EKO/Date picker): a native `<input type="date" class="field-input">`
+ * inside `.field .datefield`. assets/js/datefields.js hides the input visually and builds a trigger and a calendar picker:
+ *
+ *     <div class="field">
+ *         <label class="field-label">Installation date</label>
+ *         <div class="datefield">
+ *             <input type="date" class="field-input datefield-native">
+ *             <button class="field-input datefield-trigger" aria-haspopup="dialog" aria-expanded="false">
+ *                 <span class="datefield-value">2020-Aug-15</span><span class="datefield-icon"></span>
+ *             </button>
+ *             <div class="datepicker" role="dialog">
+ *                 <div class="datepicker-head">(button.datepicker-nav, span.datepicker-month, button.datepicker-nav)</div>
+ *                 <div class="datepicker-weekdays">(abbr.datepicker-weekday × 7)</div>
+ *                 <div class="datepicker-days">(span.datepicker-cell > button.datepicker-day × 42)</div>
+ *                 <div class="datepicker-foot">(span.datepicker-selection, div.datepicker-actions > .btn × 2)</div>
+ *             </div>
+ *         </div>
+ *     </div>
+ *
+ * A date range is a `.field.daterange[data-daterange]` group holding two of these fields in `.daterange-fields`;
+ * both open the same kind of picker, which shows the whole range as a band.
+ * States: the field states (error, success, disabled) come from field.css, because the trigger is a `.field-input`.
+ * Open: a thicker blue border. Days: today has an outline (`aria-current="date"`), a selected day is a blue circle
+ * (`aria-pressed="true"`), days of the next or previous month are grey (`.is-other`), days outside min/max have `aria-disabled="true"`.
+ */
+
+
+/* Base */
+.field .datefield {
+    /* Tokens: field */
+    --datefield-gap: var(--space-medium);
+    --datefield-open-border-width: var(--border-width-thick);
+    --datefield-placeholder-color: var(--field-input-placeholder-color);
+    --datefield-icon-url: url("../../icons/calendar-outline.svg");
+    --datefield-icon-size: var(--icon-size-medium);
+    --datefield-icon-color: var(--color-primary);
+
+    /* Tokens: picker */
+    --datepicker-width: 320px;
+    --datepicker-offset: var(--space-2xsmall);
+    --datepicker-padding: var(--space-large);
+    --datepicker-gap: var(--space-medium);
+    --datepicker-bg: var(--field-input-bg);
+    --datepicker-border-width: var(--border-width-thin);
+    --datepicker-border-color: var(--color-border);
+    --datepicker-border-radius: var(--radius-small);
+    --datepicker-shadow: var(--shadow-medium);
+    --datepicker-month-font-size: var(--font-size-medium);
+    --datepicker-month-font-weight: var(--font-weight-bold);
+    --datepicker-month-color: var(--color-text-brand);
+    --datepicker-nav-size: 24px;
+    --datepicker-nav-icon-size: var(--icon-size-small);
+    --datepicker-nav-color: var(--color-text-brand);
+    --datepicker-nav-border-color: var(--color-border-brand);
+    --datepicker-weekday-height: 24px;
+    --datepicker-weekday-font-size: var(--font-size-xsmall);
+    --datepicker-weekday-color: var(--color-text-placeholder);
+
+    /* Tokens: days */
+    --datepicker-cell-height: 36px;
+    --datepicker-row-gap: var(--space-2xsmall);
+    --datepicker-day-size: 32px;
+    --datepicker-day-font-size: var(--field-input-font-size);
+    --datepicker-day-color: var(--color-text);
+    --datepicker-day-hover-bg: var(--color-surface-highlight);
+    --datepicker-day-other-color: var(--color-text-muted);
+    --datepicker-day-today-border-color: var(--color-border-brand);
+    --datepicker-day-today-color: var(--color-text-brand);
+    --datepicker-day-selected-bg: var(--color-primary);
+    --datepicker-day-selected-color: var(--color-text-on-color);
+    --datepicker-day-selected-font-weight: var(--font-weight-bold);
+    --datepicker-day-disabled-color: var(--color-text-disabled);
+    --datepicker-range-bg: var(--color-surface-highlight);
+    --datepicker-focus-width: var(--border-width-thick);
+    --datepicker-focus-color: var(--color-border-focus);
+
+    /* Tokens: footer */
+    --datepicker-selection-font-size: var(--font-size-xsmall);
+    --datepicker-selection-color: var(--color-text-placeholder);
+
+    position: relative;
+    width: 100%;
+}
+
+
+/* Child elements: the native input, hidden visually but still used for the value, forms and validation */
+.field .datefield-native {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    clip-path: inset(50%);
+    overflow: hidden;
+}
+
+/* Child elements: the trigger that shows the date and opens the picker */
+.field .datefield-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--datefield-gap);
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+}
+
+.datefield .datefield-value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.datefield .datefield-value.is-placeholder {
+    color: var(--datefield-placeholder-color);
+}
+
+.datefield .datefield-icon {
+    flex: none;
+    width: var(--datefield-icon-size);
+    height: var(--datefield-icon-size);
+    background-color: var(--datefield-icon-color);
+    mask: var(--datefield-icon-url) center / contain no-repeat;
+}
+
+/* Child elements: the picker, below the field */
+.datefield .datepicker {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + var(--datepicker-offset));
+    left: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--datepicker-gap);
+    width: var(--datepicker-width);
+    max-width: calc(100vw - var(--datepicker-padding) * 2);
+    padding: var(--datepicker-padding);
+    background-color: var(--datepicker-bg);
+    border: var(--datepicker-border-width) solid var(--datepicker-border-color);
+    border-radius: var(--datepicker-border-radius);
+    box-shadow: var(--datepicker-shadow);
+}
+
+.datefield .datepicker-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.datefield .datepicker-month {
+    font-size: var(--datepicker-month-font-size);
+    font-weight: var(--datepicker-month-font-weight);
+    color: var(--datepicker-month-color);
+}
+
+.datefield .datepicker-nav {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    width: var(--datepicker-nav-size);
+    height: var(--datepicker-nav-size);
+    padding: 0;
+    color: var(--datepicker-nav-color);
+    background-color: var(--datepicker-bg);
+    border: var(--datepicker-border-width) solid var(--datepicker-nav-border-color);
+    border-radius: var(--radius-round);
+    cursor: pointer;
+}
+
+.datefield .datepicker-nav svg {
+    width: var(--datepicker-nav-icon-size);
+    height: var(--datepicker-nav-icon-size);
+}
+
+.datefield .datepicker-weekdays,
+.datefield .datepicker-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+}
+
+.datefield .datepicker-days {
+    row-gap: var(--datepicker-row-gap);
+}
+
+.datefield .datepicker-weekday {
+    display: grid;
+    place-items: center;
+    height: var(--datepicker-weekday-height);
+    font-size: var(--datepicker-weekday-font-size);
+    color: var(--datepicker-weekday-color);
+    text-decoration: none;
+}
+
+.datefield .datepicker-cell {
+    display: grid;
+    place-items: center;
+    height: var(--datepicker-cell-height);
+}
+
+.datefield .datepicker-day {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    width: var(--datepicker-day-size);
+    height: var(--datepicker-day-size);
+    padding: 0;
+    font-size: var(--datepicker-day-font-size);
+    color: var(--datepicker-day-color);
+    background: none;
+    border: var(--datepicker-border-width) solid transparent;
+    border-radius: var(--radius-round);
+    cursor: pointer;
+}
+
+.datefield .datepicker-foot {
+    display: flex;
+    flex-direction: column;
+    gap: var(--datepicker-gap);
+    padding-top: var(--datepicker-row-gap);
+}
+
+.datefield .datepicker-selection {
+    font-size: var(--datepicker-selection-font-size);
+    color: var(--datepicker-selection-color);
+}
+
+.datefield .datepicker-actions {
+    display: flex;
+    gap: var(--datepicker-gap);
+}
+
+
+/* Variants: date range, two fields side by side that share the period's label and info text */
+.field.daterange {
+    /* Tokens */
+    --daterange-gap: var(--space-large);
+    --daterange-field-width: var(--field-width);
+
+    width: auto;
+}
+
+.daterange .daterange-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--daterange-gap);
+}
+
+.daterange .daterange-fields > .field {
+    --field-width: var(--daterange-field-width);
+}
+
+/* The picker of the end date lines up with that field's right edge */
+.daterange .daterange-fields > .field + .field .datepicker {
+    left: auto;
+    right: 0;
+}
+
+/* The period's label, hidden visually but still read out with both dates */
+.daterange.daterange-label-hidden > .field-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+
+/* States: hover */
+.datefield .datepicker-nav:hover,
+.datefield .datepicker-day:not([aria-disabled="true"]):hover {
+    background-color: var(--datepicker-day-hover-bg);
+}
+
+/* States: focus and open */
+.field .datefield-trigger:focus-visible,
+.field .datefield-trigger[aria-expanded="true"] {
+    border: var(--datefield-open-border-width) solid var(--field-input-focus-border-color);
+}
+
+.datefield .datepicker-nav:focus-visible,
+.datefield .datepicker-day:focus-visible,
+.datefield .datepicker .btn:focus-visible {
+    outline: var(--datepicker-focus-width) solid var(--datepicker-focus-color);
+    outline-offset: var(--border-width-thin);
+}
+
+/* States: disabled */
+.datefield .datefield-trigger:disabled .datefield-value {
+    color: var(--field-disabled-color);
+}
+
+.datefield .datefield-trigger:disabled .datefield-icon {
+    background-color: var(--field-disabled-color);
+}
+
+.datefield .datepicker-day[aria-disabled="true"] {
+    color: var(--datepicker-day-disabled-color);
+    cursor: not-allowed;
+}
+
+/* States: other month, today, in the range and selected (in that order, so a selected day wins) */
+.datefield .datepicker-day.is-other {
+    color: var(--datepicker-day-other-color);
+}
+
+.datefield .datepicker-day[aria-current="date"] {
+    color: var(--datepicker-day-today-color);
+    border-color: var(--datepicker-day-today-border-color);
+}
+
+.datefield .datepicker-cell.in-range {
+    background-color: var(--datepicker-range-bg);
+}
+
+.datefield .datepicker-day[aria-pressed="true"] {
+    font-weight: var(--datepicker-day-selected-font-weight);
+    color: var(--datepicker-day-selected-color);
+    background-color: var(--datepicker-day-selected-bg);
+    border-color: var(--datepicker-day-selected-bg);
+}
+
+/* States: the picker opens above the field when there is no room below */
+.datefield .datepicker.is-up {
+    top: auto;
+    bottom: calc(100% + var(--datepicker-offset));
+}
+
+.datefield .datepicker[hidden] {
+    display: none;
+}

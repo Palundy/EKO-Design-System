@@ -29,6 +29,7 @@
 @import url("components/field.css") layer(components);
 @import url("components/dropdown.css") layer(components);
 @import url("components/search.css") layer(components);
+@import url("components/datefield.css") layer(components);
 @import url("components/toggle.css") layer(components);
 @import url("components/checkbox.css") layer(components);
 @import url("components/spec-table.css") layer(components);

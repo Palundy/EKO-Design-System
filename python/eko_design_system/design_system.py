@@ -231,12 +231,13 @@ class DesignSystem:
     def scripts()-> str:
         """
         Build the `<script>` tags the components need (`assets/js/dropdowns.js`, for `fields.Dropdown`,
-        and `assets/js/docs-nav.js`, for `navigation.DocsNav`), followed by those of every enabled addon.
+        `assets/js/datefields.js`, for `fields.DateField` and `fields.DateRange`, and `assets/js/docs-nav.js`,
+        for `navigation.DocsNav`), followed by those of every enabled addon.
 
         ### Returns
         - `str`: The tags' HTML, one per line.
         """
-        paths = ["assets/js/dropdowns.js", "assets/js/docs-nav.js"]
+        paths = ["assets/js/dropdowns.js", "assets/js/datefields.js", "assets/js/docs-nav.js"]
         for addon in DesignSystem._addons.values():
             paths += [addon.path(file) for file in addon.SCRIPTS]
 

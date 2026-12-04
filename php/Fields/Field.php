@@ -6,7 +6,7 @@ use EKO\DesignSystem\Component;
 
 
 /**
- * `Field` is the shared base of the form field components `Input`, `Textarea`, `Dropdown` and `Search`
+ * `Field` is the shared base of the form field components `Input`, `Textarea`, `Dropdown`, `Search` and `DateField`
  * (see assets/css/components/field.css). It is not used directly.
  *
  * It builds the parts every field has in common and leaves the control itself to the subclass:
