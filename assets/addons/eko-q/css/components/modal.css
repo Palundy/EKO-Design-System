@@ -1,0 +1,229 @@
+/*
+ * EKO Q modal (EKO Q/Modal: Warning, Error, Success): a centred window over a dark backdrop with a close icon,
+ * a status icon, a divider, a title, a message and its buttons. It is a native `<dialog>`, opened with `showModal()`.
+ *
+ *     <dialog class="ekoq-modal ekoq-modal-warning" id="delete-sensor" role="alertdialog"
+ *             aria-labelledby="delete-sensor-title" aria-describedby="delete-sensor-message" data-ekoq-modal>
+ *         <button type="button" class="ekoq-modal-close" data-ekoq-modal-close aria-label="Close"><span class="icon"></span></button>
+ *         <div class="ekoq-modal-status"><span class="icon" aria-hidden="true"></span></div>
+ *         <hr class="ekoq-modal-divider">
+ *         <h2 class="ekoq-modal-title" id="delete-sensor-title">Delete this sensor?</h2>
+ *         <div class="ekoq-modal-message" id="delete-sensor-message"><p>…</p></div>
+ *         <div class="ekoq-modal-actions">
+ *             <button type="button" class="btn" data-ekoq-modal-close="no">No</button>
+ *             <button type="button" class="btn negative" data-ekoq-modal-close="yes">Yes</button>
+ *         </div>
+ *     </dialog>
+ *
+ * assets/addons/eko-q/js/modal.js opens it from `[data-ekoq-modal-open="{id}"]` and closes it from `[data-ekoq-modal-close]`.
+ * Variants: `.ekoq-modal-warning` (red triangle, buttons 160px wide), `.ekoq-modal-error` (grey triangle)
+ * and `.ekoq-modal-success` (green check) only override the status colour and the button width.
+ * The reference's backdrop (40% black) maps to the `--color-scrim` role.
+ */
+
+
+/* Base */
+.ekoq-modal {
+    /* Tokens: window */
+    --ekoq-modal-width: 560px;
+    --ekoq-modal-edge-space: var(--space-large);
+    --ekoq-modal-padding-x: 48px;
+    --ekoq-modal-padding-y: 40px;
+    --ekoq-modal-gap: var(--space-xlarge);
+    --ekoq-modal-bg: var(--color-surface);
+    --ekoq-modal-color: var(--color-text);
+    --ekoq-modal-border-radius: var(--radius-small);
+    --ekoq-modal-shadow: var(--shadow-medium);
+    --ekoq-modal-backdrop-color: var(--color-scrim);
+
+    /* Tokens: close icon */
+    --ekoq-modal-close-offset: var(--space-large);
+    --ekoq-modal-close-size: 24px;
+    --ekoq-modal-close-color: var(--color-text-brand);
+
+    /* Tokens: status icon and divider */
+    --ekoq-modal-status-size: 56px;
+    --ekoq-modal-status-color: var(--color-destructive);
+    --ekoq-modal-divider-width: var(--border-width-thin);
+    --ekoq-modal-divider-color: var(--color-border);
+
+    /* Tokens: text */
+    --ekoq-modal-title-font-size: var(--font-size-xlarge);
+    --ekoq-modal-title-font-weight: var(--font-weight-bold);
+    --ekoq-modal-title-color: var(--color-text-brand);
+    --ekoq-modal-message-font-size: var(--font-size-medium);
+    --ekoq-modal-message-line-height: 1.5;
+    --ekoq-modal-message-gap: var(--space-small);
+
+    /* Tokens: buttons */
+    --ekoq-modal-actions-gap: var(--space-2xlarge);
+    --ekoq-modal-actions-space-above: var(--space-medium);
+    --ekoq-modal-action-width: auto;
+
+    /* Tokens: focus and motion */
+    --ekoq-modal-focus-width: var(--border-width-thick);
+    --ekoq-modal-focus-color: var(--color-border-focus);
+    --ekoq-modal-duration: var(--duration-medium);
+
+    box-sizing: border-box;
+    width: min(var(--ekoq-modal-width), 100% - 2 * var(--ekoq-modal-edge-space));
+    max-width: none;
+    max-height: calc(100% - 2 * var(--ekoq-modal-edge-space));
+    padding: var(--ekoq-modal-padding-y) var(--ekoq-modal-padding-x);
+    overflow-y: auto;
+    text-align: center;
+    color: var(--ekoq-modal-color);
+    background-color: var(--ekoq-modal-bg);
+    border: 0;
+    border-radius: var(--ekoq-modal-border-radius);
+    box-shadow: var(--ekoq-modal-shadow);
+}
+
+/* Only an open dialog is laid out, so the browser's `display: none` keeps a closed one hidden */
+.ekoq-modal[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ekoq-modal-gap);
+}
+
+.ekoq-modal::backdrop {
+    background-color: var(--ekoq-modal-backdrop-color);
+}
+
+
+/* Child elements: the close icon in the top right corner */
+.ekoq-modal .ekoq-modal-close {
+    position: absolute;
+    top: var(--ekoq-modal-close-offset);
+    right: var(--ekoq-modal-close-offset);
+    display: grid;
+    place-items: center;
+    width: var(--ekoq-modal-close-size);
+    height: var(--ekoq-modal-close-size);
+    padding: 0;
+    color: var(--ekoq-modal-close-color);
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.ekoq-modal .ekoq-modal-close .icon {
+    --icon-width: var(--ekoq-modal-close-size);
+    --icon-height: var(--ekoq-modal-close-size);
+}
+
+/* Child elements: the status icon and the divider below it */
+.ekoq-modal .ekoq-modal-status {
+    display: grid;
+    color: var(--ekoq-modal-status-color);
+}
+
+.ekoq-modal .ekoq-modal-status .icon {
+    --icon-width: var(--ekoq-modal-status-size);
+    --icon-height: var(--ekoq-modal-status-size);
+}
+
+.ekoq-modal .ekoq-modal-divider {
+    width: 100%;
+    height: var(--ekoq-modal-divider-width);
+    margin: 0;
+    background-color: var(--ekoq-modal-divider-color);
+    border: 0;
+}
+
+/* Child elements: title and message */
+.ekoq-modal .ekoq-modal-title {
+    margin: 0;
+    font-size: var(--ekoq-modal-title-font-size);
+    font-weight: var(--ekoq-modal-title-font-weight);
+    color: var(--ekoq-modal-title-color);
+}
+
+.ekoq-modal .ekoq-modal-message {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ekoq-modal-message-gap);
+    font-size: var(--ekoq-modal-message-font-size);
+    line-height: var(--ekoq-modal-message-line-height);
+}
+
+.ekoq-modal .ekoq-modal-message p {
+    margin: 0;
+}
+
+/* Child elements: the buttons, in columns of the action width (auto: as wide as their label) that shrink when space runs out */
+.ekoq-modal .ekoq-modal-actions {
+    display: grid;
+    grid-auto-columns: minmax(0, var(--ekoq-modal-action-width));
+    grid-auto-flow: column;
+    justify-content: center;
+    gap: var(--ekoq-modal-actions-gap);
+    padding-top: var(--ekoq-modal-actions-space-above);
+}
+
+
+/* Variants: the status colour per type; a warning's two buttons are equally wide */
+.ekoq-modal.ekoq-modal-warning {
+    --ekoq-modal-action-width: 160px;
+}
+
+.ekoq-modal.ekoq-modal-error {
+    --ekoq-modal-status-color: var(--color-text-muted);
+}
+
+.ekoq-modal.ekoq-modal-success {
+    --ekoq-modal-status-color: var(--color-positive);
+}
+
+
+/* States: focus */
+.ekoq-modal .ekoq-modal-close:focus-visible {
+    outline: var(--ekoq-modal-focus-width) solid var(--ekoq-modal-focus-color);
+    outline-offset: var(--border-width-thin);
+}
+
+
+/* Animations and media queries */
+@keyframes ekoq-modal-in {
+    from {
+        opacity: 0;
+        transform: translateY(var(--space-small));
+    }
+}
+
+@keyframes ekoq-modal-backdrop-in {
+    from {
+        opacity: 0;
+    }
+}
+
+.ekoq-modal[open] {
+    animation: ekoq-modal-in var(--ekoq-modal-duration) ease-out;
+}
+
+.ekoq-modal[open]::backdrop {
+    animation: ekoq-modal-backdrop-in var(--ekoq-modal-duration) ease-out;
+}
+
+/* Narrow screens: less padding, and the buttons stacked at full width */
+@media (max-width: 480px) {
+    .ekoq-modal {
+        --ekoq-modal-padding-x: var(--space-2xlarge);
+        --ekoq-modal-padding-y: var(--space-3xlarge);
+    }
+
+    .ekoq-modal .ekoq-modal-actions {
+        grid-auto-columns: auto;
+        grid-auto-flow: row;
+        justify-content: stretch;
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ekoq-modal[open],
+    .ekoq-modal[open]::backdrop {
+        animation: none;
+    }
+}

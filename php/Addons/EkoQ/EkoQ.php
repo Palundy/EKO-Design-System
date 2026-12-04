@@ -32,8 +32,9 @@ class EkoQ extends Addon {
         'css/eko-q.css',
     ];
 
-    /** The addon's scripts, loaded after the core scripts: the table's sorting. */
+    /** The addon's scripts, loaded after the core scripts: the table's sorting and the modal's opening and closing. */
     public const SCRIPTS = [
         'js/table.js',
+        'js/modal.js',
     ];
 }

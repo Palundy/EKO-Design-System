@@ -51,6 +51,7 @@ use EKO\DesignSystem\Addons\Icf02\Pincode;
 use EKO\DesignSystem\Addons\Icf02\Sidebar;
 use EKO\DesignSystem\Addons\EkoQ\EkoQ;
 use EKO\DesignSystem\Addons\EkoQ\LocationCard as EkoQLocationCard;
+use EKO\DesignSystem\Addons\EkoQ\Modal as EkoQModal;
 use EKO\DesignSystem\Addons\EkoQ\Table as EkoQTable;
 
 
@@ -100,7 +101,7 @@ const CHAPTERS = [
     'checkbox' => ['Checkbox', 'Yes or no, for each item on its own.'],
     'eko-data' => ['EKO Data addon', 'Status trackers that follow a deployment step by step.'],
     'icf-02' => ['ICF-02 addon', 'The calibration facility\'s main menu and its pincode sign-in.'],
-    'eko-q' => ['EKO Q addon', 'The sensor table of the EKO Q app, sorted with one click, and its location cards.'],
+    'eko-q' => ['EKO Q addon', 'The sensor table of the EKO Q app, sorted with one click, its location cards and its modals.'],
 ];
 
 
@@ -126,7 +127,7 @@ const FIGURE_TITLES = [
     '14.1' => 'A list of sensors', '14.2' => 'States',
     '15.1' => 'In progress', '15.2' => 'A failed step',
     '16.1' => 'Sidebar', '16.2' => 'Pincode', '16.3' => 'Wrong and right',
-    '17.1' => 'Sensors table', '17.2' => 'Empty table', '17.3' => 'Location cards',
+    '17.1' => 'Sensors table', '17.2' => 'Empty table', '17.3' => 'Location cards', '17.4' => 'Modal types', '17.5' => 'Open a modal',
 ];
 
 
@@ -1877,7 +1878,7 @@ document.addEventListener("icf02-pincode-unlocked", () => location.reload());
             <div class="sc-wrap">
                 <?php printChapterHead('eko-q', 'Addons',
                     'The EKO Q addon holds the components of the EKO Q app. Its table lists sensors with their model, position and actions,
-                    and sorts by any column with one click; its location cards show a site in the map and list views. Switch it on with <code>DesignSystem::enableAddon(EkoQ::class)</code>;
+                    and sorts by any column with one click; its location cards show a site in the map and list views, and its modals ask for confirmation or report a result. Switch it on with <code>DesignSystem::enableAddon(EkoQ::class)</code>;
                     its classes and tokens start with <code>ekoq-</code>.'); ?>
                 <div class="sc-chapter-body">
                     <div class="sc-stack">
@@ -2049,6 +2050,62 @@ echo new LocationCard(
 ) }}
                             ',
                         ]); ?>
+
+                        <?php printFigure('17.4', 'The three types: a warning asks for confirmation (No and Yes, equally wide), an error and a success report a result (OK). Shown here in place; in the app the window sits over a dark backdrop.', function () {
+                            // Previews: open in place (not modal), without data-ekoq-modal so their buttons do not close them
+                            $preview = ["open" => true, "data-ekoq-modal" => false, "class" => "sc-modal-preview"];
+                            echo "<div class=\"sc-modal-previews\">";
+                            echo new EkoQModal(id: "sc-modal-warning", type: "warning", title: "Delete this sensor?", message: "Deleting the sensor erases all data, analyses and reports for it.", attributes: $preview);
+                            echo new EkoQModal(id: "sc-modal-error", type: "error", title: "The action cannot be completed", message: "Please change “this” and “that”.", attributes: $preview);
+                            echo new EkoQModal(id: "sc-modal-success", type: "success", title: "Great!", message: "Your sensor data was successfully uploaded.", attributes: $preview);
+                            echo "</div>";
+                        }, 'sc-stage-raised'); ?>
+
+                        <?php printFigure('17.5', 'Try it: each button opens a modal. Close it with a button, the close icon, Escape or a click on the backdrop; the line below shows the result the page receives.', function () {
+                            echo new Button("Delete sensor", attributes: ["data-ekoq-modal-open" => "sc-modal-delete"]);
+                            echo new Button("Upload data", state: "negative", attributes: ["data-ekoq-modal-open" => "sc-modal-uploaded"]);
+                            echo new Button("Save site", state: "negative", attributes: ["data-ekoq-modal-open" => "sc-modal-failed"]);
+                            echo new EkoQModal(id: "sc-modal-delete", type: "warning", title: "Delete this sensor?", message: "Deleting the sensor erases all data, analyses and reports for it.");
+                            echo new EkoQModal(id: "sc-modal-uploaded", type: "success", title: "Great!", message: "Your sensor data was successfully uploaded.");
+                            echo new EkoQModal(id: "sc-modal-failed", type: "error", title: "The site cannot be saved", message: ["The latitude must lie between -90° and 90°.", "Please correct it and try again."]);
+                            echo "<p class=\"sc-modal-result\" id=\"sc-modal-result\" aria-live=\"polite\">No modal closed yet.</p>";
+                        }); ?>
+
+                        <?php printCode([
+                            'PHP' => '
+use EKO\DesignSystem\Button;
+use EKO\DesignSystem\Addons\EkoQ\Modal;
+
+// Any element with data-ekoq-modal-open opens the modal with that id
+echo new Button("Delete sensor", attributes: ["data-ekoq-modal-open" => "delete-sensor"]);
+
+echo new Modal(
+    id: "delete-sensor",
+    type: "warning",              // "warning" (No / Yes), "error" or "success" (OK)
+    title: "Delete this sensor?",
+    message: "Deleting the sensor erases all data, analyses and reports for it.",
+    // actions: [["label" => "Cancel", "value" => "cancel"], ["label" => "Delete", "value" => "delete", "style" => "destructive"]],
+    // open: true,                // opens on page load, e.g. after a form post
+);
+                            ',
+                            'Jinja' => '
+{{ eko.Button("Delete sensor", attributes = {"data-ekoq-modal-open": "delete-sensor"}) }}
+
+{{ eko.eko_q.Modal(
+    id = "delete-sensor",
+    type = "warning",
+    title = "Delete this sensor?",
+    message = "Deleting the sensor erases all data, analyses and reports for it."
+) }}
+
+<script>
+// The button\'s value arrives as the result: "yes", "no", or "" when the modal was dismissed
+document.getElementById("delete-sensor").addEventListener("ekoq-modal-close", (event) => {
+    if (event.detail.result === "yes") deleteSensor();
+});
+</script>
+                            ',
+                        ]); ?>
                     </div>
                     <?php printStates([
                         'Sorted column' => 'Its header is bold and blue with an arrow: down for descending, up for ascending. It carries <code>aria-sort</code>, so screen readers announce the order.',
@@ -2058,6 +2115,9 @@ echo new LocationCard(
                         'Links and actions' => 'A cell with a <code>url</code> is a blue link that underlines on hover. Actions are grey icon buttons that turn blue on hover; their label is the tooltip and the name for screen readers.',
                         'Narrow screens' => 'The table keeps its columns and scrolls sideways.',
                         'Empty' => 'One row with <code>emptyText</code> ("No rows to show" by default).',
+                        'Modal types' => 'Warning: red triangle, No and Yes at 160px each, announced as an <code>alertdialog</code>. Error: grey triangle and OK. Success: green check and OK.',
+                        'Modal opening' => 'A native <code>&lt;dialog&gt;</code> opened with <code>showModal()</code>: the page behind is inert, the focus starts on the first button and returns to the opener afterwards.',
+                        'Modal closing' => 'A button closes it with its <code>value</code> as the <code>ekoq-modal-close</code> result; the close icon, Escape and the backdrop close it with an empty result.',
                         'Location card' => 'The title link loses its underline on hover; a long title ends in an ellipsis. Actions are grey icons that turn blue on hover, named by their label. Keyboard focus shows an outline on the link and the actions.',
                     ]); ?>
                 </div>
@@ -2086,6 +2146,17 @@ echo new LocationCard(
 
     </div>
 </div>
+
+    <script>
+        // Fig. 17.5: show the result of the last modal that closed
+        document.addEventListener('ekoq-modal-close', function (event) {
+            const output = document.getElementById('sc-modal-result');
+            if (!output) return;
+            const result = event.detail.result;
+            output.textContent = 'Closed "' + event.target.querySelector('.ekoq-modal-title').textContent + '" with result: '
+                + (result === '' ? '"" (dismissed)' : '"' + result + '"');
+        });
+    </script>
 
     <script>
         // Theme switch: cycles through the THEMES list from PHP and remembers the choice in this browser

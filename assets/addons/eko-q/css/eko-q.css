@@ -15,3 +15,4 @@
 /* Components: one file per component, each starting with its own tokens */
 @import url("components/table.css") layer(addons.eko-q);
 @import url("components/location-card.css") layer(addons.eko-q);
+@import url("components/modal.css") layer(addons.eko-q);

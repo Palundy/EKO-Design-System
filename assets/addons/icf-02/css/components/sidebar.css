@@ -164,6 +164,7 @@
     letter-spacing: var(--icf02-sidebar-group-label-letter-spacing);
     text-transform: uppercase;
     color: var(--icf02-sidebar-group-label-color);
+    user-select: none;
 }
 
 .icf02-sidebar .icf02-sidebar-list {

@@ -30,5 +30,6 @@ class EkoQ(Addon):
 
     SCRIPTS: tuple[str, ...] = (
         "js/table.js",
+        "js/modal.js"
     )
-    """The addon's scripts, loaded after the core scripts: the table's sorting."""
+    """The addon's scripts, loaded after the core scripts: the table's sorting and the modal's opening and closing."""

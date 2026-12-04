@@ -387,6 +387,30 @@
     background-color: var(--color-surface-raised);
 }
 
+/* Fig. 17.4: EKO Q modals shown in place instead of over a backdrop */
+.sc-modal-previews {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2xlarge);
+    width: 100%;
+}
+
+.sc-modal-previews .sc-modal-preview {
+    position: relative;
+    inset: auto;
+    margin: 0;
+    animation: none;
+}
+
+/* Fig. 17.5: the result of the last modal */
+.sc-modal-result {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: var(--font-size-small);
+    color: var(--color-text-muted);
+}
+
 .sc-figure figcaption {
     display: flex;
     gap: var(--space-small);
