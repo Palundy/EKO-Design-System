@@ -1,0 +1,101 @@
+/*
+ * Search: a search input with a magnifier button at its right end, inside a `.field`.
+ *
+ *     <div class="field">
+ *         <label class="field-label" for="q">Search</label>
+ *         <div class="search [search-label-hidden]">
+ *             <input type="search" class="field-input" id="q" name="q" placeholder="Search">
+ *             <button type="submit" class="search-button" aria-label="Search"><span class="icon" aria-hidden="true"></span></button>
+ *         </div>
+ *     </div>
+ *
+ * The input uses the `--field-*` tokens it inherits from `.field`; `.search` only changes the border to the brand colour.
+ * `.search-label-hidden` hides the label visually: screen readers still read it.
+ * The button may also be a decorative `<span class="search-button" aria-hidden="true">` when there is no form to submit.
+ * States are the field's own: focus, `:disabled`, `.field.error` and `.field.success`.
+ */
+
+
+/* Base */
+.field .search {
+    /* Tokens */
+    --search-border-color: var(--color-border-brand);
+    --search-icon-size: var(--icon-size-medium);
+    --search-icon-color: var(--color-primary);
+    --search-icon-color-hover: color-mix(in srgb, var(--search-icon-color), var(--state-overlay-color) var(--state-hover-overlay));
+    --search-icon-color-active: color-mix(in srgb, var(--search-icon-color), var(--state-overlay-color) var(--state-active-overlay));
+    --search-button-gap: var(--space-small);
+    --search-button-padding: var(--space-2xsmall);
+    --search-button-radius: var(--radius-small);
+    --search-focus-outline: var(--border-width-thick) solid var(--color-border-focus);
+
+    /* The input reads this field token, so the brand border replaces the grey one */
+    --field-input-border-color: var(--search-border-color);
+
+    position: relative;
+    width: 100%;
+}
+
+
+/* Child elements: the input, with room on the right for the button */
+.search .field-input {
+    width: 100%;
+    padding-right: calc(var(--field-input-padding-x) + var(--search-icon-size) + var(--search-button-gap));
+    appearance: none;
+}
+
+/* Child elements: the magnifier button */
+.search .search-button {
+    position: absolute;
+    top: 50%;
+    right: calc(var(--field-input-padding-x) - var(--search-button-padding));
+    display: flex;
+    padding: var(--search-button-padding);
+    color: var(--search-icon-color);
+    background-color: transparent;
+    border: 0;
+    border-radius: var(--search-button-radius);
+    transform: translateY(-50%);
+}
+
+.search button.search-button {
+    cursor: pointer;
+}
+
+.search .search-button .icon {
+    --icon-width: var(--search-icon-size);
+    --icon-height: var(--search-icon-size);
+}
+
+/* Child elements: the label, hidden visually but still read by screen readers */
+.field:has(> .search-label-hidden) > .field-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+
+/* States: hover */
+.search button.search-button:enabled:hover {
+    color: var(--search-icon-color-hover);
+}
+
+/* States: active */
+.search button.search-button:enabled:active {
+    color: var(--search-icon-color-active);
+}
+
+/* States: focus */
+.search .search-button:focus-visible {
+    outline: var(--search-focus-outline);
+}
+
+/* States: disabled */
+.search .search-button:disabled,
+.search .field-input:disabled + .search-button {
+    color: var(--field-disabled-color);
+    cursor: not-allowed;
+}

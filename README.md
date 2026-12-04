@@ -245,7 +245,7 @@ Replace `vX.Y.Z` with the release you want and update the tag in your `requireme
 | Section heading | `use EKO\DesignSystem\SectionHeading;` | `from eko_design_system import SectionHeading` |
 | Spec table | `use EKO\DesignSystem\SpecTable;` | `from eko_design_system import SpecTable` |
 | Accordion (collapsible list, e.g. FAQ) | `use EKO\DesignSystem\Accordion;` | `from eko_design_system import Accordion` |
-| Input, Textarea, Dropdown | `use EKO\DesignSystem\Fields\Input;` | `from eko_design_system.fields import Input` |
+| Input, Textarea, Dropdown, Search | `use EKO\DesignSystem\Fields\Input;` | `from eko_design_system.fields import Input` |
 | Product, contact, application, industry and article cards | `use EKO\DesignSystem\Cards\ProductCard;` | `from eko_design_system.cards import ProductCard` |
 | Breadcrumb, navigation item | `use EKO\DesignSystem\Navigation\Breadcrumb;` | `from eko_design_system.navigation import Breadcrumb` |
 

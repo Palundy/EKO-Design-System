@@ -6,7 +6,7 @@ The top-level components are imported from the package itself, the others from s
 like the PHP namespaces:
 ```python
 from eko_design_system import DesignSystem, Button, SectionHeading, SpecTable, Accordion
-from eko_design_system.fields import Input, Textarea, Dropdown
+from eko_design_system.fields import Input, Textarea, Dropdown, Search
 from eko_design_system.cards import ProductCard, ContactCard, ApplicationCard, IndustryCard, ArticleCard
 from eko_design_system.navigation import Breadcrumb, NavItem
 ```

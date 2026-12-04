@@ -7,7 +7,7 @@ from markupsafe import Markup
 
 from eko_design_system import Accordion, Addon, Button, DesignSystem, SectionHeading, SpecTable
 from eko_design_system.cards import ApplicationCard, ArticleCard, ContactCard, IndustryCard, ProductCard
-from eko_design_system.fields import Dropdown, Input, Textarea
+from eko_design_system.fields import Dropdown, Input, Search, Textarea
 from eko_design_system.navigation import Breadcrumb, NavItem
 
 
@@ -38,6 +38,7 @@ class TemplateHelpers:
     Input = Input
     Textarea = Textarea
     Dropdown = Dropdown
+    Search = Search
     ProductCard = ProductCard
     ContactCard = ContactCard
     ApplicationCard = ApplicationCard

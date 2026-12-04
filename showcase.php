@@ -27,6 +27,7 @@ use EKO\DesignSystem\Accordion;
 use EKO\DesignSystem\Fields\Input;
 use EKO\DesignSystem\Fields\Textarea;
 use EKO\DesignSystem\Fields\Dropdown;
+use EKO\DesignSystem\Fields\Search;
 
 use EKO\DesignSystem\Cards\ProductCard;
 use EKO\DesignSystem\Cards\ContactCard;
@@ -75,7 +76,7 @@ const THEMES = [
 const CHAPTERS = [
     'foundations' => ['Foundations', 'Colour, type and space: the tokens every component is built from.'],
     'buttons' => ['Buttons', 'Four colours, six states, one consistent way to act.'],
-    'fields' => ['Form fields', 'Inputs, text areas and dropdowns that explain themselves.'],
+    'fields' => ['Form fields', 'Inputs, text areas, dropdowns and search fields that explain themselves.'],
     'links' => ['Links', 'Quiet inline links and bold calls to action.'],
     'icons' => ['Icons', 'Around 1,600 icons that take on the colour around them.'],
     'navigation' => ['Navigation', 'Menu items and breadcrumbs that show where you are.'],
@@ -503,6 +504,16 @@ echo new Button("Contact sales", state: "negative", icon: "call-outline");
                             echo new Textarea("Message", name: "sc-message", placeholder: "How can we help?", info: "We usually answer within one working day.");
                         }); ?>
 
+                        <?php printFigure('3.3', 'Search field. The label is hidden but still read out, and the magnifier submits the form. It takes the same states as any field.', function () {
+                            echo new Search(name: "sc-search");
+                            echo "<div class=\"sc-force-focus\">";
+                            echo new Search(name: "sc-search-focus", value: "Pyranometer");
+                            echo "</div>";
+                            echo new Search("Search products", name: "sc-search-label", placeholder: "Product name or model", labelHidden: false, info: "Search by name or model number.");
+                            echo new Search(name: "sc-search-error", value: "xyz", state: "error", info: "No results for this query.");
+                            echo new Search(name: "sc-search-disabled", state: "disabled");
+                        }); ?>
+
                         <?php printCode([
                             'PHP' => '
 // 3.1
@@ -521,6 +532,13 @@ echo new Dropdown("Product of interest", id: "product", options: $products, valu
              state: "success", info: "Successfully selected!");
 echo new Textarea("Message", name: "message", placeholder: "How can we help?",
              info: "We usually answer within one working day.");
+
+// 3.3
+echo new Search(name: "q");
+echo new Search("Search products", name: "q", placeholder: "Product name or model", labelHidden: false,
+           info: "Search by name or model number.");
+echo new Search(name: "q", value: "xyz", state: "error", info: "No results for this query.");
+echo new Search(name: "q", state: "disabled");
                             ',
                             'Jinja' => '
 {# 3.1 #}
@@ -539,11 +557,18 @@ echo new Textarea("Message", name: "message", placeholder: "How can we help?",
                 state = "success", info = "Successfully selected!") }}
 {{ eko.Textarea("Message", name = "message", placeholder = "How can we help?",
                 info = "We usually answer within one working day.") }}
+
+{# 3.3 #}
+{{ eko.Search(name = "q") }}
+{{ eko.Search("Search products", name = "q", placeholder = "Product name or model", label_hidden = False,
+              info = "Search by name or model number.") }}
+{{ eko.Search(name = "q", value = "xyz", state = "error", info = "No results for this query.") }}
+{{ eko.Search(name = "q", state = "disabled") }}
                             ',
                         ]); ?>
                     </div>
                     <?php printStates([
-                        'Default' => 'Light grey border. The label gets an asterisk when the field is required.',
+                        'Default' => 'Light grey border (blue for search). The label gets an asterisk when the field is required.',
                         'Focus' => 'Blue border while typing. The dropdown gets a thicker border when it is open.',
                         'Error' => 'Red border and red help text. Use the help text to explain how to fix it.',
                         'Success' => 'Green border and green help text, after a successful check.',
