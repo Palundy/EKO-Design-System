@@ -86,7 +86,7 @@ const THEMES = [
 /** The chapters of the magazine, in order: anchor => [title, summary]. Used for the contents and the top bar. */
 const CHAPTERS = [
     'foundations' => ['Foundations', 'Colour, type and space: the tokens every component is built from.'],
-    'buttons' => ['Buttons', 'Four colours, six states, one consistent way to act.'],
+    'buttons' => ['Buttons', 'Four colours, six states, five sizes, one consistent way to act.'],
     'fields' => ['Form fields', 'Inputs, text areas, dropdowns, search and date fields that explain themselves.'],
     'links' => ['Links', 'Quiet inline links and bold calls to action.'],
     'icons' => ['Icons', 'Around 1,600 icons that take on the colour around them.'],
@@ -111,7 +111,7 @@ const CHAPTERS = [
  */
 const FIGURE_TITLES = [
     '1.1' => 'Colour roles', '1.2' => 'Type scale', '1.3' => 'Spacing scale',
-    '2.1' => 'Variants and states', '2.2' => 'With an icon',
+    '2.1' => 'Variants and states', '2.2' => 'Sizes', '2.3' => 'With an icon',
     '3.1' => 'Text input', '3.2' => 'Dropdown and text area', '3.3' => 'Search field',
     '3.4' => 'Date field', '3.5' => 'Date range',
     '4.1' => 'Inline links', '4.2' => 'Action links',
@@ -499,7 +499,24 @@ function contentsItems() {
                             echo "</div>";
                         }); ?>
 
-                        <?php printFigure('2.2', 'With an icon. The icon follows the text colour, also when the button is outlined or hovered.', function () {
+                        <?php printFigure('2.2', 'Five sizes, from 24 to 48px high. Medium is the default; every size has a minimum width, so short labels still give a comfortable target. The type and icon stay the same size.', function () {
+                            $sizes = ['xsmall' => 'XS', 'small' => 'S', 'medium' => 'M', 'large' => 'L', 'xlarge' => 'XL'];
+                            echo "<div class=\"sc-matrix\" style=\"--sc-matrix-columns: 5\"><span></span>";
+                            foreach ($sizes as $label) {
+                                echo "<span class=\"sc-matrix-label\">$label</span>";
+                            }
+                            foreach (['Default' => [null, null], 'Negative' => ['negative', null], 'With an icon' => [null, 'download-outline']] as $name => [$state, $icon]) {
+                                echo "<span class=\"sc-matrix-label\">$name</span>";
+                                foreach (array_keys($sizes) as $size) {
+                                    echo "<div>";
+                                    echo new Button("Label", state: $state, icon: $icon, size: $size);
+                                    echo "</div>";
+                                }
+                            }
+                            echo "</div>";
+                        }); ?>
+
+                        <?php printFigure('2.3', 'With an icon. The icon follows the text colour, also when the button is outlined or hovered.', function () {
                             echo new Button("Send enquiry", style: "enquiry", icon: "envelope-outline");
                             echo new Button("Download datasheet", icon: "download-outline");
                             echo new Button("Contact sales", state: "negative", icon: "call-outline");
@@ -513,7 +530,11 @@ echo new Button("Label");
 echo new Button("Label", style: "destructive", state: "loading");
 echo new Button("Label", style: "positive", state: "negative");
 
-// 2.2
+// 2.2: size is "xsmall", "small", "medium" (the default), "large" or "xlarge"
+echo new Button("Label", size: "xsmall");
+echo new Button("Label", state: "negative", size: "large");
+
+// 2.3
 echo new Button("Send enquiry", style: "enquiry", icon: "envelope-outline");
 echo new Button("Download datasheet", icon: "download-outline");
 echo new Button("Contact sales", state: "negative", icon: "call-outline");
@@ -525,7 +546,11 @@ echo new Button("Contact sales", state: "negative", icon: "call-outline");
 {{ eko.Button("Label", style = "destructive", state = "loading") }}
 {{ eko.Button("Label", style = "positive", state = "negative") }}
 
-{# 2.2 #}
+{# 2.2: size is "xsmall", "small", "medium" (the default), "large" or "xlarge" #}
+{{ eko.Button("Label", size = "xsmall") }}
+{{ eko.Button("Label", state = "negative", size = "large") }}
+
+{# 2.3 #}
 {{ eko.Button("Send enquiry", style = "enquiry", icon = "envelope-outline") }}
 {{ eko.Button("Download datasheet", icon = "download-outline") }}
 {{ eko.Button("Contact sales", state = "negative", icon = "call-outline") }}

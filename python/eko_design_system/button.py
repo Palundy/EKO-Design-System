@@ -15,6 +15,7 @@ class Button(Component):
     - `Button("Save")`
     - `Button("Delete", style = "destructive", state = "loading")`
     - `Button("Send", type = "submit", attributes = {"id": "send-btn"})`
+    - `Button("Request a quote", style = "enquiry", size = "large")`
 
     The generated class names must stay in sync with the hand-written buttons in index.html.
     The output is identical to the PHP `EKO\\DesignSystem\\Button`.
@@ -43,6 +44,18 @@ class Button(Component):
     - "loading": shows a CSS spinner. Any icon is left out.
     """
 
+    _VALID_SIZES: tuple[str, ...] = (
+        "xsmall",
+        "small",
+        "medium",
+        "large",
+        "xlarge"
+    )
+    """
+    Sizes accepted by the `size` argument (Figma `EKO/Button`, Size XS, S, M, L and XL).
+    Each one maps to a `.btn-<size>` class, except "medium": that is the default size and adds no class.
+    """
+
 
     def __init__(
         self,
@@ -51,7 +64,8 @@ class Button(Component):
         icon: str | None = None,
         state: str | None = None,
         type: str = "button",
-        attributes: dict[str, Any] | None = None
+        attributes: dict[str, Any] | None = None,
+        size: str | None = None
     )-> None:
         """
         Build the button HTML and store it in `html`.
@@ -68,24 +82,29 @@ class Button(Component):
         - attributes (`dict[str, Any]`, optional): Extra HTML attributes as name: value (e.g., `{"id": "send-btn"}`).
         `True` writes a bare attribute, `False` or `None` leaves it out.
         Keys that match a state name are ignored, so use `state` for those.
+        - size (`str`, optional): One of `_VALID_SIZES`, or `None` for the default (medium) size.
 
         ### Returns
         - `None`
 
         ### Raises
-        - `ValueError`: If `style` or `state` is not an accepted value, or `icon` names an unknown icon.
+        - `ValueError`: If `style`, `state` or `size` is not an accepted value, or `icon` names an unknown icon.
         """
-        # Validate the style and state before building anything
+        # Validate the style, state and size before building anything
         if style and style not in self._VALID_STYLES:
             raise ValueError(f"Invalid button style: {style}")
         if state and state not in self._VALID_STATES:
             raise ValueError(f"Invalid button state: {state}")
+        if size and size not in self._VALID_SIZES:
+            raise ValueError(f"Invalid button size: {size}")
 
 
         # Build the class list: "disabled" is a native attribute, the other states are classes
         css_class = "btn"
         if style:
             css_class += f" {style} btn-{style}"
+        if size and size != "medium":
+            css_class += f" btn-{size}"
         if state and state != "disabled":
             css_class += f" {state}"
 

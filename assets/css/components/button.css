@@ -1,26 +1,32 @@
 /*
  * Button: `<button class="btn">`, with an optional `.icon` before the label.
  *
+ *     <button class="btn [btn-destructive] [btn-small]" type="button">Label</button>
+ *
  * Variants (`.btn-destructive`, `.btn-positive`, `.btn-enquiry`) only override the three colour tokens.
  * Hover and active colours are derived from those with `color-mix()`, so a variant gets them for free.
+ * Sizes (Figma `EKO/Button`, Size XS–XL): medium (32px) is the default; `.btn-xsmall` (24px), `.btn-small` (28px),
+ * `.btn-large` (40px) and `.btn-xlarge` (48px) only override the height and minimum-width tokens.
+ * For an icon-only button, set `--button-min-width: 0px`.
  * States: the native `:disabled` attribute, plus the `.negative` (outlined) and `.loading` (spinner) classes.
  */
 
 
 /* Base */
 .btn {
-    /* Tokens: size and type */
-    --button-height: 36px;
+    /* Tokens: size and type (Size M) */
+    --button-height: 32px;
+    --button-min-width: 96px;
     --button-padding-x: var(--space-2xlarge);
-    --button-padding-y: var(--space-small);
+    --button-padding-y: 0px;
     --button-gap: var(--space-small);
     --button-border-width: var(--border-width-thin);
     --button-border-radius: var(--radius-medium);
     --button-font-family: var(--font-family);
-    --button-font-size: var(--font-size-default);
+    --button-font-size: var(--font-size-medium);
     --button-font-weight: var(--font-weight-regular);
     --button-line-height: 24px;
-    --button-icon-size: var(--icon-size-small);
+    --button-icon-size: var(--icon-size-medium);
     --button-spinner-width: var(--border-width-thick);
     --button-spinner-radius: var(--radius-round);
     --button-spinner-duration: var(--duration-spin);
@@ -58,7 +64,9 @@
     align-items: center;
     justify-content: center;
     gap: var(--button-gap);
+    box-sizing: border-box;
     height: var(--button-height);
+    min-width: var(--button-min-width);
     padding: var(--button-padding-y) var(--button-padding-x);
 
     /* Type */
@@ -100,6 +108,28 @@
 .btn.btn-enquiry {
     --button-bg: var(--color-enquiry);
     --button-border: var(--color-enquiry);
+}
+
+
+/* Variants: sizes (medium is the default) */
+.btn.btn-xsmall {
+    --button-height: 24px;
+    --button-min-width: 72px;
+}
+
+.btn.btn-small {
+    --button-height: 28px;
+    --button-min-width: 80px;
+}
+
+.btn.btn-large {
+    --button-height: 40px;
+    --button-min-width: 120px;
+}
+
+.btn.btn-xlarge {
+    --button-height: 48px;
+    --button-min-width: 144px;
 }
 
 

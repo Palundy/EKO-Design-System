@@ -14,6 +14,7 @@ use InvalidArgumentException;
  * - `echo new Button("Save");`
  * - `echo new Button("Delete", style: "destructive", state: "loading");`
  * - `echo new Button("Send", type: "submit", attributes: ["id" => "send-btn"]);`
+ * - `echo new Button("Request a quote", style: "enquiry", size: "large");`
  *
  * The generated class names must stay in sync with the hand-written buttons in index.html.
  */
@@ -40,6 +41,18 @@ class Button extends Component {
         "disabled",
         "negative",
         "loading"
+    ];
+
+    /**
+     * Sizes accepted by the `$size` argument (Figma `EKO/Button`, Size XS, S, M, L and XL).
+     * Each one maps to a `.btn-<size>` class, except "medium": that is the default size and adds no class.
+     */
+    private const VALID_SIZES = [
+        "xsmall",
+        "small",
+        "medium",
+        "large",
+        "xlarge"
     ];
 
 
@@ -69,7 +82,10 @@ class Button extends Component {
      * `true` writes a bare attribute, `false` or `null` leaves it out.
      * Keys that match a state name are ignored, so use `$state` for those.
      *
-     * @throws InvalidArgumentException if `$style` or `$state` is not an accepted value, or `$icon` names an unknown icon.
+     * @param string|null $size [optional]
+     * One of `VALID_SIZES`, or `null` for the default (medium) size.
+     *
+     * @throws InvalidArgumentException if `$style`, `$state` or `$size` is not an accepted value, or `$icon` names an unknown icon.
      */
     public function __construct(
         $label,
@@ -77,14 +93,18 @@ class Button extends Component {
         $icon = null,
         $state = null,
         $type = 'button',
-        $attributes = []
+        $attributes = [],
+        $size = null
     ) {
-        // Validate the style and state before building anything
+        // Validate the style, state and size before building anything
         if ($style && !in_array($style, self::VALID_STYLES)) {
             throw new InvalidArgumentException("Invalid button style: $style");
         }
         if ($state && !in_array($state, self::VALID_STATES)) {
             throw new InvalidArgumentException("Invalid button state: $state");
+        }
+        if ($size && !in_array($size, self::VALID_SIZES)) {
+            throw new InvalidArgumentException("Invalid button size: $size");
         }
 
 
@@ -92,6 +112,9 @@ class Button extends Component {
         $class = 'btn';
         if ($style) {
             $class .= " $style btn-$style";
+        }
+        if ($size && $size !== 'medium') {
+            $class .= " btn-$size";
         }
         if ($state && $state !== 'disabled') {
             $class .= " $state";
