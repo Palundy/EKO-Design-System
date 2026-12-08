@@ -34,8 +34,10 @@ use EKO\DesignSystem\Component;
  * ```
  *
  * Links to sections on the same page (`#…`) are marked while their section is in view. For a navigation across pages,
- * mark the link of the current page with `"active" => true` instead.
+ * mark the link of the current page with `"active" => true`: when that is a group whose items link to `#` sections on
+ * the page, the sections are still marked while they are read, and the group's heading then keeps only its bar.
  * The column sticks to the top of the viewport and is as tall as it, so put it in the first column of the page layout.
+ * Under an app's own sticky header, set the `--docs-nav-top` token to the header's height.
  * All text and attribute values are HTML-escaped.
  */
 class DocsNav extends Component {

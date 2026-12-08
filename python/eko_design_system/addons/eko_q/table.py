@@ -98,6 +98,7 @@ class Table(Component):
         sort_direction: str = "ascending",
         label: str | None = None,
         empty_text: str | None = "No rows to show",
+        empty_html: str | None = None,
         id: str | None = None,
         attributes: dict[str, Any] | None = None
     )-> None:
@@ -118,6 +119,9 @@ class Table(Component):
         - label (`str`, optional): What the table shows (e.g., "Sensors"), read by screen readers as the table's name.
         - empty_text (`str`, optional): The text of the single row shown when there are no rows.
         Defaults to "No rows to show"; `None` shows no row.
+        - empty_html (`str`, optional): Trusted HTML for the empty row, used instead of `empty_text`, e.g. a message with
+        a link to the action that fills the table: `'No open orders. Create one with <a class="link" href="/order">New order</a>.'`.
+        It is not escaped.
         - id (`str`, optional): The table's id.
         - attributes (`dict[str, Any]`, optional): Extra HTML attributes for the `<table>` as name: value.
         `True` writes a bare attribute, `False` or `None` leaves it out. A "class" is added after `ekoq-table`.
@@ -175,8 +179,13 @@ class Table(Component):
                 body_html += self._render_cell(cells.get(key))
                 # Raises a ValueError on an invalid cell or action
             body_html += "</tr>"
-        if len(rows) == 0 and empty_text is not None and empty_text != "":
-            body_html += f"<tr class=\"ekoq-table-empty\"><td colspan=\"{len(normalized)}\">{self._escape(empty_text)}</td></tr>"
+        # The empty row: trusted html first, otherwise the escaped text
+        if empty_html is not None and empty_html != "":
+            empty_content = self._to_string(empty_html)
+        else:
+            empty_content = self._escape(empty_text) if empty_text is not None and empty_text != "" else ""
+        if len(rows) == 0 and empty_content != "":
+            body_html += f"<tr class=\"ekoq-table-empty\"><td colspan=\"{len(normalized)}\">{empty_content}</td></tr>"
 
 
         # Collect the table's attributes: ours first, then the caller's, with their class added to ours

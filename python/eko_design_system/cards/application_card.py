@@ -28,7 +28,7 @@ class ApplicationCard(ImageCard):
         self,
         title: str,
         description: str | None = None,
-        image: str | None = None,
+        image: str | bool | None = None,
         image_alt: str | None = None,
         cta: str | None = None,
         cta_url: str | None = None,
@@ -41,7 +41,8 @@ class ApplicationCard(ImageCard):
         ### Parameters
         - title (`str`): The application name.
         - description (`str`, optional): A short text under the title.
-        - image (`str`, optional): The image URL. Without it, the image area shows the grey placeholder.
+        - image (`str | bool`, optional): The image URL. Without it, the image area shows the grey placeholder;
+        `False` leaves the image area out (a text-only card).
         - image_alt (`str`, optional): The image's alt text. Defaults to empty, because the title already describes the image.
         - cta (`str`, optional): The text of the link at the bottom of the card (e.g., "Learn More"). An arrow is added after it.
         - cta_url (`str`, optional): Where the link goes. Required when `cta` is given.

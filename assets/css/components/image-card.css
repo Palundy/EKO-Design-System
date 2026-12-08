@@ -15,6 +15,7 @@
  *     </article>
  *
  * - Without an `<img>` (or with an empty `.card-image`), the image area shows the grey placeholder.
+ *   Leave `.card-image` out for a text-only card (e.g. a documentation topic); the body then starts at the top.
  * - The industry card can be an `<a>` itself, so the whole card is clickable.
  * - The article card limits the title and description to three lines each.
  */

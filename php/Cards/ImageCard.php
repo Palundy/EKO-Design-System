@@ -51,16 +51,19 @@ abstract class ImageCard extends Card {
     /**
      * Builds the image area. Without an image, the area shows the grey placeholder.
      *
-     * @param string|null $image
-     * The image URL, or `null` for the placeholder.
+     * @param string|false|null $image
+     * The image URL, `null` for the placeholder, or `false` to leave the image area out (a text-only card).
      *
      * @param string|null $imageAlt
      * The alt text. Defaults to an empty string, because the title next to the image already says what it shows.
      *
      * @return string
-     * The image area's HTML.
+     * The image area's HTML, or an empty string when `$image` is `false`.
      */
     protected static function renderImage($image, $imageAlt) {
+        if ($image === false) {
+            return '';
+        }
         $html = "<div class=\"card-image\">";
         if (self::isFilled($image)) {
             $html .= "<img" . self::attributesToHtml([

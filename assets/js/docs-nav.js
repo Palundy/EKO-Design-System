@@ -10,8 +10,9 @@
  *   where `{query}` is replaced by the text typed.
  * - Scroll spy: links to `#sections` on this page get `aria-current="location"` while their section is in view.
  *   Sections may be nested (e.g. figures inside chapters): the innermost one in view is marked. The column scrolls
- *   by itself to keep the marked link visible. It is off when a link already has `aria-current="page"`,
- *   or with `data-scroll-spy="false"`.
+ *   by itself to keep the marked link visible. A link with `aria-current="page"` (the current page, marked on the
+ *   server) keeps that mark: mark the page's group that way and its `#` sections are still marked while they are read.
+ *   Switch it off with `data-scroll-spy="false"`.
  * - Small screens: the menu button opens the panel; a link click, Escape or a click outside closes it again.
  */
 (() => {
@@ -114,10 +115,10 @@
         }
 
 
-        // Scroll spy: mark the link of the section in view, only for links to sections on this page
-        const links = Array.from(nav.querySelectorAll(".docs-nav-link[href^='#']"));
-        const serverMarked = nav.querySelector(".docs-nav-link[aria-current='page']");
-        if (nav.dataset.scrollSpy === "false" || serverMarked || links.length === 0 || !("IntersectionObserver" in window)) return;
+        // Scroll spy: mark the link of the section in view, only for links to sections on this page.
+        // A link marked as the current page by the server keeps its mark, so a site of several pages shows both
+        const links = Array.from(nav.querySelectorAll(".docs-nav-link[href^='#']:not([aria-current='page'])"));
+        if (nav.dataset.scrollSpy === "false" || links.length === 0 || !("IntersectionObserver" in window)) return;
 
         const linksById = new Map();
         links.forEach((link) => {

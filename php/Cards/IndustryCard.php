@@ -38,8 +38,8 @@ class IndustryCard extends ImageCard {
      * @param string|null $description [optional]
      * A short text under the title.
      *
-     * @param string|null $image [optional]
-     * The image URL. Without it, the image area shows the grey placeholder.
+     * @param string|false|null $image [optional]
+     * The image URL. Without it, the image area shows the grey placeholder; `false` leaves the image area out (a text-only card).
      *
      * @param string|null $imageAlt [optional]
      * The image's alt text. Defaults to empty, because the title already describes the image.

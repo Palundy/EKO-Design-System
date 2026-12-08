@@ -51,6 +51,7 @@ Use a component whenever one fits. Write your own HTML only for what the design 
 | Section heading | `SectionHeading` | `from eko_design_system import SectionHeading` |
 | Spec table | `SpecTable` | `from eko_design_system import SpecTable` |
 | Accordion (collapsible list, e.g. FAQ) | `Accordion` | `from eko_design_system import Accordion` |
+| Progress bar (how much of a total is done, e.g. 3 / 5) | `ProgressBar` | `from eko_design_system import ProgressBar` |
 | Input, Textarea, Dropdown, Search | `Fields\Input`, `Fields\Textarea`, `Fields\Dropdown`, `Fields\Search` | `from eko_design_system.fields import ...` |
 | Date field, date range | `Fields\DateField`, `Fields\DateRange` | `from eko_design_system.fields import ...` |
 | Product, contact, application, industry, article card | `Cards\ProductCard`, `Cards\ContactCard`, ... | `from eko_design_system.cards import ...` |
@@ -65,7 +66,7 @@ once, before the page head is printed:
 | Addon | Components | Enable (PHP) | Enable (Flask) |
 |---|---|---|---|
 | EKO Data | StatusTracker | `DesignSystem::enableAddon(Addons\EkoData\EkoData::class)` | `EkoDesignSystem(app, addons = [EkoData])` |
-| ICF-02 | Sidebar, Pincode | `DesignSystem::enableAddon(Addons\Icf02\Icf02::class)` | `EkoDesignSystem(app, addons = [Icf02])` |
+| ICF-02 | Sidebar, Pincode, StatusBadge | `DesignSystem::enableAddon(Addons\Icf02\Icf02::class)` | `EkoDesignSystem(app, addons = [Icf02])` |
 | EKO Q | Table, LocationCard, Modal | `DesignSystem::enableAddon(Addons\EkoQ\EkoQ::class)` | `EkoDesignSystem(app, addons = [EkoQ])` |
 
 In Jinja, addon components sit under the addon's name, for example `{{ eko.eko_data.StatusTracker(...) }}`.

@@ -13,6 +13,7 @@ and use `{{ eko.icf_02.Sidebar(...) }}` in templates.
 from .icf_02 import Icf02
 from .pincode import Pincode
 from .sidebar import Sidebar
+from .status_badge import StatusBadge
 
 
-__all__ = ["Icf02", "Pincode", "Sidebar"]
+__all__ = ["Icf02", "Pincode", "Sidebar", "StatusBadge"]

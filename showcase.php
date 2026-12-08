@@ -23,6 +23,7 @@ use EKO\DesignSystem\Button;
 use EKO\DesignSystem\SectionHeading;
 use EKO\DesignSystem\SpecTable;
 use EKO\DesignSystem\Accordion;
+use EKO\DesignSystem\ProgressBar;
 
 use EKO\DesignSystem\Fields\Input;
 use EKO\DesignSystem\Fields\Textarea;
@@ -49,6 +50,7 @@ use EKO\DesignSystem\Addons\EkoData\StatusTracker;
 use EKO\DesignSystem\Addons\Icf02\Icf02;
 use EKO\DesignSystem\Addons\Icf02\Pincode;
 use EKO\DesignSystem\Addons\Icf02\Sidebar;
+use EKO\DesignSystem\Addons\Icf02\StatusBadge;
 use EKO\DesignSystem\Addons\EkoQ\EkoQ;
 use EKO\DesignSystem\Addons\EkoQ\LocationCard as EkoQLocationCard;
 use EKO\DesignSystem\Addons\EkoQ\Modal as EkoQModal;
@@ -99,8 +101,9 @@ const CHAPTERS = [
     'accordion' => ['Accordion', 'Questions that open into answers, one tap at a time.'],
     'toggle' => ['Toggle', 'Two or more ways to look at the same thing, one tap apart.'],
     'checkbox' => ['Checkbox', 'Yes or no, for each item on its own.'],
+    'progress' => ['Progress bar', 'How much of a known total is done, at a glance.'],
     'eko-data' => ['EKO Data addon', 'Status trackers that follow a deployment step by step.'],
-    'icf-02' => ['ICF-02 addon', 'The calibration facility\'s main menu and its pincode sign-in.'],
+    'icf-02' => ['ICF-02 addon', 'The calibration facility\'s main menu, its pincode sign-in and its status badges.'],
     'eko-q' => ['EKO Q addon', 'The sensor table of the EKO Q app, sorted with one click, its location cards and its modals.'],
 ];
 
@@ -120,14 +123,15 @@ const FIGURE_TITLES = [
     '7.1' => 'With and without a link',
     '8.1' => 'Complete and minimal',
     '9.1' => 'Complete and minimal',
-    '10.1' => 'Application and article', '10.2' => 'Industry card',
+    '10.1' => 'Application and article', '10.2' => 'Industry card', '10.3' => 'Text-only cards',
     '11.1' => 'Comparison table', '11.2' => 'Key/value table',
     '12.1' => 'Numbered FAQ', '12.2' => 'Several open', '12.3' => 'Item states',
     '13.1' => 'Map and list view', '13.2' => 'More options', '13.3' => 'States',
     '14.1' => 'A list of sensors', '14.2' => 'States',
-    '15.1' => 'In progress', '15.2' => 'A failed step',
-    '16.1' => 'Sidebar', '16.2' => 'Pincode', '16.3' => 'Wrong and right',
-    '17.1' => 'Sensors table', '17.2' => 'Empty table', '17.3' => 'Location cards', '17.4' => 'Modal types', '17.5' => 'Open a modal',
+    '15.1' => 'Counts', '15.2' => 'States',
+    '16.1' => 'In progress', '16.2' => 'A failed step',
+    '17.1' => 'Sidebar', '17.2' => 'Pincode', '17.3' => 'Wrong and right', '17.4' => 'Status badges', '17.5' => 'Running',
+    '18.1' => 'Sensors table', '18.2' => 'Empty table', '18.3' => 'Location cards', '18.4' => 'Modal types', '18.5' => 'Open a modal',
 ];
 
 
@@ -832,10 +836,10 @@ echo new DateRange("Measurement period", name: "period", max: date("Y-m-d"), req
                             echo "</div>";
                         }, 'sc-stage-flush'); ?>
 
-                        <?php printFigure('6.3', 'The docs navigation, the contents column of a documentation page, with "How to use" as the current page and the Button group folded. The column on the left of this page is one too: scroll, and the chapter and figure in view light up. Here it is 520px tall; on a page it fills the height of the window. Below 900px it becomes a menu button.', function () {
+                        <?php printFigure('6.3', 'The docs navigation, the contents column of a documentation page, with "Getting started" as the current page, "How to use" as its section being read and the Button group folded: the section is filled and the page\'s heading keeps only its bar. The column on the left of this page is one too: scroll, and the chapter and figure in view light up. Here it is 520px tall; on a page it fills the height of the window, below an app\'s sticky header with <code>--docs-nav-top</code>. Below 900px it becomes a menu button.', function () {
                             echo new DocsNav(
                                 items: [
-                                    ["label" => "Getting started", "url" => "#fig-6-3", "number" => "1.0", "items" => [
+                                    ["label" => "Getting started", "url" => "#fig-6-3", "number" => "1.0", "active" => true, "items" => [
                                         ["label" => "How to use", "url" => "#fig-6-3", "number" => "1.1", "active" => true],
                                         ["label" => "Files", "url" => "#fig-6-3", "number" => "1.2"],
                                     ]],
@@ -854,6 +858,7 @@ echo new DateRange("Measurement period", name: "period", max: date("Y-m-d"), req
                                     "Source" => "EKO Library 2027 (Figma)",
                                     "Contact" => ["text" => "Design team", "url" => "#fig-6-3"],
                                 ],
+                                scrollSpy: false, // the example's links all point at this figure, so its marks stay frozen
                                 id: "sc-docs-nav-example",
                                 attributes: ["class" => "sc-nav-example", "style" => "--docs-nav-height: 520px"]
                             );
@@ -933,7 +938,9 @@ echo new DocsNav(
                         'Active' => 'Bold, with a 2px blue line under the text and chevron. Set with <code>aria-current</code>.',
                         'Breadcrumb link' => 'Underlines on hover.',
                         'Current page' => 'The last item, bold and not clickable.',
-                        'Docs: section in view' => 'Filled blue while its section is on screen; its group\'s heading gets a blue bar. For a navigation across pages, mark the current page with <code>"active" =&gt; true</code>.',
+                        'Docs: section in view' => 'Filled blue while its section is on screen; its group\'s heading gets a blue bar.',
+                        'Docs: current page' => 'For a navigation across pages, mark the current page with <code>"active" =&gt; true</code> (<code>aria-current="page"</code>), which fills it. Its <code>#</code> sections are still marked while they are read; the page\'s heading then keeps only its bar.',
+                        'Docs: sticky header' => 'Under an app\'s own sticky header, set <code>--docs-nav-top</code> to its height: the column sticks below it and is that much shorter, and the small-screen panel opens below it.',
                         'Docs: folded group' => 'The chevron points right and the links slide away. Start folded with <code>"open" =&gt; false</code>.',
                         'Docs: filter' => 'Shows only the groups that contain the text and unfolds them; Enter goes to the first match.',
                     ]); ?>
@@ -1236,6 +1243,23 @@ echo new ContactCard(
                             echo "</div>";
                         }, 'sc-stage-raised', 'background:var(--color-surface);'); ?>
 
+                        <?php printFigure('10.3', 'Text-only cards for content without a picture, such as documentation topics: <code>image: false</code> leaves the image area out, so there is no grey placeholder. Works on every image card.', function () {
+                            echo new ArticleCard(
+                                title: "Calibrating a pyranometer",
+                                url: "#image-cards",
+                                tag: "2",
+                                description: "How the ICF-02 compares a test sensor with the reference sensor, and what the calibration result means.",
+                                image: false
+                            );
+                            echo new ArticleCard(
+                                title: "The status API",
+                                url: "#image-cards",
+                                tag: "D1",
+                                description: "The endpoints a developer uses to read the order and calibration status.",
+                                image: false
+                            );
+                        }, 'sc-stage-raised', 'background:var(--color-surface);'); ?>
+
                         <?php printCode([
                             'PHP' => '
 // 10.1
@@ -1261,6 +1285,15 @@ echo new IndustryCard(
     description: "Precision instruments for solar resource assessment, PV performance monitoring, and weather station integration.",
     url: "/industries/solar"
 );
+
+// 10.3: image: false leaves the image area out
+echo new ArticleCard(
+    title: "Calibrating a pyranometer",
+    url: "/docs/calibration",
+    tag: "2",
+    description: "How the ICF-02 compares a test sensor with the reference sensor, and what the calibration result means.",
+    image: false
+);
                             ',
                             'Jinja' => '
 {# 10.1 #}
@@ -1285,6 +1318,15 @@ echo new IndustryCard(
     title = "Solar Energy",
     description = "Precision instruments for solar resource assessment, PV performance monitoring, and weather station integration.",
     url = "/industries/solar"
+) }}
+
+{# 10.3: image = False leaves the image area out #}
+{{ eko.ArticleCard(
+    title = "Calibrating a pyranometer",
+    url = "/docs/calibration",
+    tag = "2",
+    description = "How the ICF-02 compares a test sensor with the reference sensor, and what the calibration result means.",
+    image = False
 ) }}
                             ',
                         ]); ?>
@@ -1639,7 +1681,73 @@ echo new Checkbox("Sensor #08 South", name: "sensors[]", value: "8", disabled: t
         </section>
 
 
-        <!-- 15 EKO Data addon -->
+        <!-- 15 Progress bar -->
+        <section class="sc-chapter" id="progress">
+            <div class="sc-wrap">
+                <?php printChapterHead('progress', 'Components',
+                    'A small bar that shows how much of a known total is done, such as the sensors of an order that are calibrated,
+                    followed by the count. It is compact enough for a table cell; its counts use digits of equal width,
+                    so they line up in a column.'); ?>
+                <div class="sc-chapter-body">
+                    <div class="sc-stack">
+                        <?php printFigure('15.1', 'Three orders: none, three of five and all five sensors calibrated. Here the bars are 160px wide (<code>--progress-width</code>); by default a bar fills its container.', function () {
+                            echo "<div style=\"display: flex; flex-direction: column; gap: 16px; width: 240px; --progress-width: 160px\">";
+                            echo new ProgressBar(value: 0, max: 5, label: "Sensors calibrated, order 2026-118");
+                            echo new ProgressBar(value: 3, max: 5, label: "Sensors calibrated, order 2026-121");
+                            echo new ProgressBar(value: 5, max: 5, label: "Sensors calibrated, order 2026-124");
+                            echo "</div>";
+                        }); ?>
+
+                        <?php printFigure('15.2', 'The states: an error (a failed run), a bar without its count, and an empty total (<code>max: 0</code>), which gives an empty bar.', function () {
+                            echo "<div style=\"display: flex; flex-direction: column; gap: 16px; width: 240px; --progress-width: 160px\">";
+                            echo new ProgressBar(value: 2, max: 5, label: "Sensors calibrated before the failure", status: "error");
+                            echo new ProgressBar(value: 4, max: 5, label: "Sensors calibrated", showCount: false);
+                            echo new ProgressBar(value: 0, max: 0, label: "Sensors calibrated");
+                            echo "</div>";
+                        }); ?>
+
+                        <?php printCode([
+                            'PHP' => '
+use EKO\DesignSystem\ProgressBar;
+
+echo new ProgressBar(value: 3, max: 5, label: "Sensors calibrated");
+echo new ProgressBar(value: 2, max: 5, label: "Sensors calibrated", status: "error");
+echo new ProgressBar(value: 4, max: 5, label: "Sensors calibrated", showCount: false,
+    attributes: ["style" => "--progress-width: 80px"]);   // e.g. in a table cell
+                            ',
+                            'Jinja' => '
+{{ eko.ProgressBar(value = 3, max = 5, label = "Sensors calibrated") }}
+{{ eko.ProgressBar(value = 2, max = 5, label = "Sensors calibrated", status = "error") }}
+{{ eko.ProgressBar(value = 4, max = 5, label = "Sensors calibrated", show_count = False,
+    attributes = {"style": "--progress-width: 80px"}) }}
+                            ',
+                            'JavaScript' => '
+// Update a bar live: the same markup the components write
+function setProgress(progress, value, max) {
+    const track = progress.querySelector(".progress-track");
+    track.style.setProperty("--progress-value", max > 0 ? `${Math.round(value / max * 10000) / 100}%` : "0%");
+    track.setAttribute("aria-valuenow", value);
+    track.setAttribute("aria-valuemax", max);
+    track.setAttribute("aria-valuetext", `${value} of ${max}`);
+    const count = progress.querySelector(".progress-count");
+    if (count) count.textContent = `${value} / ${max}`;
+}
+                            ',
+                        ]); ?>
+                    </div>
+                    <?php printStates([
+                        'Fill' => 'The brand gradient, from teal to blue, as wide as the share that is done. It slides to a new value, except with reduced motion.',
+                        'Count' => '"3 / 5" after the bar, in digits of equal width. Leave it out with <code>showCount: false</code>; screen readers hear "3 of 5" from the bar itself.',
+                        'Error' => '<code>status: "error"</code> fills the bar with the destructive colour, e.g. for a failed run.',
+                        'Empty total' => 'With <code>max: 0</code> the bar is empty instead of dividing by zero.',
+                        'Width' => 'A bar fills its container; set <code>--progress-width</code> (e.g. 80px in a table cell). It shrinks to leave room for the count.',
+                    ]); ?>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 16 EKO Data addon -->
         <section class="sc-chapter" id="eko-data">
             <div class="sc-wrap">
                 <?php printChapterHead('eko-data', 'Addons',
@@ -1648,7 +1756,7 @@ echo new Checkbox("Sensor #08 South", name: "sensors[]", value: "8", disabled: t
                     <code>DesignSystem::enableAddon(EkoData::class)</code>; its classes and tokens start with <code>ekodata-</code>.'); ?>
                 <div class="sc-chapter-body">
                     <div class="sc-stack">
-                        <?php printFigure('15.1', 'A deployment in progress: three steps done, the image build running, two steps to go.', function () {
+                        <?php printFigure('16.1', 'A deployment in progress: three steps done, the image build running, two steps to go.', function () {
                             echo "<div style=\"width: 100%; max-width: 640px\">";
                             echo new StatusTracker(
                                 title: "Deployment status",
@@ -1667,7 +1775,7 @@ echo new Checkbox("Sensor #08 South", name: "sensors[]", value: "8", disabled: t
                             echo "</div>";
                         }); ?>
 
-                        <?php printFigure('15.2', 'A failed step turns its marker and the progress bar red, and its detail line explains why.', function () {
+                        <?php printFigure('16.2', 'A failed step turns its marker and the progress bar red, and its detail line explains why.', function () {
                             echo "<div style=\"width: 100%; max-width: 640px\">";
                             echo new StatusTracker(
                                 title: "Deployment status",
@@ -1731,17 +1839,18 @@ echo new StatusTracker(
         </section>
 
 
-        <!-- 16 ICF-02 addon -->
+        <!-- 17 ICF-02 addon -->
         <section class="sc-chapter" id="icf-02">
             <div class="sc-wrap">
                 <?php printChapterHead('icf-02', 'Addons',
                     'The ICF-02 addon holds the components of the indoor calibration facility\'s web app. Its sidebar is the main menu:
                     the logo, the menu in labelled groups with the current page highlighted, and the unit\'s details with a few icon actions.
                     The pincode card signs an operator in, with a keypad that also follows the keyboard and a padlock that opens.
+                    Status badges show the state of an order, a calibration or a sensor at a glance.
                     Switch it on with <code>DesignSystem::enableAddon(Icf02::class)</code>; its classes and tokens start with <code>icf02-</code>.'); ?>
                 <div class="sc-chapter-body">
                     <div class="sc-stack">
-                        <?php printFigure('16.1', 'The ICF-02 menu with "Calibrate" as the current page. Here it is 720px tall; in the app it fills the height of the window.', function () {
+                        <?php printFigure('17.1', 'The ICF-02 menu with "Calibrate" as the current page. Here it is 720px tall; in the app it fills the height of the window.', function () {
                             echo new Sidebar(
                                 logo: SHOWCASE_LOGO,
                                 groups: [
@@ -1829,7 +1938,7 @@ echo new Sidebar(
                             ',
                         ]); ?>
 
-                        <?php printFigure('16.2', 'The pincode card. Try it: click the keys or type on your keyboard, then press Enter. <code>1234</code> unlocks it; any other pincode is rejected.', function () {
+                        <?php printFigure('17.2', 'The pincode card. Try it: click the keys or type on your keyboard, then press Enter. <code>1234</code> unlocks it; any other pincode is rejected.', function () {
                             echo new Pincode(
                                 title: "ICF-02 · Unit 005",
                                 logo: SHOWCASE_LOGO,
@@ -1838,7 +1947,7 @@ echo new Sidebar(
                             );
                         }, 'sc-stage-raised'); ?>
 
-                        <?php printFigure('16.3', 'The two answers: a wrong pincode shakes and turns red, a right one opens the shackle and turns green.', function () {
+                        <?php printFigure('17.3', 'The two answers: a wrong pincode shakes and turns red, a right one opens the shackle and turns green.', function () {
                             echo new Pincode(title: "ICF-02 · Unit 005", state: "error");
                             echo new Pincode(title: "ICF-02 · Unit 005", state: "unlocked", unlockedMessage: "Welcome back");
                         }, 'sc-stage-raised'); ?>
@@ -1877,6 +1986,44 @@ document.addEventListener("icf02-pincode-submit", async (event) => {
 document.addEventListener("icf02-pincode-unlocked", () => location.reload());
                             ',
                         ]); ?>
+
+                        <?php printFigure('17.4', 'Status badges in the five statuses: neutral, info, success, warning and error. The dot and the tint carry the colour; the text stays dark on every tint, so the light warning yellow stays readable.', function () {
+                            echo "<div style=\"display: flex; flex-wrap: wrap; justify-content: center; gap: 12px\">";
+                            echo new StatusBadge("Not connected");
+                            echo new StatusBadge("In progress", status: "info");
+                            echo new StatusBadge("Pass", status: "success");
+                            echo new StatusBadge("22 days left", status: "warning");
+                            echo new StatusBadge("Expired", status: "error");
+                            echo "</div>";
+                        }); ?>
+
+                        <?php printFigure('17.5', 'A running process: <code>active: true</code> adds a border with a rotating brand gradient (still when you prefer reduced motion). The badge keeps its size, so nothing moves when it turns active; next to it, the same badge without it.', function () {
+                            echo "<div style=\"display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px\">";
+                            echo new StatusBadge("Running", status: "info", active: true, prefix: "Procedure: ");
+                            echo new StatusBadge("Running", status: "info", prefix: "Procedure: ");
+                            echo "</div>";
+                        }); ?>
+
+                        <?php printCode([
+                            'PHP' => '
+use EKO\DesignSystem\Addons\Icf02\StatusBadge;
+
+echo new StatusBadge("Expired", status: "error");
+echo new StatusBadge("Running", status: "info", active: true, prefix: "Procedure: ");
+                            ',
+                            'Jinja' => '
+{{ eko.icf_02.StatusBadge("Expired", status = "error") }}
+{{ eko.icf_02.StatusBadge("Running", status = "info", active = True, prefix = "Procedure: ") }}
+                            ',
+                            'JavaScript' => '
+// Update a badge live (e.g. while polling): the same markup the components write
+function setBadge(badge, text, status, active = false) {
+    badge.className = `icf02-status-badge icf02-status-badge-${status}`;
+    badge.classList.toggle("icf02-status-badge-active", active);
+    badge.lastChild.textContent = text;   // keeps the hidden prefix, if there is one
+}
+                            ',
+                        ]); ?>
                     </div>
                     <?php printStates([
                         'Current page' => 'The item with <code>"active" => true</code> gets <code>aria-current="page"</code>: a highlighted background, bold text and a bar on its left edge.',
@@ -1892,13 +2039,16 @@ document.addEventListener("icf02-pincode-unlocked", () => location.reload());
                         'Pincode: error' => 'The lock and dots shake and turn red, and the message says the pincode was wrong. The next key starts over.',
                         'Pincode: unlocked' => 'The shackle lifts and swings open, a ring pulses out, and the lock, dots and message turn green.',
                         'Reduced motion' => 'No shaking, swinging or pulsing; the colours and the message still show every state.',
+                        'Badge: statuses' => '<code>neutral</code> (default), <code>info</code>, <code>success</code>, <code>warning</code> and <code>error</code>, each a dot in its colour on a 14% tint. The label always names the state, so it never depends on colour alone.',
+                        'Badge: active' => '<code>active: true</code>: a rotating gradient border for a running process, the same size as the plain badge. Static with reduced motion.',
+                        'Badge: prefix' => 'An optional <code>prefix</code> (e.g. "Status: ") that only screen readers read.',
                     ]); ?>
                 </div>
             </div>
         </section>
 
 
-        <!-- 17 EKO Q addon -->
+        <!-- 18 EKO Q addon -->
         <section class="sc-chapter" id="eko-q">
             <div class="sc-wrap">
                 <?php printChapterHead('eko-q', 'Addons',
@@ -1907,12 +2057,12 @@ document.addEventListener("icf02-pincode-unlocked", () => location.reload());
                     its classes and tokens start with <code>ekoq-</code>.'); ?>
                 <div class="sc-chapter-body">
                     <div class="sc-stack">
-                        <?php printFigure('17.1', 'The sensors table, sorted by name. Try it: click a column header to sort by it, and again to reverse it. Altitudes sort as numbers (184 m before 1,284 m), latitudes by their <code>sort</code> value, so south comes before north.', function () {
+                        <?php printFigure('18.1', 'The sensors table, sorted by name. Try it: click a column header to sort by it, and again to reverse it. Altitudes sort as numbers (184 m before 1,284 m), latitudes by their <code>sort</code> value, so south comes before north.', function () {
                             $actions = fn($id) => ["actions" => [
                                 ["label" => "Sensor information", "icon" => "info-outline", "attributes" => ["data-sensor" => $id]],
                                 ["label" => "More actions", "icon" => "ellipsis-v-solid", "attributes" => ["data-sensor" => $id]],
                             ]];
-                            $sensor = fn($name) => ["text" => $name, "url" => "#fig-17-1"];
+                            $sensor = fn($name) => ["text" => $name, "url" => "#fig-18-1"];
                             $latitude = fn($degrees) => ["text" => abs($degrees) . "° " . ($degrees < 0 ? "S" : "N"), "sort" => $degrees];
                             echo "<div style=\"width: 100%\">";
                             echo new EkoQTable(
@@ -1939,13 +2089,19 @@ document.addEventListener("icf02-pincode-unlocked", () => location.reload());
                             echo "</div>";
                         }); ?>
 
-                        <?php printFigure('17.2', 'Without rows, the table says so in a single row. Change the text with <code>emptyText</code>.', function () {
-                            echo "<div style=\"width: 100%\">";
+                        <?php printFigure('18.2', 'Without rows, the table says so in a single row. Change the text with <code>emptyText</code>, or give trusted markup with <code>emptyHtml</code> to link to the action that fills the table (second table).', function () {
+                            echo "<div class=\"layout-stack\" style=\"width: 100%\">";
                             echo new EkoQTable(
                                 columns: ["name" => "Sensor Name", "model" => "Sensor Model", "altitude" => "Altitude"],
                                 rows: [],
                                 emptyText: "No sensors added yet.",
                                 label: "Sensors"
+                            );
+                            echo new EkoQTable(
+                                columns: ["order" => "Order", "customer" => "Customer", "calibrated" => "Calibrated"],
+                                rows: [],
+                                emptyHtml: 'There are no open orders. Create one with <a class="link" href="#">New order</a>.',
+                                label: "Open orders"
                             );
                             echo "</div>";
                         }); ?>
@@ -1981,6 +2137,7 @@ echo new Table(
     sort: "name",                 // sorted when the page loads; sortDirection: "descending" reverses it
     label: "Sensors",
     emptyText: "No sensors added yet."
+    // or trusted markup: emptyHtml: \'No sensors yet. <a class="link" href="/sensors/new">Add one</a>.\'
 );
                             ',
                             'Jinja' => '
@@ -2008,6 +2165,7 @@ echo new Table(
     sort = "name",
     label = "Sensors",
     empty_text = "No sensors added yet."
+    {# or trusted markup: empty_html = \'No sensors yet. <a class="link" href="/sensors/new">Add one</a>.\' #}
 ) }}
 
 {# Sort on the server instead: cancel the browser sort and reload with the column #}
@@ -2020,20 +2178,20 @@ document.addEventListener("ekoq-table-sort", (event) => {
                             ',
                         ]); ?>
 
-                        <?php printFigure('17.3', 'Location cards: the site name links to the site, the info and more icons are its actions, and the rows give its position. Without a <code>url</code> the title is plain text; empty rows are left out.', function () {
+                        <?php printFigure('18.3', 'Location cards: the site name links to the site, the info and more icons are its actions, and the rows give its position. Without a <code>url</code> the title is plain text; empty rows are left out.', function () {
                             $actions = fn($site) => [
-                                ["label" => "Site information", "icon" => "info-outline", "url" => "#fig-17-3"],
+                                ["label" => "Site information", "icon" => "info-outline", "url" => "#fig-18-3"],
                                 ["label" => "More actions", "icon" => "ellipsis-v-solid", "attributes" => ["data-site" => $site]],
                             ];
                             echo new EkoQLocationCard(
                                 title: "Belgium",
-                                url: "#fig-17-3",
+                                url: "#fig-18-3",
                                 rows: ["Latitude" => "49.8411° (N)", "Longitude" => "10.2981° (E)", "Altitude" => "10 m"],
                                 actions: $actions("belgium")
                             );
                             echo new EkoQLocationCard(
                                 title: "Den Haag Rooftop Station",
-                                url: "#fig-17-3",
+                                url: "#fig-18-3",
                                 rows: ["Latitude" => "52.0705° (N)", "Longitude" => "4.3007° (E)", "Altitude" => null],
                                 actions: $actions("den-haag")
                             );
@@ -2076,7 +2234,7 @@ echo new LocationCard(
                             ',
                         ]); ?>
 
-                        <?php printFigure('17.4', 'The three types: a warning asks for confirmation (No and Yes, equally wide), an error and a success report a result (OK). Shown here in place; in the app the window sits over a dark backdrop.', function () {
+                        <?php printFigure('18.4', 'The three types: a warning asks for confirmation (No and Yes, equally wide), an error and a success report a result (OK). Shown here in place; in the app the window sits over a dark backdrop.', function () {
                             // Previews: open in place (not modal), without data-ekoq-modal so their buttons do not close them
                             $preview = ["open" => true, "data-ekoq-modal" => false, "class" => "sc-modal-preview"];
                             echo "<div class=\"sc-modal-previews\">";
@@ -2086,7 +2244,7 @@ echo new LocationCard(
                             echo "</div>";
                         }, 'sc-stage-raised'); ?>
 
-                        <?php printFigure('17.5', 'Try it: each button opens a modal. Close it with a button, the close icon, Escape or a click on the backdrop; the line below shows the result the page receives.', function () {
+                        <?php printFigure('18.5', 'Try it: each button opens a modal. Close it with a button, the close icon, Escape or a click on the backdrop; the line below shows the result the page receives.', function () {
                             echo new Button("Delete sensor", attributes: ["data-ekoq-modal-open" => "sc-modal-delete"]);
                             echo new Button("Upload data", state: "negative", attributes: ["data-ekoq-modal-open" => "sc-modal-uploaded"]);
                             echo new Button("Save site", state: "negative", attributes: ["data-ekoq-modal-open" => "sc-modal-failed"]);
@@ -2139,7 +2297,7 @@ document.getElementById("delete-sensor").addEventListener("ekoq-modal-close", (e
                         'Sort event' => 'Every click first fires <code>ekoq-table-sort</code> (column key, direction). Call <code>preventDefault()</code> to sort on the server instead.',
                         'Links and actions' => 'A cell with a <code>url</code> is a blue link that underlines on hover. Actions are grey icon buttons that turn blue on hover; their label is the tooltip and the name for screen readers.',
                         'Narrow screens' => 'The table keeps its columns and scrolls sideways.',
-                        'Empty' => 'One row with <code>emptyText</code> ("No rows to show" by default).',
+                        'Empty' => 'One row with <code>emptyText</code> ("No rows to show" by default), or with the trusted markup of <code>emptyHtml</code> (e.g. a link to the action that fills the table). The header row and frame stay.',
                         'Modal types' => 'Warning: red triangle, No and Yes at 160px each, announced as an <code>alertdialog</code>. Error: grey triangle and OK. Success: green check and OK.',
                         'Modal opening' => 'A native <code>&lt;dialog&gt;</code> opened with <code>showModal()</code>: the page behind is inert, the focus starts on the first button and returns to the opener afterwards.',
                         'Modal closing' => 'A button closes it with its <code>value</code> as the <code>ekoq-modal-close</code> result; the close icon, Escape and the backdrop close it with an empty result.',
@@ -2173,7 +2331,7 @@ document.getElementById("delete-sensor").addEventListener("ekoq-modal-close", (e
 </div>
 
     <script>
-        // Fig. 17.5: show the result of the last modal that closed
+        // Fig. 18.5: show the result of the last modal that closed
         document.addEventListener('ekoq-modal-close', function (event) {
             const output = document.getElementById('sc-modal-result');
             if (!output) return;
@@ -2237,7 +2395,7 @@ document.getElementById("delete-sensor").addEventListener("ekoq-modal-close", (e
             window.addEventListener('scroll', updateProgress, { passive: true });
             updateProgress();
 
-            // ICF-02 pincode demo (figure 16.2): 1234 unlocks it, any other pincode is rejected, as a server would answer.
+            // ICF-02 pincode demo (figure 17.2): 1234 unlocks it, any other pincode is rejected, as a server would answer.
             // Once unlocked, the card locks again after a moment so it can be tried again
             document.addEventListener('icf02-pincode-submit', function (event) {
                 setTimeout(function () {

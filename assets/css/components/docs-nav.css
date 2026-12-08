@@ -34,9 +34,12 @@
  * assets/js/docs-nav.js is required: it folds the groups, filters them, marks the section in view and opens the menu on small screens.
  * The header, filter, tools, numbers and footer are all optional.
  * States: a link with `aria-current` (the current page, or the section in view) is filled blue; its group's heading gets a bar
- * on its left edge. A group is folded when its disclosure button has `aria-expanded="false"`.
+ * on its left edge. When the current page is a group and one of its sections is in view, the section is filled and the
+ * page's heading keeps only the bar. A group is folded when its disclosure button has `aria-expanded="false"`.
  * The column sticks to the top of the viewport and is as tall as it. Below 900px it shrinks to the menu button,
  * which slides the panel in from the left.
+ * Under an app's own sticky header, set `--docs-nav-top` to the header's height: the column then sticks below it and
+ * is that much shorter, and the panel on small screens opens below it too.
  */
 
 
@@ -45,6 +48,7 @@
     /* Tokens: column */
     --docs-nav-width: 300px;
     --docs-nav-height: 100vh;
+    --docs-nav-top: 0px; /* the height of an app's sticky header above the column */
     --docs-nav-padding-x: var(--space-2xlarge);
     --docs-nav-bg: var(--color-surface);
     --docs-nav-border-width: var(--border-width-thin);
@@ -118,11 +122,11 @@
     --docs-nav-scrim: var(--color-scrim);
 
     position: sticky;
-    top: 0;
+    top: var(--docs-nav-top);
     z-index: 30;
     box-sizing: border-box;
     width: var(--docs-nav-width);
-    height: var(--docs-nav-height);
+    height: calc(var(--docs-nav-height) - var(--docs-nav-top));
     color: var(--docs-nav-color);
     background-color: var(--docs-nav-bg);
     border-right: var(--docs-nav-border-width) solid var(--docs-nav-line-color);
@@ -394,6 +398,16 @@
     box-shadow: inset var(--docs-nav-current-bar-width) 0 0 var(--docs-nav-current-bar-color);
 }
 
+/* States: the current page's heading gives the fill to its section in view and keeps only the bar (filled again on hover and focus) */
+.docs-nav .docs-nav-group:has(.docs-nav-sublist [aria-current]) .docs-nav-group-head .docs-nav-link[aria-current]:not(:hover, :focus-visible) {
+    color: inherit;
+    background-color: transparent;
+}
+
+.docs-nav .docs-nav-group:has(.docs-nav-sublist [aria-current]) .docs-nav-group-head .docs-nav-link[aria-current]:not(:hover, :focus-visible) .docs-nav-number {
+    color: var(--docs-nav-mono-color);
+}
+
 /* States: folded group */
 .docs-nav .docs-nav-group:has(.docs-nav-disclosure[aria-expanded="false"]) .docs-nav-group-body {
     grid-template-rows: 0fr;
@@ -432,7 +446,7 @@
 
     .docs-nav .docs-nav-panel {
         position: fixed;
-        inset: 0 auto 0 0;
+        inset: var(--docs-nav-top) auto 0 0;
         box-sizing: border-box;
         width: min(var(--docs-nav-width), 100vw);
         background-color: var(--docs-nav-bg);

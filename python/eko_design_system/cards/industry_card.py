@@ -29,7 +29,7 @@ class IndustryCard(ImageCard):
         self,
         title: str,
         description: str | None = None,
-        image: str | None = None,
+        image: str | bool | None = None,
         image_alt: str | None = None,
         url: str | None = None,
         heading_level: int = 3
@@ -41,7 +41,8 @@ class IndustryCard(ImageCard):
         ### Parameters
         - title (`str`): The industry name.
         - description (`str`, optional): A short text under the title.
-        - image (`str`, optional): The image URL. Without it, the image area shows the grey placeholder.
+        - image (`str | bool`, optional): The image URL. Without it, the image area shows the grey placeholder;
+        `False` leaves the image area out (a text-only card).
         - image_alt (`str`, optional): The image's alt text. Defaults to empty, because the title already describes the image.
         - url (`str`, optional): Where the card links to. With a URL the whole card is clickable.
         - heading_level (`int`, optional): The heading level of the title: 3 (default), or 2 to 6 to fit the page outline.

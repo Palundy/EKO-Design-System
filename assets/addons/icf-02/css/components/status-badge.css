@@ -1,0 +1,135 @@
+/*
+ * Status badge: a short, non-interactive label that shows the state of an item ("Expired", "Running", "Connected"),
+ * in a table cell, a list row or next to a heading. A dot in the status colour on a light tint of that colour.
+ *
+ *     <span class="icf02-status-badge icf02-status-badge-error [icf02-status-badge-active]">
+ *         <span class="icf02-status-badge-prefix">Status: </span>Expired
+ *     </span>
+ *
+ * Statuses (`.icf02-status-badge-{status}`, only overriding the colour token): neutral (also without a class), info,
+ * success, warning and error. The text stays in the text colour on every tint (the warning yellow is too light for text),
+ * so only the dot and the tint carry the colour; together with the label, the state never depends on colour alone.
+ * The optional prefix is visually hidden, for screen readers.
+ * State: `.icf02-status-badge-active` adds a border with a rotating brand gradient, for a process that is running.
+ * The padding shrinks by the border's width, so the badge keeps its size when it turns active.
+ */
+
+
+/* The angle of the active border's gradient, registered so it can be animated */
+@property --icf02-status-badge-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+
+/* Base */
+.icf02-status-badge {
+    /* Tokens: colour */
+    --icf02-status-badge-color: var(--color-text-muted);
+    --icf02-status-badge-tint: color-mix(in srgb, var(--icf02-status-badge-color) 14%, var(--color-surface));
+    --icf02-status-badge-text: var(--color-text);
+
+    /* Tokens: size */
+    --icf02-status-badge-padding-y: var(--space-2xsmall);
+    --icf02-status-badge-padding-x: var(--space-small);
+    --icf02-status-badge-gap: var(--space-xsmall);
+    --icf02-status-badge-dot-size: 8px;
+    --icf02-status-badge-radius: var(--radius-small);
+    --icf02-status-badge-font-size: var(--font-size-xsmall);
+    --icf02-status-badge-font-weight: var(--font-weight-regular);
+    --icf02-status-badge-line-height: var(--line-height-tight);
+
+    /* Tokens: active border */
+    --icf02-status-badge-border-width: var(--border-width-thick);
+    --icf02-status-badge-border-gradient: conic-gradient(
+        from var(--icf02-status-badge-angle),
+        var(--color-primary) 0turn,
+        var(--color-accent) 0.15turn,
+        var(--color-primary) 0.3turn
+    );
+    --icf02-status-badge-spin-duration: calc(var(--duration-spin) * 3);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--icf02-status-badge-gap);
+    max-width: 100%;
+    padding: var(--icf02-status-badge-padding-y) var(--icf02-status-badge-padding-x);
+    font-size: var(--icf02-status-badge-font-size);
+    font-weight: var(--icf02-status-badge-font-weight);
+    line-height: var(--icf02-status-badge-line-height);
+    white-space: nowrap;
+    color: var(--icf02-status-badge-text);
+    background-color: var(--icf02-status-badge-tint);
+    border-radius: var(--icf02-status-badge-radius);
+}
+
+
+/* Child elements: the dot in the status colour */
+.icf02-status-badge::before {
+    content: "";
+    flex: none;
+    width: var(--icf02-status-badge-dot-size);
+    height: var(--icf02-status-badge-dot-size);
+    background-color: var(--icf02-status-badge-color);
+    border-radius: var(--radius-round);
+}
+
+/* Child elements: the prefix, read by screen readers only */
+.icf02-status-badge .icf02-status-badge-prefix {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+
+/* Variants: statuses */
+.icf02-status-badge.icf02-status-badge-neutral {
+    --icf02-status-badge-color: var(--color-text-muted);
+}
+
+.icf02-status-badge.icf02-status-badge-info {
+    --icf02-status-badge-color: var(--color-primary);
+}
+
+.icf02-status-badge.icf02-status-badge-success {
+    --icf02-status-badge-color: var(--color-success);
+}
+
+.icf02-status-badge.icf02-status-badge-warning {
+    --icf02-status-badge-color: var(--color-warning);
+}
+
+.icf02-status-badge.icf02-status-badge-error {
+    --icf02-status-badge-color: var(--color-error);
+}
+
+
+/* States: active, a rotating gradient border; the tint fills the padding box, the gradient the border box */
+.icf02-status-badge.icf02-status-badge-active {
+    padding: calc(var(--icf02-status-badge-padding-y) - var(--icf02-status-badge-border-width))
+        calc(var(--icf02-status-badge-padding-x) - var(--icf02-status-badge-border-width));
+    background:
+        linear-gradient(var(--icf02-status-badge-tint), var(--icf02-status-badge-tint)) padding-box,
+        var(--icf02-status-badge-border-gradient) border-box;
+    border: var(--icf02-status-badge-border-width) solid transparent;
+    animation: icf02-status-badge-spin var(--icf02-status-badge-spin-duration) linear infinite;
+}
+
+
+/* Animations and media queries */
+@keyframes icf02-status-badge-spin {
+    to {
+        --icf02-status-badge-angle: 1turn;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .icf02-status-badge.icf02-status-badge-active {
+        animation: none;
+    }
+}

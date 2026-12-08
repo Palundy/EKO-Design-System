@@ -1,0 +1,78 @@
+/*
+ * Progress bar: a small horizontal bar that shows how much of a known total is done (e.g. 3 of 5 sensors calibrated),
+ * filled with the brand gradient and followed by the count. Compact enough for a table cell.
+ *
+ *     <div class="progress [error]">
+ *         <div class="progress-track" role="progressbar" aria-label="Sensors calibrated" aria-valuemin="0" aria-valuemax="5"
+ *              aria-valuenow="3" aria-valuetext="3 of 5" style="--progress-value: 60%">
+ *             <div class="progress-fill"></div>
+ *         </div>
+ *         <span class="progress-count" aria-hidden="true">3 / 5</span>
+ *     </div>
+ *
+ * The fill's width comes from `--progress-value` (a percentage) on the track. The count is optional.
+ * The bar is `--progress-width` wide (the full width by default) and shrinks to leave room for the count.
+ * State: `.error` fills the bar with the destructive colour, e.g. for a failed run.
+ */
+
+
+/* Base */
+.progress {
+    /* Tokens: bar */
+    --progress-width: 100%;
+    --progress-height: 8px;
+    --progress-radius: var(--radius-small);
+    --progress-track-color: var(--color-surface-raised);
+    --progress-fill: linear-gradient(to right, var(--color-accent), var(--color-primary));
+    --progress-error-fill: var(--color-destructive);
+    --progress-transition-duration: var(--duration-medium);
+
+    /* Tokens: count */
+    --progress-gap: var(--space-small);
+    --progress-count-color: var(--color-text);
+
+    display: flex;
+    align-items: center;
+    gap: var(--progress-gap);
+    max-width: 100%;
+}
+
+
+/* Child elements: the track and its fill */
+.progress .progress-track {
+    flex: 0 1 var(--progress-width);
+    min-width: 0;
+    height: var(--progress-height);
+    overflow: hidden;
+    background-color: var(--progress-track-color);
+    border-radius: var(--progress-radius);
+}
+
+.progress .progress-fill {
+    width: var(--progress-value, 0%);
+    height: 100%;
+    background: var(--progress-fill);
+    border-radius: inherit;
+    transition: width var(--progress-transition-duration) ease;
+}
+
+/* Child elements: the count, with even-width digits so counts line up in a column */
+.progress .progress-count {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+    color: var(--progress-count-color);
+}
+
+
+/* States: error */
+.progress.error {
+    --progress-fill: var(--progress-error-fill);
+}
+
+
+/* Animations and media queries */
+@media (prefers-reduced-motion: reduce) {
+    .progress .progress-fill {
+        transition: none;
+    }
+}

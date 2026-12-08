@@ -387,7 +387,7 @@
     background-color: var(--color-surface-raised);
 }
 
-/* Fig. 17.4: EKO Q modals shown in place instead of over a backdrop */
+/* Fig. 18.4: EKO Q modals shown in place instead of over a backdrop */
 .sc-modal-previews {
     display: flex;
     flex-wrap: wrap;
@@ -403,7 +403,7 @@
     animation: none;
 }
 
-/* Fig. 17.5: the result of the last modal */
+/* Fig. 18.5: the result of the last modal */
 .sc-modal-result {
     flex-basis: 100%;
     margin: 0;

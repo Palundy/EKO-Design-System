@@ -245,6 +245,7 @@ Replace `vX.Y.Z` with the release you want and update the tag in your `requireme
 | Section heading | `use EKO\DesignSystem\SectionHeading;` | `from eko_design_system import SectionHeading` |
 | Spec table | `use EKO\DesignSystem\SpecTable;` | `from eko_design_system import SpecTable` |
 | Accordion (collapsible list, e.g. FAQ) | `use EKO\DesignSystem\Accordion;` | `from eko_design_system import Accordion` |
+| Progress bar (how much of a total is done, e.g. 3 / 5) | `use EKO\DesignSystem\ProgressBar;` | `from eko_design_system import ProgressBar` |
 | Input, Textarea, Dropdown, Search | `use EKO\DesignSystem\Fields\Input;` | `from eko_design_system.fields import Input` |
 | Date field and date range (start and end date in one picker) | `use EKO\DesignSystem\Fields\DateField;`, `…\DateRange;` | `from eko_design_system.fields import DateField, DateRange` |
 | Product, contact, application, industry and article cards | `use EKO\DesignSystem\Cards\ProductCard;` | `from eko_design_system.cards import ProductCard` |
@@ -263,7 +264,7 @@ Components that only one application needs live in an **addon**, next to the cor
 | Addon | Components | PHP | Python |
 |---|---|---|---|
 | EKO Data | Status tracker | `use EKO\DesignSystem\Addons\EkoData\StatusTracker;` | `from eko_design_system.addons.eko_data import StatusTracker` |
-| ICF-02 | Sidebar (main menu), pincode sign-in | `use EKO\DesignSystem\Addons\Icf02\Sidebar;`, `…\Pincode;` | `from eko_design_system.addons.icf_02 import Sidebar, Pincode` |
+| ICF-02 | Sidebar (main menu), pincode sign-in, status badge | `use EKO\DesignSystem\Addons\Icf02\Sidebar;`, `…\Pincode;`, `…\StatusBadge;` | `from eko_design_system.addons.icf_02 import Sidebar, Pincode, StatusBadge` |
 | EKO Q | Table (sortable), Location card, Modal | `use EKO\DesignSystem\Addons\EkoQ\Table;`, `…\EkoQ\LocationCard;`, `…\EkoQ\Modal;` | `from eko_design_system.addons.eko_q import Table, LocationCard, Modal` |
 
 Switch an addon on once, before the page head. `DesignSystem::stylesheet()` and `scripts()` then also print the addon's tags:

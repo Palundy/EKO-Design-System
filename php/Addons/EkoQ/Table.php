@@ -114,6 +114,10 @@ class Table extends Component {
      * @param string|null $emptyText [optional]
      * The text of the single row shown when there are no rows. Defaults to "No rows to show"; `null` shows no row.
      *
+     * @param string|null $emptyHtml [optional]
+     * Trusted HTML for the empty row, used instead of `$emptyText`, e.g. a message with a link to the action that fills
+     * the table: `'No open orders. Create one with <a class="link" href="/order">New order</a>.'`. It is not escaped.
+     *
      * @param string|null $id [optional]
      * The table's id.
      *
@@ -131,6 +135,7 @@ class Table extends Component {
         $sortDirection = 'ascending',
         $label = null,
         $emptyText = 'No rows to show',
+        $emptyHtml = null,
         $id = null,
         $attributes = []
     ) {
@@ -188,8 +193,14 @@ class Table extends Component {
             }
             $bodyHtml .= '</tr>';
         }
-        if (count($rows) === 0 && $emptyText !== null && $emptyText !== '') {
-            $bodyHtml .= '<tr class="ekoq-table-empty"><td colspan="' . count($columns) . '">' . self::escape($emptyText) . '</td></tr>';
+        // The empty row: trusted html first, otherwise the escaped text
+        if ($emptyHtml !== null && $emptyHtml !== '') {
+            $emptyContent = (string) $emptyHtml;
+        } else {
+            $emptyContent = $emptyText !== null && $emptyText !== '' ? self::escape($emptyText) : '';
+        }
+        if (count($rows) === 0 && $emptyContent !== '') {
+            $bodyHtml .= '<tr class="ekoq-table-empty"><td colspan="' . count($columns) . "\">$emptyContent</td></tr>";
         }
 
 

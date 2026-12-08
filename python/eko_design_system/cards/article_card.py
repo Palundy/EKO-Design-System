@@ -48,7 +48,7 @@ class ArticleCard(ImageCard):
         url: str | None = None,
         tag: str | None = None,
         description: str | None = None,
-        image: str | None = None,
+        image: str | bool | None = None,
         image_alt: str | None = None,
         read_time: str | None = None,
         share: bool = False,
@@ -64,7 +64,8 @@ class ArticleCard(ImageCard):
         Use a full URL (with `https://`) when `share` is on, so social networks can open it.
         - tag (`str`, optional): The category shown above the title (e.g., "Instruments"). It is shown in capitals.
         - description (`str`, optional): A short text under the title. It is cut off after three lines.
-        - image (`str`, optional): The image URL. Without it, the image area shows the grey placeholder.
+        - image (`str | bool`, optional): The image URL. Without it, the image area shows the grey placeholder;
+        `False` leaves the image area out (a text-only card).
         - image_alt (`str`, optional): The image's alt text. Defaults to empty, because the title already describes the image.
         - read_time (`str`, optional): The reading time, shown as written (e.g., "6 minutes read").
         - share (`bool`, optional): If set to `True`, adds share buttons for LinkedIn, X, Facebook and email. Requires `url`.

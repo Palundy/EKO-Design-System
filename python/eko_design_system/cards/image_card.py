@@ -55,20 +55,23 @@ class ImageCard(Card):
 
     @staticmethod
     def _render_image(
-        image: str | None,
+        image: str | bool | None,
         image_alt: str | None
     )-> str:
         """
         Build the image area. Without an image, the area shows the grey placeholder.
 
         ### Parameters
-        - image (`str | None`): The image URL, or `None` for the placeholder.
+        - image (`str | bool | None`): The image URL, `None` for the placeholder,
+        or `False` to leave the image area out (a text-only card).
         - image_alt (`str | None`): The alt text. Defaults to an empty string,
         because the title next to the image already says what it shows.
 
         ### Returns
-        - `str`: The image area's HTML.
+        - `str`: The image area's HTML, or an empty string when `image` is `False`.
         """
+        if image is False:
+            return ""
         html = "<div class=\"card-image\">"
         if ImageCard._is_filled(image):
             html += "<img" + ImageCard._attributes_to_html({
