@@ -51,7 +51,6 @@ Use a component whenever one fits. Write your own HTML only for what the design 
 | Section heading | `SectionHeading` | `from eko_design_system import SectionHeading` |
 | Spec table | `SpecTable` | `from eko_design_system import SpecTable` |
 | Accordion (collapsible list, e.g. FAQ) | `Accordion` | `from eko_design_system import Accordion` |
-| Progress bar (how much of a total is done, e.g. 3 / 5) | `ProgressBar` | `from eko_design_system import ProgressBar` |
 | Input, Textarea, Dropdown, Search | `Fields\Input`, `Fields\Textarea`, `Fields\Dropdown`, `Fields\Search` | `from eko_design_system.fields import ...` |
 | Date field, date range | `Fields\DateField`, `Fields\DateRange` | `from eko_design_system.fields import ...` |
 | Product, contact, application, industry, article card | `Cards\ProductCard`, `Cards\ContactCard`, ... | `from eko_design_system.cards import ...` |
@@ -66,7 +65,7 @@ once, before the page head is printed:
 | Addon | Components | Enable (PHP) | Enable (Flask) |
 |---|---|---|---|
 | EKO Data | StatusTracker | `DesignSystem::enableAddon(Addons\EkoData\EkoData::class)` | `EkoDesignSystem(app, addons = [EkoData])` |
-| ICF-02 | Sidebar, Pincode, StatusBadge | `DesignSystem::enableAddon(Addons\Icf02\Icf02::class)` | `EkoDesignSystem(app, addons = [Icf02])` |
+| ICF-02 | Sidebar, Pincode | `DesignSystem::enableAddon(Addons\Icf02\Icf02::class)` | `EkoDesignSystem(app, addons = [Icf02])` |
 | EKO Q | Table, LocationCard, Modal | `DesignSystem::enableAddon(Addons\EkoQ\EkoQ::class)` | `EkoDesignSystem(app, addons = [EkoQ])` |
 
 In Jinja, addon components sit under the addon's name, for example `{{ eko.eko_data.StatusTracker(...) }}`.
@@ -141,13 +140,26 @@ unless the user asks for it.
   local workaround with semantic tokens, and mark it with a comment that names the missing piece.
 
 
+## EKO Data activity log
+
+Maintain `.claude/eko-data-comments` as a compact, project-local log shared across agent sessions.
+Create it on the first successful issue or comment submission. For each submission, record the space slug,
+issue ID and link, date, exact submitted text, relevant local file paths, and last known issue status.
+Track whether the submission has been addressed and whether the solution has been applied locally.
+
+Read the log before posting or checking EKO Data. Do not repeat a submission unless there is materially new
+information. Update entries in place when their status changes; retain processed entries to prevent duplicates.
+Record only confirmed submissions and verified changes. Never store secrets or entire MCP responses.
+
+
 ## Report local components on EKO Data
 
 When you have built a local component (or a local workaround for a missing option) because the design system lacks
 it, and you have access to the EKO Data MCP tools (`mcp__eko-data__*`), request it in the **Design System** space
 (`design-system`) on EKO Data, so it can be added to the design system:
 
-1. Check with `list_space_issues` (`space = "design-system"`, `search` with the component's name) that it hasn't been
+1. Check the local activity log first. If this project has already submitted the same request or comment, do not
+   post it again. Otherwise check with `list_space_issues` (`space = "design-system"`, `search` with the component's name) that it hasn't been
    requested yet. If it has, read it with `get_issue` and add a comment with what this project needs, instead of
    creating a new issue.
 2. Otherwise create **one issue per component** with `create_issue`, titled `New component: <Name>` (or
@@ -157,8 +169,55 @@ it, and you have access to the EKO Data MCP tools (`mcp__eko-data__*`), request 
    - the design decisions of the local version (and why), and anything in the design system that got in the way;
    - a proposed API (arguments and HTML output) and the component's own tokens;
    - where the local version lives in this project (template, CSS, page), so it can be replaced later.
-3. Mention the issue's link to the user, and note in the local component's comment or documentation that it has been requested.
+3. After a successful submission, record it in `.claude/eko-data-comments`. Mention the issue's link to the user,
+   and note in the local component's comment or documentation that it has been requested.
 
 Issues are posted under the user's name and notify every member of the space. Only post these requests, and never
 include secrets, credentials, customer data or internal hostnames. Without the EKO Data tools, tell the user what
 to request instead.
+
+
+## Check EKO Data for fulfilled requests
+
+Requests in the **Design System** space (`design-system`) are fulfilled over time, so a local component may no longer
+be needed. When you have the EKO Data MCP tools, check the space **at the start of every task that touches the UI**
+(before you build or change a page, a local component or its CSS), and whenever the user asks:
+
+1. **Check the local log first.** Read `.claude/eko-data-comments` and check unresolved submissions relevant to
+   the current task with `get_issue`, once per unique issue. Update the log with verified status changes, whether
+   each submission has been addressed, and any implementation version. Skip unrelated entries and entries already
+   applied locally. Recheck resolved but unapplied entries when the installed package version changes or the user asks.
+2. **Look for other relevant requests.** If the log does not cover the current component, token, option or bug,
+   use targeted `list_space_issues` searches in `design-system` for `done` and `in_progress` issues. Page through
+   matching results as needed; do not scan the entire space on every task. Read only relevant candidates with
+   `get_issue`, including their comments, unless already fetched in this task. The comments say what was built,
+   under which name and arguments, and in which version. An `in_progress` issue isn't available yet: only note it,
+   so you don't build a workaround that is about to become redundant without saying so. A done issue does not
+   necessarily mean every comment was addressed; verify against the issue and the installed package.
+3. **Find what it replaces in this project.** Search the codebase for the local version: the `MISSING IN THE DESIGN
+   SYSTEM` comments, which name the issue (e.g. `Design System #4`), the local components in
+   `frontend/templates/components.html` and `frontend/static/stylesheets/components.css`, and the CSS or markup that
+   works around the missing piece. Skip the issue when nothing in this project depends on it.
+4. **Check that the installed package has it.** The installed package is the reference, not the issue: find the
+   component, argument, token or fix in the package (see *Where to find things*), and compare its version with the
+   version the issue names.
+   - **In the installed version:** it can be applied now. Go to step 5.
+   - **Only in a newer version:** it can be applied after an update. Tell the user which version has it, what the
+     update would replace, and what else changes in that update if the issue or package says so. Don't update the
+     dependency (`requirements.txt`, `composer.json`) without being asked.
+   - **Not found, or it works differently from the issue:** trust the package, and tell the user what you found.
+5. **Decide whether it can replace the local version.** Compare the design system's version with the local one, for
+   every place this project uses it: does it cover every variant, state and option used here, does it produce the same
+   behaviour (including accessibility and reduced motion), and does any page depend on the local markup, class names
+   or tokens (scripts such as `setBadge()` in `home.js` that build the markup themselves)? List what would change
+   visually, and what the local version does that the design system's doesn't.
+6. **Report to the user before you change anything**, as a short list per issue: the issue and its link, what it
+   replaces, whether it can be applied now, after an update, or not (and why), and what the replacement involves.
+   Make the replacement when the user agrees, or straight away when the current task is about that page or component.
+7. **When you replace a local version**, remove it completely: the macro, its CSS, the `MISSING IN THE DESIGN SYSTEM`
+   comment, the workarounds and the scripts that built its markup. Override the new component's tokens instead of its
+   properties, update the documentation that describes the local version (`docs/development/frontend/`), and check
+   the pages that used it. Update any corresponding log entries to mark the solution as applied locally.
+
+Only read the remote space for this check; local log updates are expected. don't comment on or change the status of its issues unless the user asks you to.
+Without the EKO Data tools, tell the user that you couldn't check for fulfilled requests.
