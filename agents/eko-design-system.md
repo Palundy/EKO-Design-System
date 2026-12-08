@@ -12,15 +12,14 @@ paths:
 # EKO Design System
 
 This project uses the EKO Instruments design system for all of its UI: the EKO components, colours, fonts and icons.
-This file was written for design system **v0.4.0**.
 
-**Check the version first.** Before you build UI, compare the installed version with the version above.
+**The installed package is the reference.** The installed version is in:
 - PHP: the `eko-instruments/design-system` entry in `composer.lock`.
 - Python: `pip show eko-design-system`, or the `@vX.Y.Z` tag in `requirements.txt`.
 
-If they differ, tell the user that this file may be out of date and that they can copy the latest version from
-`agents/eko-design-system.md` in https://github.com/Palundy/EKO-Design-System. Then carry on, and trust the installed
-package over this file where the two disagree.
+Where this file and the installed package disagree (a component, argument or token described here that doesn't exist,
+or works differently), trust the package. Tell the user that this file may be out of date and that they can copy the
+latest version from `agents/eko-design-system.md` in https://github.com/Palundy/EKO-Design-System.
 
 
 ## Where to find things
@@ -139,3 +138,26 @@ unless the user asks for it.
 - If a component is missing, has a bug, or lacks an option you need, tell the user. The fix belongs in the design
   system repository (https://github.com/Palundy/EKO-Design-System), not in this project. Until then, build the smallest
   local workaround with semantic tokens, and mark it with a comment that names the missing piece.
+
+
+## Report local components on EKO Data
+
+When you have built a local component (or a local workaround for a missing option) because the design system lacks
+it, and you have access to the EKO Data MCP tools (`mcp__eko-data__*`), request it in the **Design System** space
+(`design-system`) on EKO Data, so it can be added to the design system:
+
+1. Check with `list_space_issues` (`space = "design-system"`, `search` with the component's name) that it hasn't been
+   requested yet. If it has, read it with `get_issue` and add a comment with what this project needs, instead of
+   creating a new issue.
+2. Otherwise create **one issue per component** with `create_issue`, titled `New component: <Name>` (or
+   `<Component>: <missing option>` for an option of an existing component). Describe:
+   - what the component is for, with the cases this project uses it for;
+   - its variants or states, and the semantic tokens each one uses;
+   - the design decisions of the local version (and why), and anything in the design system that got in the way;
+   - a proposed API (arguments and HTML output) and the component's own tokens;
+   - where the local version lives in this project (template, CSS, page), so it can be replaced later.
+3. Mention the issue's link to the user, and note in the local component's comment or documentation that it has been requested.
+
+Issues are posted under the user's name and notify every member of the space. Only post these requests, and never
+include secrets, credentials, customer data or internal hostnames. Without the EKO Data tools, tell the user what
+to request instead.
