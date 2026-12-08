@@ -60,6 +60,7 @@
     font-weight: var(--icf02-status-badge-font-weight);
     line-height: var(--icf02-status-badge-line-height);
     white-space: nowrap;
+    user-select: none;
     color: var(--icf02-status-badge-text);
     background-color: var(--icf02-status-badge-tint);
     border-radius: var(--icf02-status-badge-radius);

@@ -12,6 +12,8 @@ use InvalidArgumentException;
  * Import it with `use EKO\DesignSystem\Cards\ArticleCard;` after requiring Composer's `vendor/autoload.php`.
  *
  * The title and description are cut off after three lines.
+ * With `link: "card"` the whole card is a tap target (`.article-card-clickable`): the title's link is stretched over
+ * the card, so it stays the only link and keeps the title as its name. Share buttons stay clickable on their own.
  *
  * Example:
  * ```php
@@ -41,6 +43,9 @@ class ArticleCard extends ImageCard {
         'Facebook' => ['https://www.facebook.com/sharer/sharer.php?u={url}', 'facebook-f-monochrome'],
         'email' => ['mailto:?subject={title}&body={url}', 'envelope-outline'],
     ];
+
+    /** The accepted values of `$link`: what links to the article. */
+    private const LINKS = ['title', 'card'];
 
 
     /**
@@ -75,8 +80,12 @@ class ArticleCard extends ImageCard {
      * @param int $headingLevel [optional]
      * The heading level of the title: 3 (default), or 2 to 6 to fit the page outline.
      *
-     * @throws InvalidArgumentException if `$title` is empty, `$headingLevel` is not accepted,
-     * or `$share` is on without a `$url`.
+     * @param string $link [optional]
+     * What links to the article: "title" (default, only the title) or "card" (the whole card, e.g. on a touchscreen).
+     * "card" requires `$url`.
+     *
+     * @throws InvalidArgumentException if `$title` is empty, `$headingLevel` or `$link` is not accepted,
+     * or `$share` or `$link: "card"` is used without a `$url`.
      */
     public function __construct(
         $title,
@@ -87,17 +96,26 @@ class ArticleCard extends ImageCard {
         $imageAlt = null,
         $readTime = null,
         $share = false,
-        $headingLevel = 3
+        $headingLevel = 3,
+        $link = 'title'
     ) {
         // Validate the arguments before building anything
         self::validate($title, $headingLevel);
         if ($share && !self::isFilled($url)) {
             throw new InvalidArgumentException("Sharing an article card needs its url: $title");
         }
+        if (!in_array($link, self::LINKS, true)) {
+            throw new InvalidArgumentException("Invalid article card link: $link");
+        }
+        if ($link === 'card' && !self::isFilled($url)) {
+            throw new InvalidArgumentException("A clickable article card needs its url: $title");
+        }
 
 
         // Build the card: image, then the body with the tag, title and description
-        $html = "<article class=\"article-card\">";
+        $html = $link === 'card'
+            ? "<article class=\"article-card article-card-clickable\">"
+            : "<article class=\"article-card\">";
         $html .= self::renderImage($image, $imageAlt);
         $html .= "<div class=\"card-body\">";
         if (self::isFilled($tag)) {

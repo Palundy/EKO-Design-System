@@ -27,6 +27,7 @@ class ProgressBar(Component):
     ```
 
     With `max = 0` the bar is empty. Set the bar's width with the `--progress-width` token (e.g., 80px in a table cell).
+    In an auto-sized table column, also set `--progress-min-width` to that width, or the bar shrinks to nothing.
     All text and attribute values are HTML-escaped.
     The output is identical to the PHP `EKO\\DesignSystem\\ProgressBar`.
     """

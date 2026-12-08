@@ -1260,6 +1260,29 @@ echo new ContactCard(
                             );
                         }, 'sc-stage-raised', 'background:var(--color-surface);'); ?>
 
+                        <?php printFigure('10.4', 'The whole card as a link (<code>link: "card"</code>), e.g. for a touchscreen: hover or tab to either card. The title stays the only link and keeps its name; the share buttons stay buttons of their own. The second card switches on the border tokens, as an app may do.', function () {
+                            echo new ArticleCard(
+                                title: "Calibrating a pyranometer",
+                                url: "#image-cards",
+                                tag: "2",
+                                description: "How the ICF-02 compares a test sensor with the reference sensor, and what the calibration result means.",
+                                image: false,
+                                link: "card"
+                            );
+                            echo "<div class=\"sc-bordered-cards\">";
+                            echo new ArticleCard(
+                                title: "How to choose the right pyranometer for a utility-scale PV plant",
+                                url: "https://www.eko-instruments.com/",
+                                tag: "Instruments",
+                                description: "A short introduction to the ISO 9060 classes and what they mean for your yield assessment.",
+                                image: false,
+                                readTime: "6 minutes read",
+                                share: true,
+                                link: "card"
+                            );
+                            echo "</div>";
+                        }, 'sc-stage-raised', 'background:var(--color-surface);'); ?>
+
                         <?php printCode([
                             'PHP' => '
 // 10.1
@@ -1294,6 +1317,22 @@ echo new ArticleCard(
     description: "How the ICF-02 compares a test sensor with the reference sensor, and what the calibration result means.",
     image: false
 );
+
+// 10.4: link: "card" makes the whole card the link
+echo new ArticleCard(
+    title: "Calibrating a pyranometer",
+    url: "/docs/calibration",
+    tag: "2",
+    description: "How the ICF-02 compares a test sensor with the reference sensor, and what the calibration result means.",
+    image: false,
+    link: "card"
+);
+
+/* The border is off by default; switch it on in the app\'s own CSS */
+.docs-cards .article-card {
+    --article-card-border-color: var(--color-border);
+    --article-card-hover-border-color: var(--color-border-brand);
+}
                             ',
                             'Jinja' => '
 {# 10.1 #}
@@ -1327,6 +1366,16 @@ echo new ArticleCard(
     tag = "2",
     description = "How the ICF-02 compares a test sensor with the reference sensor, and what the calibration result means.",
     image = False
+) }}
+
+{# 10.4: link = "card" makes the whole card the link #}
+{{ eko.ArticleCard(
+    title = "Calibrating a pyranometer",
+    url = "/docs/calibration",
+    tag = "2",
+    description = "How the ICF-02 compares a test sensor with the reference sensor, and what the calibration result means.",
+    image = False,
+    link = "card"
 ) }}
                             ',
                         ]); ?>
@@ -1706,6 +1755,13 @@ echo new Checkbox("Sensor #08 South", name: "sensors[]", value: "8", disabled: t
                             echo "</div>";
                         }); ?>
 
+                        <?php printFigure('15.3', 'In an auto-sized table column: the bar on the left sets only <code>--progress-width: 80px</code> and shrinks to nothing, because the track has no content; the bar on the right also sets <code>--progress-min-width: 80px</code> and keeps its width.', function () {
+                            echo "<table style=\"border-collapse: collapse\"><tr>";
+                            echo "<td style=\"padding: 8px 24px 8px 0\">" . new ProgressBar(value: 3, max: 5, label: "Sensors calibrated, without a minimum width", attributes: ["style" => "--progress-width: 80px"]) . "</td>";
+                            echo "<td style=\"padding: 8px 0\">" . new ProgressBar(value: 3, max: 5, label: "Sensors calibrated, with a minimum width", attributes: ["style" => "--progress-width: 80px; --progress-min-width: 80px"]) . "</td>";
+                            echo "</tr></table>";
+                        }); ?>
+
                         <?php printCode([
                             'PHP' => '
 use EKO\DesignSystem\ProgressBar;
@@ -1713,13 +1769,13 @@ use EKO\DesignSystem\ProgressBar;
 echo new ProgressBar(value: 3, max: 5, label: "Sensors calibrated");
 echo new ProgressBar(value: 2, max: 5, label: "Sensors calibrated", status: "error");
 echo new ProgressBar(value: 4, max: 5, label: "Sensors calibrated", showCount: false,
-    attributes: ["style" => "--progress-width: 80px"]);   // e.g. in a table cell
+    attributes: ["style" => "--progress-width: 80px; --progress-min-width: 80px"]);   // e.g. in a table cell
                             ',
                             'Jinja' => '
 {{ eko.ProgressBar(value = 3, max = 5, label = "Sensors calibrated") }}
 {{ eko.ProgressBar(value = 2, max = 5, label = "Sensors calibrated", status = "error") }}
 {{ eko.ProgressBar(value = 4, max = 5, label = "Sensors calibrated", show_count = False,
-    attributes = {"style": "--progress-width: 80px"}) }}
+    attributes = {"style": "--progress-width: 80px; --progress-min-width: 80px"}) }}
                             ',
                             'JavaScript' => '
 // Update a bar live: the same markup the components write
@@ -1740,7 +1796,7 @@ function setProgress(progress, value, max) {
                         'Count' => '"3 / 5" after the bar, in digits of equal width. Leave it out with <code>showCount: false</code>; screen readers hear "3 of 5" from the bar itself.',
                         'Error' => '<code>status: "error"</code> fills the bar with the destructive colour, e.g. for a failed run.',
                         'Empty total' => 'With <code>max: 0</code> the bar is empty instead of dividing by zero.',
-                        'Width' => 'A bar fills its container; set <code>--progress-width</code> (e.g. 80px in a table cell). It shrinks to leave room for the count.',
+                        'Width' => 'A bar fills its container; set <code>--progress-width</code> (e.g. 80px in a table cell). It shrinks to leave room for the count, down to <code>--progress-min-width</code> (0px); in an auto-sized table column, set that to the same width.',
                     ]); ?>
                 </div>
             </div>

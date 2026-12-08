@@ -3,7 +3,25 @@
 All notable changes to the EKO design system, newest first. Versions are the git tags (`vX.Y.Z`).
 
 
-## Unreleased
+## v0.7.0
+
+### Added
+- **Progress bar:** the `--progress-min-width` token (default `0px`), the smallest width the bar shrinks to. Set it to
+  the bar's width in an auto-sized table column, where the empty track otherwise shrinks to nothing (e.g. both 80px).
+  Requested in a comment on Design System #2 ("New component: Progress bar").
+- **ArticleCard:** `link: "card"` (Python `link = "card"`, default `"title"`) makes the whole card a tap target, e.g.
+  for a touchscreen. The title's link is stretched over the card, so it stays the only link and keeps the title as its
+  name; share buttons stay clickable on their own, and focus outlines the whole card. Needs `url`.
+  New tokens `--article-card-border-width`, `--article-card-border-color` (default `transparent`, so the card looks
+  as before) and `--article-card-hover-border-color`. Requested in Design System #7 ("ArticleCard: the whole card as
+  a link"); the proposed `action` line ("Read →") was not added, because it doesn't follow the brand guidelines.
+
+### Fixed
+- **ICF-02 addon: Status badge:** the label can no longer be selected (`user-select: none`).
+  Requested in a comment on Design System #1 ("New component: Status badge").
+
+
+## v0.6.0
 
 ### Added
 - **Progress bar** (core, `ProgressBar`, `.progress`): a small bar with the brand gradient that shows how much of a

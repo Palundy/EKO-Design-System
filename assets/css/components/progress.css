@@ -11,7 +11,9 @@
  *     </div>
  *
  * The fill's width comes from `--progress-value` (a percentage) on the track. The count is optional.
- * The bar is `--progress-width` wide (the full width by default) and shrinks to leave room for the count.
+ * The bar is `--progress-width` wide (the full width by default) and shrinks to leave room for the count, down to
+ * `--progress-min-width` (0px). The track has no content, so in an auto-sized table column it would shrink to nothing:
+ * there, set `--progress-min-width` to the same width as `--progress-width` (e.g. both 80px).
  * State: `.error` fills the bar with the destructive colour, e.g. for a failed run.
  */
 
@@ -20,6 +22,7 @@
 .progress {
     /* Tokens: bar */
     --progress-width: 100%;
+    --progress-min-width: 0px;
     --progress-height: 8px;
     --progress-radius: var(--radius-small);
     --progress-track-color: var(--color-surface-raised);
@@ -41,7 +44,7 @@
 /* Child elements: the track and its fill */
 .progress .progress-track {
     flex: 0 1 var(--progress-width);
-    min-width: 0;
+    min-width: var(--progress-min-width);
     height: var(--progress-height);
     overflow: hidden;
     background-color: var(--progress-track-color);

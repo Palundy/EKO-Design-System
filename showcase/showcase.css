@@ -824,6 +824,16 @@
     mask: var(--sc-photo-icon) center / 96px no-repeat;
 }
 
+/* Article cards with their border switched on, as an app does it in its own CSS (Fig. 10.4) */
+.sc-bordered-cards {
+    display: contents;
+}
+
+.sc-bordered-cards .article-card {
+    --article-card-border-color: var(--color-border);
+    --article-card-hover-border-color: var(--color-border-brand);
+}
+
 
 /* Colophon */
 .sc-colophon {

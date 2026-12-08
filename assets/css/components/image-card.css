@@ -18,6 +18,10 @@
  *   Leave `.card-image` out for a text-only card (e.g. a documentation topic); the body then starts at the top.
  * - The industry card can be an `<a>` itself, so the whole card is clickable.
  * - The article card limits the title and description to three lines each.
+ * - `.article-card-clickable` makes the whole article card a tap target: the title's `<a>` stays the only link (so its
+ *   name stays the title) and its `::after` is stretched over the card. The share buttons sit above it. Hovering the
+ *   card underlines the title, and focus outlines the whole card. The article card's border is off by default
+ *   (`--article-card-border-color: transparent`); an app can switch it on, with a hover colour, through the tokens.
  */
 
 
@@ -134,6 +138,11 @@
     --image-card-description-spacing: var(--space-large);
     --image-card-footer-spacing: var(--space-xlarge);
 
+    /* Tokens: border, off by default; drawn over the image, so it doesn't change the layout */
+    --article-card-border-width: var(--border-width-thin);
+    --article-card-border-color: transparent;
+    --article-card-hover-border-color: var(--article-card-border-color);
+
     /* Tokens: tag */
     --article-card-tag-spacing: var(--space-medium);
     --article-card-tag-padding-x: var(--space-small);
@@ -157,6 +166,20 @@
 
     /* Tokens: three lines at most for the title and description */
     --article-card-line-clamp: 3;
+
+    position: relative;
+}
+
+/* The border, as an overlay so the image stays edge to edge and the size doesn't change */
+.article-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border: var(--article-card-border-width) solid var(--article-card-border-color);
+    border-radius: inherit;
+    pointer-events: none;
+    transition: border-color var(--duration-fast) ease;
 }
 
 .article-card .card-tag {
@@ -191,6 +214,8 @@
 }
 
 .article-card .card-share {
+    position: relative;
+    z-index: 2;
     display: flex;
     gap: var(--article-card-share-gap);
     margin: 0;
@@ -216,6 +241,14 @@
 }
 
 
+/* Variants: clickable article card, the title's link stretched over the whole card */
+.article-card.article-card-clickable .card-title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+
 /* States */
 a:is(.application-card, .industry-card, .article-card):focus-visible,
 :is(.application-card, .industry-card, .article-card) .card-title a:focus-visible,
@@ -231,4 +264,26 @@ a:is(.application-card, .industry-card, .article-card):hover .card-title,
 
 .article-card .card-share-button:hover {
     background-color: var(--article-card-share-hover-bg);
+}
+
+.article-card:has(.card-title a:is(:hover, :focus-visible))::before {
+    border-color: var(--article-card-hover-border-color);
+}
+
+/* A clickable card shows focus around the whole card instead of around the title */
+.article-card.article-card-clickable:has(.card-title a:focus-visible) {
+    outline: var(--image-card-focus-outline);
+    outline-offset: var(--image-card-focus-offset);
+}
+
+.article-card.article-card-clickable .card-title a:focus-visible {
+    outline: none;
+}
+
+
+/* Animations and media queries */
+@media (prefers-reduced-motion: reduce) {
+    .article-card::before {
+        transition: none;
+    }
 }
