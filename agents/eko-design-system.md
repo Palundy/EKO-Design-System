@@ -7,6 +7,9 @@ paths:
   - "**/*.jinja2"
   - "**/*.j2"
   - "**/*.css"
+  - "**/*.tsx"
+  - "**/*.jsx"
+  - "**/*.ts"
 ---
 
 # EKO Design System
@@ -16,6 +19,7 @@ This project uses the EKO Instruments design system for all of its UI: the EKO c
 **The installed package is the reference.** The installed version is in:
 - PHP: the `eko-instruments/design-system` entry in `composer.lock`.
 - Python: `pip show eko-design-system`, or the `@vX.Y.Z` tag in `requirements.txt`.
+- React/npm: `version` in `node_modules/@eko-instruments/design-system/package.json`.
 
 Where this file and the installed package disagree (a component, argument or token described here that doesn't exist,
 or works differently), trust the package. Tell the user that this file may be out of date and that they can copy the
@@ -26,19 +30,19 @@ latest version from `agents/eko-design-system.md` in https://github.com/Palundy/
 
 The package is installed locally. Read it there; don't guess component arguments.
 
-| What | PHP (Composer) | Python (pip) |
-|---|---|---|
-| Package root (`<root>` below) | `vendor/eko-instruments/design-system/` | the folder printed by `python -c "import eko_design_system, os; print(os.path.dirname(eko_design_system.__file__))"` |
-| Components and their arguments | `<root>/php/`, in each class's docblock | `<root>/`, in each class's docstring |
-| Assets (CSS, JS, fonts, icons) | `<root>/assets/` | `<root>/static/assets/` |
-| Semantic tokens (the ones to use) | `assets/css/tokens/semantic.css` | same, under the assets folder |
-| A component's own tokens | the top of `assets/css/components/<name>.css` | same |
-| Icons | `assets/icons/*.svg` | same |
-| Showcase (every component in every state, with code) | `/design-system/showcase/` on the app's own site, or `<root>/showcase.php` | not served; read the PHP showcase in the repository |
+| What | PHP (Composer) | Python (pip) | React (npm) |
+|---|---|---|---|
+| Package root (`<root>` below) | `vendor/eko-instruments/design-system/` | the folder printed by `python -c "import eko_design_system, os; print(os.path.dirname(eko_design_system.__file__))"` | `node_modules/@eko-instruments/design-system/` |
+| Components and their arguments | `<root>/php/`, in each class's docblock | `<root>/`, in each class's docstring | `<root>/react/`, in each component's `<Name>Props` type and comment |
+| Assets (CSS, JS, fonts, icons) | `<root>/assets/` | `<root>/static/assets/` | `<root>/assets/` |
+| Semantic tokens (the ones to use) | `assets/css/tokens/semantic.css` | same, under the assets folder | same; with Tailwind also `<root>/tailwind.css` |
+| A component's own tokens | the top of `assets/css/components/<name>.css` | same | same |
+| Icons | `assets/icons/*.svg` | same | same |
+| Showcase (every component in every state, with code) | `/design-system/showcase/` on the app's own site, or `<root>/showcase.php` | not served; read the PHP showcase in the repository | not shipped; read the PHP showcase in the repository |
 
-Each component's docblock or docstring lists every argument and every accepted value (the `VALID_*` constants).
-PHP and Python have the same components and arguments and produce the same HTML. PHP uses camelCase (`imageAlt:`),
-Python uses snake_case (`image_alt =`).
+Each component's docblock, docstring or props type lists every argument and every accepted value (the `VALID_*`
+constants). PHP, Python and React have the same components and arguments and produce the same HTML. PHP and React use
+camelCase (`imageAlt:`, `imageAlt=`), Python uses snake_case (`image_alt =`).
 
 
 ## Components
@@ -51,6 +55,7 @@ Use a component whenever one fits. Write your own HTML only for what the design 
 | Section heading | `SectionHeading` | `from eko_design_system import SectionHeading` |
 | Spec table | `SpecTable` | `from eko_design_system import SpecTable` |
 | Accordion (collapsible list, e.g. FAQ) | `Accordion` | `from eko_design_system import Accordion` |
+| Progress bar (how much of a total is done, e.g. 3 / 5) | `ProgressBar` | `from eko_design_system import ProgressBar` |
 | Input, Textarea, Dropdown, Search | `Fields\Input`, `Fields\Textarea`, `Fields\Dropdown`, `Fields\Search` | `from eko_design_system.fields import ...` |
 | Date field, date range | `Fields\DateField`, `Fields\DateRange` | `from eko_design_system.fields import ...` |
 | Product, contact, application, industry, article card | `Cards\ProductCard`, `Cards\ContactCard`, ... | `from eko_design_system.cards import ...` |
@@ -58,17 +63,22 @@ Use a component whenever one fits. Write your own HTML only for what the design 
 | Breadcrumb, navigation item, docs navigation | `Navigation\Breadcrumb`, `Navigation\NavItem`, `Navigation\DocsNav` | `from eko_design_system.navigation import ...` |
 
 In Jinja templates under Flask, every component is also available as `eko.<Name>`, such as `{{ eko.Button("Save") }}`.
+In React, every component has the same name and is imported from `@eko-instruments/design-system/react`, such as
+`import { Button } from "@eko-instruments/design-system/react";` and `<Button label="Save" />`.
 
 **Addons** hold components that only one application uses. Enable only the addon of the application you work on,
 once, before the page head is printed:
 
-| Addon | Components | Enable (PHP) | Enable (Flask) |
-|---|---|---|---|
-| EKO Data | StatusTracker | `DesignSystem::enableAddon(Addons\EkoData\EkoData::class)` | `EkoDesignSystem(app, addons = [EkoData])` |
-| ICF-02 | Sidebar, Pincode | `DesignSystem::enableAddon(Addons\Icf02\Icf02::class)` | `EkoDesignSystem(app, addons = [Icf02])` |
-| EKO Q | Table, LocationCard, Modal | `DesignSystem::enableAddon(Addons\EkoQ\EkoQ::class)` | `EkoDesignSystem(app, addons = [EkoQ])` |
+| Addon | Components | Enable (PHP) | Enable (Flask) | React import |
+|---|---|---|---|---|
+| EKO Data | StatusTracker | `DesignSystem::enableAddon(Addons\EkoData\EkoData::class)` | `EkoDesignSystem(app, addons = [EkoData])` | `…/react/eko-data` |
+| ICF-02 | Sidebar, Pincode, StatusBadge | `DesignSystem::enableAddon(Addons\Icf02\Icf02::class)` | `EkoDesignSystem(app, addons = [Icf02])` | `…/react/icf-02` |
+| EKO Q | Table, LocationCard, Modal | `DesignSystem::enableAddon(Addons\EkoQ\EkoQ::class)` | `EkoDesignSystem(app, addons = [EkoQ])` | `…/react/eko-q` |
 
 In Jinja, addon components sit under the addon's name, for example `{{ eko.eko_data.StatusTracker(...) }}`.
+In React there is nothing to enable: import the addon's CSS once in the app's main stylesheet
+(`@import "@eko-instruments/design-system/addons/<addon>/css/<addon>.css" layer(eko);`, without `layer(eko)` when the
+app has no Tailwind) and its components from `@eko-instruments/design-system/react/<addon>`.
 
 
 ## Using components
@@ -86,6 +96,29 @@ In Jinja, addon components sit under the addon's name, for example `{{ eko.eko_d
 - **Page head.** Every page needs `DesignSystem::stylesheet()` and `DesignSystem::scripts()`
   (`{{ eko.stylesheet() }}` and `{{ eko.scripts() }}` in Jinja) in its `<head>`. In PHP, call
   `DesignSystem::setBaseUrl(...)` once before that, with the URL of the published folder (e.g. `/design-system`).
+
+**In React (Next.js)**, the same rules apply, plus:
+- **Setup.** `transpilePackages: ["@eko-instruments/design-system"]` in `next.config.ts`; the CSS in the main
+  stylesheet (with Tailwind v4: `@layer theme, base, eko, components, utilities;`, `@import "tailwindcss";`,
+  `@import "@eko-instruments/design-system/tailwind.css";`; without: `@import "@eko-instruments/design-system";`);
+  the icons copied by the `postinstall` script `eko-publish-icons public/eko-design-system`. There is no page head
+  to print and no script to load: the components that need a script start it themselves.
+- **Props are the PHP argument names**, the first one included: `<Button label="Delete" style="destructive" />`.
+  An invalid value throws the same error as in PHP while rendering.
+- **`value` and `checked` are the starting value.** Add `onChange` (it receives the new value, not the event) to make
+  a field follow your state: `<Dropdown … value={product} onChange={setProduct} />`.
+- **Events.** Pass handlers as React props in `attributes` (`attributes={{ onClick: save }}`), never as strings
+  (`"onclick": "save()"` doesn't work in React). The scripted components report their events as callbacks: `onSort`
+  (Table), `onClose` (Modal), `onSubmit` and `onUnlocked` (Pincode). Don't add your own `addEventListener` for these.
+- **Don't rebuild the markup.** Never write a component's HTML by hand in JSX or call its `enhance…()` script
+  yourself; use the component. Never change the DOM the scripts built (the dropdown menu, the date picker).
+- **Server and client.** Components with a script are client components (`"use client"` inside the package) and can
+  be used from any page. A function prop (`onChange`, `onClick`) needs a client component of your own around it.
+- **Trusted markup** (`html`, `emptyHtml`) takes JSX or an HTML string. A string is inserted as given, so never put
+  user input in it.
+- **Tailwind.** Use Tailwind for page layout around the components, with the EKO utilities (`p-eko-medium`,
+  `gap-eko-large`, `bg-eko-surface-raised`, `text-eko-text-muted`); never Tailwind's own colours or font sizes
+  (`bg-blue-600`, `text-sm`), and never Tailwind classes on a component to change its look (override its tokens instead).
 
 
 ## Writing your own CSS
@@ -122,6 +155,11 @@ In Jinja, addon components sit under the addon's name, for example `{{ eko.eko_d
   <span class="icon" style="--icon-url: url('<?= DesignSystem::icon('calendar-outline') ?>')" aria-hidden="true"></span>
   ```
   Size it with `--icon-width` and `--icon-height` (e.g. `var(--icon-size-small)`). Don't use `<img>` for bundled icons.
+- **In React**, an unknown name is not caught: it shows an empty icon, so check the name in `<root>/assets/icons/`.
+  In your own JSX, build the URL with `DesignSystem.icon()` from `@eko-instruments/design-system/react`:
+  ```tsx
+  <span className="icon" style={{ "--icon-url": `url('${DesignSystem.icon("calendar-outline")}')` } as CSSProperties} aria-hidden="true"></span>
+  ```
 
 
 ## Themes
@@ -133,8 +171,8 @@ unless the user asks for it.
 
 ## Don't change the design system from this project
 
-- Never edit files in `vendor/`, `site-packages`, or the published folder (e.g. `public/design-system/`). They are
-  overwritten on the next install or update.
+- Never edit files in `vendor/`, `site-packages`, `node_modules/`, or the published folder (e.g.
+  `public/design-system/`, `public/eko-design-system/`). They are overwritten on the next install or update.
 - If a component is missing, has a bug, or lacks an option you need, tell the user. The fix belongs in the design
   system repository (https://github.com/Palundy/EKO-Design-System), not in this project. Until then, build the smallest
   local workaround with semantic tokens, and mark it with a comment that names the missing piece.
@@ -204,7 +242,7 @@ be needed. When you have the EKO Data MCP tools, check the space **at the start 
    - **In the installed version:** it can be applied now. Go to step 5.
    - **Only in a newer version:** it can be applied after an update. Tell the user which version has it, what the
      update would replace, and what else changes in that update if the issue or package says so. Don't update the
-     dependency (`requirements.txt`, `composer.json`) without being asked.
+     dependency (`requirements.txt`, `composer.json`, `package.json`) without being asked.
    - **Not found, or it works differently from the issue:** trust the package, and tell the user what you found.
 5. **Decide whether it can replace the local version.** Compare the design system's version with the local one, for
    every place this project uses it: does it cover every variant, state and option used here, does it produce the same

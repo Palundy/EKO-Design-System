@@ -1,10 +1,10 @@
 # EKO Instruments Design System
 
-Buttons, form fields, cards and other components in the EKO house style, ready to use in your **PHP** or **Python (Flask)** application.
-Both versions have the same components, the same options and produce exactly the same HTML.
+Buttons, form fields, cards and other components in the EKO house style, ready to use in your **PHP**, **Python (Flask)** or **React (Next.js)** application.
+All three versions have the same components, the same options and produce exactly the same HTML.
 Each quick start gets you from an empty project to a styled page in about five minutes: open the one for your language below.
 
-- [Quick start (PHP and Python)](#quick-start)
+- [Quick start (PHP, Python and React)](#quick-start)
 - [The basics in four rules](#the-basics-in-four-rules)
 - [Available components](#available-components)
 
@@ -217,6 +217,127 @@ Replace `vX.Y.Z` with the release you want and update the tag in your `requireme
 
 </details>
 
+<details>
+<summary><strong>Show the React (Next.js) quick start</strong> (npm, with or without Tailwind, about five minutes)</summary>
+
+### Requirements
+
+- Node.js 20 or newer
+- A Next.js app with React 18 or newer (`npx create-next-app@latest`)
+- Read access to this GitHub repository (npm installs it with your own git login)
+
+### 1. Install the package
+
+The package is installed straight from GitHub. In your project folder, run:
+
+```bash
+npm install github:Palundy/EKO-Design-System#semver:^X.Y.Z
+```
+
+Replace `X.Y.Z` with the release you want (e.g. `#semver:^0.8.0`). npm installs the newest release that matches
+and writes the same line into your `package.json`.
+
+### 2. Connect it to your app
+
+The package ships its React components as TypeScript source, so Next.js compiles them with your own code.
+Add this to `next.config.ts`:
+
+```ts
+const nextConfig: NextConfig = {
+  transpilePackages: ["@eko-instruments/design-system"],
+};
+```
+
+The components find their icons by name in `public/eko-design-system/`. Let npm copy them there after every install:
+add this script to your `package.json`, then run `npm install` once more.
+
+```json
+"scripts": {
+  "postinstall": "eko-publish-icons public/eko-design-system"
+}
+```
+
+Add `public/eko-design-system/` to your `.gitignore`. The folder is emptied and refilled on every install.
+Serving the icons from somewhere else? Call `DesignSystem.setBaseUrl("/your/folder/")` once, before anything renders.
+
+### 3. Load the CSS
+
+Put the design system in your main stylesheet, `app/globals.css`.
+
+**With Tailwind CSS v4**, use these three lines, in this order:
+
+```css
+@layer theme, base, eko, components, utilities;
+@import "tailwindcss";
+@import "@eko-instruments/design-system/tailwind.css";
+```
+
+The first line makes the EKO components win over Tailwind's reset, while Tailwind classes on an element still win over
+the components. You also get Tailwind classes for the EKO tokens, all prefixed with `eko-`: `bg-eko-primary`,
+`text-eko-text-muted`, `p-eko-medium`, `gap-eko-large`, `rounded-eko-large` and so on. They follow the theme, so
+`data-theme="dark"` changes them too.
+
+**Without Tailwind**, one line is enough:
+
+```css
+@import "@eko-instruments/design-system";
+```
+
+An addon's CSS goes after it, e.g. `@import "@eko-instruments/design-system/addons/eko-q/css/eko-q.css" layer(eko);`
+(leave out `layer(eko)` without Tailwind).
+
+### 4. Build your first page
+
+Replace `app/page.tsx`:
+
+```tsx
+import { Button, Input } from "@eko-instruments/design-system/react";
+
+export default function Home() {
+  return (
+    <form method="post" className="p-eko-large">
+      <Input label="Email address" name="email" type="email" required />
+      <Button label="Send" type="submit" icon="envelope-outline" />
+    </form>
+  );
+}
+```
+
+### 5. Run it
+
+```bash
+npm run dev
+```
+
+Open <http://localhost:3000>. You now have an EKO input field and button.
+
+### React specifics
+
+- **Props are the PHP argument names**, the first one included: `new Button("Save", style: "positive")` is `<Button label="Save" style="positive" />`.
+- **`value` and `checked` are the starting value.** To keep a field in your state, pass `onChange` as well:
+  `<Input label="Name" name="name" value={name} onChange={setName} />`. `onChange` gets the new value, not the event.
+- **Events** go through `attributes`, as React props: `<Button label="Save" attributes={{ onClick: save }} />`.
+  The scripted components report their events as callbacks: `onSort` (EKO Q table), `onClose` (EKO Q modal),
+  `onSubmit` and `onUnlocked` (ICF-02 pincode).
+- **Client components.** The components with a script (dropdown, date field, date range, docs navigation, EKO Q
+  table and modal, ICF-02 pincode) run in the browser too; they say so themselves (`"use client"`), so you can use
+  them in any page. The others also work as Server Components. Functions (such as `onChange`) can only be passed from
+  a client component of your own.
+- **Icon names can't be checked while rendering.** Your editor suggests the names as you type, but a misspelled name
+  shows an empty icon instead of throwing an error as in PHP and Python.
+
+### Updating
+
+```bash
+npm install github:Palundy/EKO-Design-System#semver:^X.Y.Z
+```
+
+With the release you want. `npm update` only moves within the range in your `package.json`; below version 1.0, `^0.8.0`
+means 0.8.x. The icons are copied again by the `postinstall` script. If the page looks outdated afterwards, stop
+`npm run dev`, delete the `.next` folder and start it again.
+
+</details>
+
 ---
 
 ## The basics in four rules
@@ -230,12 +351,16 @@ Replace `vX.Y.Z` with the release you want and update the tag in your `requireme
    {{ eko.Button("Save") }}                 {# Jinja template #}
    html = str(Button("Save"))               # Python string
    ```
-2. **Pass options by name.** `new Button("Delete", style: "destructive", state: "loading")` in PHP, `Button("Delete", style = "destructive", state = "loading")` in Python.
-   Everything except the first argument is optional. Python uses snake_case for names of more than one word (`imageAlt:` in PHP is `image_alt =` in Python).
+   ```tsx
+   <Button label="Save" />                  {/* React */}
+   ```
+2. **Pass options by name.** `new Button("Delete", style: "destructive", state: "loading")` in PHP, `Button("Delete", style = "destructive", state = "loading")` in Python,
+   `<Button label="Delete" style="destructive" state="loading" />` in React.
+   Everything except the first argument is optional. Python uses snake_case for names of more than one word (`imageAlt:` in PHP is `image_alt =` in Python); React uses the PHP names.
 3. **Pass plain text.** All text, URLs and attributes are escaped for you, so user input is safe and you don't need to escape it yourself.
    In Jinja, components are not escaped a second time.
 4. **Icons go by name.** `icon: "envelope-outline"` uses one of the ~1,600 bundled icons (see `assets/icons/` in this repository for the names).
-   A misspelled name throws an error instead of showing an empty square.
+   In PHP and Python, a misspelled name throws an error instead of showing an empty square; in React, your editor suggests the names.
 
 ## Available components
 
@@ -255,7 +380,8 @@ Replace `vX.Y.Z` with the release you want and update the tag in your `requireme
 | Breadcrumb, navigation item | `use EKO\DesignSystem\Navigation\Breadcrumb;` | `from eko_design_system.navigation import Breadcrumb` |
 
 In Jinja templates, every component is also available as `eko.<Name>`, such as `{{ eko.ProductCard(title = "MS-80SH") }}`.
-Every argument is documented in the class's docblock or docstring, so your editor shows it as you type.
+In React, every component has the same name and is imported from one place: `import { ProductCard, Input } from "@eko-instruments/design-system/react";`.
+Every argument is documented in the class's docblock, docstring or props type, so your editor shows it as you type.
 
 ## Addons
 
@@ -281,6 +407,12 @@ from eko_design_system.addons.eko_data import EkoData
 
 EkoDesignSystem(app, addons = [EkoData])    # Flask: templates use {{ eko.eko_data.StatusTracker(...) }}
 DesignSystem.enable_addon(EkoData)          # without Flask
+```
+
+In React, import the addon's CSS once (see step 3 of the React quick start) and its components from the addon's own entry point:
+
+```tsx
+import { Table, Modal } from "@eko-instruments/design-system/react/eko-q";   // also …/react/eko-data and …/react/icf-02
 ```
 
 The addon files are published and installed with the rest of the package, so you don't need to do anything extra.
