@@ -14,4 +14,9 @@ __pycache__/
 /build/
 /dist/
 *.egg-info/
-.venv//composer.lock
+.venv/
+/composer.lock
+
+# npm (installed packages and the archives made by `npm pack`)
+/node_modules/
+*.tgz

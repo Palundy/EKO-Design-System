@@ -7,38 +7,41 @@
  *
  * The `addons` layer is empty here: each addon (assets/addons/<name>/) has its own stylesheet, linked after this one,
  * that imports into a sub-layer of it (e.g. `addons.eko-data`). Addons win over the core components, utilities win over addons.
+ *
+ * Imports are written as `@import "./path.css"`, not `@import url("path.css")`: browsers treat both the same, but
+ * Tailwind (tailwind.css, Next.js apps) only inlines the string form, and needs the `./` to see a relative path.
  */
 @layer tokens, base, components, addons, utilities;
 
 /* Tokens: brand values first, then the semantic roles that point at them */
-@import url("tokens/brand.css") layer(tokens);
-@import url("tokens/semantic.css") layer(tokens);
+@import "./tokens/brand.css" layer(tokens);
+@import "./tokens/semantic.css" layer(tokens);
 
 /* Themes: override semantic tokens when switched on with `<html data-theme="…">`. Import them after semantic.css */
-@import url("themes/dark.css") layer(tokens);
-@import url("themes/sky.css") layer(tokens);
+@import "./themes/dark.css" layer(tokens);
+@import "./themes/sky.css" layer(tokens);
 
 /* Base: fonts and page-wide defaults */
-@import url("base/typography.css") layer(base);
-@import url("base/base.css") layer(base);
+@import "./base/typography.css" layer(base);
+@import "./base/base.css" layer(base);
 
 /* Components: one file per component, each starting with its own tokens */
-@import url("components/link.css") layer(components);
-@import url("components/icon.css") layer(components);
-@import url("components/button.css") layer(components);
-@import url("components/field.css") layer(components);
-@import url("components/dropdown.css") layer(components);
-@import url("components/search.css") layer(components);
-@import url("components/datefield.css") layer(components);
-@import url("components/toggle.css") layer(components);
-@import url("components/checkbox.css") layer(components);
-@import url("components/spec-table.css") layer(components);
-@import url("components/product-card.css") layer(components);
-@import url("components/contact-card.css") layer(components);
-@import url("components/image-card.css") layer(components);
-@import url("components/breadcrumb.css") layer(components);
-@import url("components/nav-item.css") layer(components);
-@import url("components/docs-nav.css") layer(components);
-@import url("components/section-heading.css") layer(components);
-@import url("components/accordion.css") layer(components);
-@import url("components/progress.css") layer(components);
+@import "./components/link.css" layer(components);
+@import "./components/icon.css" layer(components);
+@import "./components/button.css" layer(components);
+@import "./components/field.css" layer(components);
+@import "./components/dropdown.css" layer(components);
+@import "./components/search.css" layer(components);
+@import "./components/datefield.css" layer(components);
+@import "./components/toggle.css" layer(components);
+@import "./components/checkbox.css" layer(components);
+@import "./components/spec-table.css" layer(components);
+@import "./components/product-card.css" layer(components);
+@import "./components/contact-card.css" layer(components);
+@import "./components/image-card.css" layer(components);
+@import "./components/breadcrumb.css" layer(components);
+@import "./components/nav-item.css" layer(components);
+@import "./components/docs-nav.css" layer(components);
+@import "./components/section-heading.css" layer(components);
+@import "./components/accordion.css" layer(components);
+@import "./components/progress.css" layer(components);

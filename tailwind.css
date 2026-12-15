@@ -1,0 +1,123 @@
+/*
+ * EKO design system for Tailwind CSS v4 apps: the whole design system plus a Tailwind theme of EKO tokens.
+ *
+ * In the app's main stylesheet (e.g. app/globals.css in Next.js), in this order:
+ *
+ *     @layer theme, base, eko, components, utilities;
+ *     @import "tailwindcss";
+ *     @import "@eko-instruments/design-system/tailwind.css";
+ *
+ * The first line must come before the Tailwind import. It puts the design system (layer `eko`) after Tailwind's
+ * reset (`base`), so our components win over it, and before Tailwind's utilities, so a utility class on an element
+ * still wins over our component styles. Without it, `eko` would land after `utilities`.
+ *
+ * Inside `eko`, the design system keeps its own layer order (eko.tokens, eko.base, eko.components, …).
+ * An addon's stylesheet goes into the same layer:
+ *
+ *     @import "@eko-instruments/design-system/addons/eko-q/css/eko-q.css" layer(eko);
+ *
+ * The theme below adds utilities such as `bg-eko-primary`, `text-eko-text-muted`, `border-eko-border`, `p-eko-medium`,
+ * `gap-eko-large`, `rounded-eko-large`, `text-eko-small` and `font-eko`. They all have the `eko-` prefix, so they
+ * never clash with Tailwind's own names. `inline` makes each utility use our semantic token directly
+ * (`background-color: var(--color-primary)`), so `data-theme="dark"` and the other themes change them as well.
+ *
+ * This file only works through Tailwind (a browser doesn't know `@theme`). Apps without Tailwind import main.css instead:
+ * `import "@eko-instruments/design-system";` in JavaScript, or `@import "@eko-instruments/design-system";` in CSS.
+ */
+@import "./assets/css/main.css" layer(eko);
+
+
+@theme inline {
+    /* Colour: actions */
+    --color-eko-primary: var(--color-primary);
+    --color-eko-accent: var(--color-accent);
+    --color-eko-destructive: var(--color-destructive);
+    --color-eko-positive: var(--color-positive);
+    --color-eko-enquiry: var(--color-enquiry);
+    --color-eko-disabled: var(--color-disabled);
+
+    /* Colour: status */
+    --color-eko-error: var(--color-error);
+    --color-eko-success: var(--color-success);
+    --color-eko-warning: var(--color-warning);
+
+    /* Colour: text */
+    --color-eko-text: var(--color-text);
+    --color-eko-text-brand: var(--color-text-brand);
+    --color-eko-text-brand-secondary: var(--color-text-brand-secondary);
+    --color-eko-text-muted: var(--color-text-muted);
+    --color-eko-text-placeholder: var(--color-text-placeholder);
+    --color-eko-text-disabled: var(--color-text-disabled);
+    --color-eko-text-on-color: var(--color-text-on-color);
+    --color-eko-text-accent: var(--color-text-accent);
+
+    /* Colour: surfaces */
+    --color-eko-surface: var(--color-surface);
+    --color-eko-surface-raised: var(--color-surface-raised);
+    --color-eko-surface-disabled: var(--color-surface-disabled);
+    --color-eko-surface-highlight: var(--color-surface-highlight);
+    --color-eko-surface-placeholder: var(--color-surface-placeholder);
+    --color-eko-scrim: var(--color-scrim);
+
+    /* Colour: borders */
+    --color-eko-border: var(--color-border);
+    --color-eko-border-strong: var(--color-border-strong);
+    --color-eko-border-brand: var(--color-border-brand);
+    --color-eko-border-focus: var(--color-border-focus);
+
+    /* Colour: links */
+    --color-eko-link: var(--color-link);
+    --color-eko-link-hover: var(--color-link-hover);
+    --color-eko-link-focus: var(--color-link-focus);
+
+    /* Typography: `font-eko`, `font-eko-mono`, `text-eko-small` … (font weights already share Tailwind's names) */
+    --font-eko: var(--font-family);
+    --font-eko-mono: var(--font-family-mono);
+
+    --text-eko-2xsmall: var(--font-size-2xsmall);
+    --text-eko-xsmall: var(--font-size-xsmall);
+    --text-eko-small: var(--font-size-small);
+    --text-eko-medium: var(--font-size-medium);
+    --text-eko-default: var(--font-size-default);
+    --text-eko-large: var(--font-size-large);
+    --text-eko-xlarge: var(--font-size-xlarge);
+    --text-eko-2xlarge: var(--font-size-2xlarge);
+    --text-eko-3xlarge: var(--font-size-3xlarge);
+    --text-eko-4xlarge: var(--font-size-4xlarge);
+    --text-eko-body: var(--font-size-body);
+
+    --leading-eko-tight: var(--line-height-tight);
+    --leading-eko-snug: var(--line-height-snug);
+    --leading-eko-relaxed: var(--line-height-relaxed);
+
+    /* Spacing: `p-eko-medium`, `m-eko-large`, `gap-eko-small`, `px-eko-page-gutter` … */
+    --spacing-eko-3xsmall: var(--space-3xsmall);
+    --spacing-eko-2xsmall: var(--space-2xsmall);
+    --spacing-eko-xsmall: var(--space-xsmall);
+    --spacing-eko-small: var(--space-small);
+    --spacing-eko-medium: var(--space-medium);
+    --spacing-eko-large: var(--space-large);
+    --spacing-eko-xlarge: var(--space-xlarge);
+    --spacing-eko-2xlarge: var(--space-2xlarge);
+    --spacing-eko-3xlarge: var(--space-3xlarge);
+    --spacing-eko-4xlarge: var(--space-4xlarge);
+    --spacing-eko-page-gutter: var(--space-page-gutter);
+
+    /* Radius and shadow: `rounded-eko-large`, `shadow-eko-medium` */
+    --radius-eko-none: var(--radius-none);
+    --radius-eko-xsmall: var(--radius-xsmall);
+    --radius-eko-small: var(--radius-small);
+    --radius-eko-medium: var(--radius-medium);
+    --radius-eko-large: var(--radius-large);
+    --radius-eko-round: var(--radius-round);
+
+    --shadow-eko-medium: var(--shadow-medium);
+
+    /*
+     * Breakpoints: the design system's two screen sizes, for Tailwind's `max-*` variants:
+     * `max-eko-tablet:hidden` hides below 900px, `max-eko-phone:…` below 600px.
+     * Tailwind's `max-*` means `width < 900px`; our CSS uses `max-width: 900px`, so they differ at exactly 900px only.
+     */
+    --breakpoint-eko-tablet: 900px;
+    --breakpoint-eko-phone: 600px;
+}

@@ -13,4 +13,4 @@
 @layer tokens, base, components, addons, utilities;
 
 /* Components: one file per component, each starting with its own tokens */
-@import url("components/status-tracker.css") layer(addons.eko-data);
+@import "./components/status-tracker.css" layer(addons.eko-data);

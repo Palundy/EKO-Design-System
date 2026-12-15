@@ -13,6 +13,6 @@
 @layer tokens, base, components, addons, utilities;
 
 /* Components: one file per component, each starting with its own tokens */
-@import url("components/sidebar.css") layer(addons.icf-02);
-@import url("components/pincode.css") layer(addons.icf-02);
-@import url("components/status-badge.css") layer(addons.icf-02);
+@import "./components/sidebar.css" layer(addons.icf-02);
+@import "./components/pincode.css" layer(addons.icf-02);
+@import "./components/status-badge.css" layer(addons.icf-02);

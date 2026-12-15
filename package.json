@@ -1,0 +1,42 @@
+{
+    "name": "@eko-instruments/design-system",
+    "version": "0.8.0",
+    "description": "The design system for alignment with EKO Instruments branding and visual identity.",
+    "private": true,
+    "license": "UNLICENSED",
+    "author": "Palau van Helden",
+    "homepage": "https://eko-instruments.com",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Palundy/EKO-Design-System.git"
+    },
+    "files": [
+        "assets/css",
+        "assets/js",
+        "assets/fonts",
+        "assets/icons",
+        "assets/addons",
+        "tailwind.css"
+    ],
+    "style": "./assets/css/main.css",
+    "exports": {
+        ".": {
+            "style": "./assets/css/main.css",
+            "default": "./assets/css/main.css"
+        },
+        "./tailwind.css": {
+            "style": "./tailwind.css",
+            "default": "./tailwind.css"
+        },
+        "./css/*": "./assets/css/*",
+        "./js/*": "./assets/js/*",
+        "./fonts/*": "./assets/fonts/*",
+        "./icons/*": "./assets/icons/*",
+        "./addons/*": "./assets/addons/*",
+        "./package.json": "./package.json"
+    },
+    "sideEffects": [
+        "*.css",
+        "*.js"
+    ]
+}
