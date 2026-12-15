@@ -17,7 +17,9 @@
         "assets/fonts",
         "assets/icons",
         "assets/addons",
-        "tailwind.css"
+        "tailwind.css",
+        "react",
+        "bin/eko-publish-icons.mjs"
     ],
     "style": "./assets/css/main.css",
     "exports": {
@@ -29,6 +31,10 @@
             "style": "./tailwind.css",
             "default": "./tailwind.css"
         },
+        "./react": "./react/index.ts",
+        "./react/eko-data": "./react/addons/eko-data/index.ts",
+        "./react/eko-q": "./react/addons/eko-q/index.ts",
+        "./react/icf-02": "./react/addons/icf-02/index.ts",
         "./css/*": "./assets/css/*",
         "./js/*": "./assets/js/*",
         "./fonts/*": "./assets/fonts/*",
@@ -36,8 +42,36 @@
         "./addons/*": "./assets/addons/*",
         "./package.json": "./package.json"
     },
+    "bin": {
+        "eko-publish-icons": "bin/eko-publish-icons.mjs"
+    },
     "sideEffects": [
         "*.css",
-        "*.js"
-    ]
+        "./assets/js/*.js",
+        "./assets/addons/*/js/*.js"
+    ],
+    "scripts": {
+        "icons": "node scripts/generate-icon-names.mjs",
+        "typecheck": "tsc --noEmit",
+        "parity": "tsx tests/react-parity/run.tsx",
+        "test": "npm run typecheck && npm run parity"
+    },
+    "peerDependencies": {
+        "react": ">=18"
+    },
+    "peerDependenciesMeta": {
+        "react": {
+            "optional": true
+        }
+    },
+    "devDependencies": {
+        "@types/node": "^22.0.0",
+        "@types/react": "^19.0.0",
+        "@types/react-dom": "^19.0.0",
+        "parse5": "^7.2.0",
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0",
+        "tsx": "^4.19.0",
+        "typescript": "^5.6.0"
+    }
 }

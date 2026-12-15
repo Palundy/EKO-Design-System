@@ -1,0 +1,19 @@
+{
+    // Type checking for the React components (react/) and their parity test (tests/react-parity/): `npm run typecheck`.
+    // Nothing is compiled: apps compile react/ themselves (Next.js: transpilePackages).
+    "compilerOptions": {
+        "target": "ES2022",
+        "lib": ["ES2022", "DOM", "DOM.Iterable"],
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
+        "jsx": "react-jsx",
+        "strict": true,
+        "noEmit": true,
+        "allowJs": false,
+        "skipLibCheck": true,
+        "isolatedModules": true,
+        "verbatimModuleSyntax": false,
+        "forceConsistentCasingInFileNames": true
+    },
+    "include": ["react/**/*", "tests/react-parity/**/*", "assets/**/*.d.ts"]
+}

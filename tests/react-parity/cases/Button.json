@@ -1,0 +1,13 @@
+[
+    { "component": "Button", "props": { "label": "Save" } },
+    { "component": "Button", "props": { "label": "Delete", "style": "destructive", "state": "loading", "icon": "trash-outline" } },
+    { "component": "Button", "props": { "label": "Send", "type": "submit", "icon": "envelope-outline", "attributes": { "id": "send-btn", "data-track": true, "disabled": true } } },
+    { "component": "Button", "props": { "label": "Request a quote", "style": "enquiry", "size": "large" } },
+    { "component": "Button", "props": { "label": "Medium", "size": "medium", "state": "negative" } },
+    { "component": "Button", "props": { "label": "Off", "state": "disabled", "attributes": { "class": "my-own-class", "aria-label": "Switched off" } } },
+    { "component": "Button", "props": { "label": "Own icon", "icon": "/images/it's-mine.svg" } },
+    { "component": "Button", "props": { "label": "<b>Escaped</b> & \"quoted\"" } },
+    { "component": "Button", "props": { "label": "Bad", "style": "purple" } },
+    { "component": "Button", "props": { "label": "Bad", "state": "busy" } },
+    { "component": "Button", "props": { "label": "Bad", "size": "huge" } }
+]
