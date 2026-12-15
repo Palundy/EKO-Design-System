@@ -559,6 +559,27 @@ echo new Button("Contact sales", state: "negative", icon: "call-outline");
 {{ eko.Button("Download datasheet", icon = "download-outline") }}
 {{ eko.Button("Contact sales", state = "negative", icon = "call-outline") }}
                             ',
+                            'React' => '
+import { Button } from "@eko-instruments/design-system/react";
+
+{/* 2.1: style is "destructive", "positive" or "enquiry" (none for primary),
+    state is "disabled", "loading" or "negative" */}
+<Button label="Label" />
+<Button label="Label" style="destructive" state="loading" />
+<Button label="Label" style="positive" state="negative" />
+
+{/* 2.2: size is "xsmall", "small", "medium" (the default), "large" or "xlarge" */}
+<Button label="Label" size="xsmall" />
+<Button label="Label" state="negative" size="large" />
+
+{/* 2.3 */}
+<Button label="Send enquiry" style="enquiry" icon="envelope-outline" />
+<Button label="Download datasheet" icon="download-outline" />
+<Button label="Contact sales" state="negative" icon="call-outline" />
+
+{/* Events go through attributes, as React props */}
+<Button label="Send" type="submit" attributes={{ onClick: sendForm }} />
+                            ',
                         ]); ?>
                     </div>
                     <?php printStates([
@@ -700,6 +721,41 @@ echo new DateRange("Measurement period", name: "period", max: date("Y-m-d"), req
 {{ eko.DateRange("Period of Analysis", name = "period", start_value = "2025-03-03", end_value = "2025-03-14") }}
 {{ eko.DateRange("Measurement period", name = "period", max = today, required = True,
                  label_hidden = False, info = "Up to today.") }}
+                            ',
+                            'React' => '
+"use client";   // the dropdown and the date fields run a script in the browser
+import { Input, Textarea, Search, Dropdown, DateField, DateRange } from "@eko-instruments/design-system/react";
+
+{/* 3.1: value is the starting value; add onChange to control it from state */}
+<Input label="Full name" name="name" placeholder="John Doe" info="Your complete name." required />
+<Input label="Email address" name="email" type="email" value={email} onChange={setEmail} required
+       state={emailError ? "error" : null} info={emailError ?? undefined} />
+<Input label="Full name" name="name" value="John Doe" state="disabled" info="This field is disabled." />
+
+{/* 3.2 */}
+const products = { "ms-80sh": "MS-80SH Pyranometer", "ms-80": "MS-80 Pyranometer",
+                   "ms-60": "MS-60 Pyranometer", "ms-40": "MS-40 Pyranometer" };
+<Dropdown label="Product of interest" id="product" options={products} info="Choose an instrument." required />
+<Dropdown label="Product of interest" id="product" options={products} value={product} onChange={setProduct} />
+<Textarea label="Message" name="message" placeholder="How can we help?"
+          info="We usually answer within one working day." />
+
+{/* 3.3 */}
+<Search name="q" />
+<Search label="Search products" name="q" placeholder="Product name or model" labelHidden={false}
+        info="Search by name or model number." />
+<Search name="q" value="xyz" state="error" info="No results for this query." />
+
+{/* 3.4: dates are "YYYY-MM-DD" strings or Date objects; onChange gets "YYYY-MM-DD" ("" when cleared) */}
+<DateField label="Installation date" name="installed" info="When the instrument was mounted." />
+<DateField label="Installation date" name="installed" value={installed} onChange={setInstalled} />
+<DateField label="Calibration date" name="calibrated" max={new Date()} required
+           state="error" info="Please choose the date of the last calibration." />
+
+{/* 3.5: submitted as period_start and period_end */}
+<DateRange label="Period of Analysis" name="period" startValue="2025-03-03" endValue="2025-03-14" />
+<DateRange label="Measurement period" name="period" max={new Date()} required labelHidden={false}
+           info="Up to today." startValue={start} endValue={end} onStartChange={setStart} onEndChange={setEnd} />
                             ',
                         ]); ?>
                     </div>
@@ -931,6 +987,38 @@ echo new DocsNav(
     }
 ) }}
                             ',
+                            'React' => '
+import { NavItem, Breadcrumb, DocsNav } from "@eko-instruments/design-system/react";
+
+{/* 6.1 */}
+<NavItem label="Products" url="/products" />
+<NavItem label="Industries" url="/industries" active />
+
+{/* 6.2: the current page has no URL */}
+<Breadcrumb items={{
+    "Home": "/", "Pyranometers": "/pyranometers", "MS-80SH": "/products/ms-80sh",
+    "Talk to an Expert": null,
+}} />
+
+{/* 6.3: metadata is { "Label": value }, or a list of values without a label */}
+<DocsNav
+    logo="/images/eko-q.svg"
+    title="Dev handoff · EKO Library 2027"
+    items={[
+        { label: "Getting started", url: "#s1", number: "1.0", items: [
+            { label: "How to use", url: "#s1-1", number: "1.1" },
+            { label: "Files", url: "#s1-2", number: "1.2" },
+        ] },
+        { label: "Button", url: "#s3", number: "3.0", open: false, items: [
+            { label: "Playground", url: "#s3-1", number: "3.1" },
+        ] },
+    ]}
+    metadata={{
+        "Source": "EKO Library 2027 (Figma)",
+        "Contact": { text: "design@eko-instruments.com", url: "mailto:design@eko-instruments.com" },
+    }}
+/>
+                            ',
                         ]); ?>
                     </div>
                     <?php printStates([
@@ -971,6 +1059,12 @@ echo new SectionHeading("About EKO");
                             'Jinja' => '
 {{ eko.SectionHeading("Popular Products", link = "View all", link_url = "/products") }}
 {{ eko.SectionHeading("About EKO") }}
+                            ',
+                            'React' => '
+import { SectionHeading } from "@eko-instruments/design-system/react";
+
+<SectionHeading title="Popular Products" link="View all" linkUrl="/products" />
+<SectionHeading title="About EKO" />
                             ',
                         ]); ?>
                     </div>
@@ -1101,6 +1195,37 @@ echo new ProductCard(
     cta = "Call to action"
 ) }}
                             ',
+                            'React' => '
+import { ProductCard } from "@eko-instruments/design-system/react";
+
+<ProductCard
+    title="MS-80SH"
+    label="Class A"
+    description="Class A pyranometer with ventilator and heater for utility-scale PV"
+    image="/images/ms80sh.png"
+    imageAlt="MS-80SH Pyranometer"
+    table={{
+        "ISO 9060:2018": "spectrally flat, Class A",
+        "IEC 61724-1:2021": "Class A system compliant",
+        "Warranty": "5 years",
+        "Recalibration": "5 years",
+    }}
+    cta="View product"
+    ctaUrl="/products/ms-80sh"
+/>
+
+{/* Repeat a name by writing the rows as lists; without ctaUrl the call to action is not a link */}
+<ProductCard
+    title="ICF-02"
+    label="New!"
+    image="/images/icf-02.png"
+    table={[
+        ["Standard", "IS0 9847:2023"],
+        ["Light Source", "300 LED or 150W Metal Halide"],
+    ]}
+    cta="Request Quote"
+/>
+                            ',
                         ]); ?>
                     </div>
                     <?php printStates([
@@ -1178,6 +1303,24 @@ echo new ContactCard(
     third = "Questions about your order",
     email = "service@example.com"
 ) }}
+                            ',
+                            'React' => '
+import { ContactCard } from "@eko-instruments/design-system/react";
+
+<ContactCard
+    first="Jane Doe"
+    second="Example Company"
+    third="Sales Engineer"
+    email="jane.doe@example.com"
+    phone="+31 (0)70 123 4567"
+    website="www.example.com"
+    image="/images/user-silhouette-02.svg"
+    button="Contact Jane"
+    buttonIcon="envelope-outline"
+    buttonAttributes={{ onClick: () => openContactForm("jane") }}
+/>
+
+<ContactCard first="Customer service" third="Questions about your order" email="service@example.com" />
                             ',
                         ]); ?>
                     </div>
@@ -1378,6 +1521,43 @@ echo new ArticleCard(
     link = "card"
 ) }}
                             ',
+                            'React' => '
+import { ApplicationCard, ArticleCard, IndustryCard } from "@eko-instruments/design-system/react";
+
+{/* 10.1 */}
+<ApplicationCard
+    title="Solar Energy"
+    description="Resource assessment, performance monitoring and plant optimization."
+    cta="Learn More"
+    ctaUrl="/applications/solar"
+/>
+
+<ArticleCard
+    title="How to choose the right pyranometer for a utility-scale PV plant"
+    url="https://www.eko-instruments.com/"
+    tag="Instruments"
+    description="A short introduction to the ISO 9060 classes and when a heated, ventilated instrument pays off."
+    readTime="6 minutes read"
+    share
+/>
+
+{/* 10.2 */}
+<IndustryCard
+    title="Solar Energy"
+    description="Precision instruments for solar resource assessment and PV performance monitoring."
+    url="/industries/solar"
+/>
+
+{/* 10.3: image={false} leaves the image area out; 10.4: link="card" makes the whole card the link */}
+<ArticleCard
+    title="Calibrating a pyranometer"
+    url="/docs/calibration"
+    tag="2"
+    description="How the ICF-02 compares a test sensor with the reference sensor."
+    image={false}
+    link="card"
+/>
+                            ',
                         ]); ?>
                     </div>
                 </div>
@@ -1477,6 +1657,31 @@ echo new SpecTable(
     }
 ) }}
                             ',
+                            'React' => '
+import { SpecTable } from "@eko-instruments/design-system/react";
+
+{/* 11.1 */}
+<SpecTable
+    title="ISO Specifications"
+    header={["ISO 9060:2018 Parameters", "CLASS A", "MS-80SH"]}
+    rows={{
+        "Response time 95%": ["< 10s", "< 0.5s"],
+        "Zero offset A, Thermal Radiation (200W/m²)": ["± 7W/m²", "± 1W/m²"],
+        "Non-stability (change/year)": ["± 0.8%", "< 0.5% / 5 years"],
+    }}
+/>
+
+{/* 11.2 */}
+<SpecTable
+    title="Specifications"
+    rows={{
+        "Wavelength Range (nm)": "285 to 3000",
+        "Signal Output": "Modbus 485 RTU / SDI-12",
+        "Operating temperature": "-40 to 80°C",
+        "Ingress Protection": "IP 67",
+    }}
+/>
+                            ',
                         ]); ?>
                     </div>
                 </div>
@@ -1572,6 +1777,24 @@ echo new Accordion([
     {"title": "What is in the box?", "html": "<ul><li>MS-80SH pyranometer</li><li>10 m signal cable</li></ul>"},
 ]) }}
                             ',
+                            'React' => '
+import { Accordion } from "@eko-instruments/design-system/react";
+
+{/* 12.1 */}
+<Accordion numbered name="faq" items={[
+    { title: "What is a pyranometer?", content: "A pyranometer is a sensor that measures …" },
+    { title: "Who invented the pyranometer?", open: true, content: [
+        "The pyranometer was not invented by a single person …",
+        "In 1893, the Swedish physicist Anders Knutsson Ångström …",
+    ] },
+]} />
+
+{/* 12.2: html is trusted markup, as a string or as JSX */}
+<Accordion items={[
+    { title: "Delivery and lead times", content: "Most instruments ship from stock within two weeks." },
+    { title: "What is in the box?", html: <ul><li>MS-80SH pyranometer</li><li>10 m signal cable</li></ul> },
+]} />
+                            ',
                         ]); ?>
                     </div>
                     <?php printStates([
@@ -1652,6 +1875,20 @@ echo new Toggle(name: "period", label: "Period", value: "Week", options: [
     {"label": "Day"}, {"label": "Week"}, {"label": "Month"}, {"label": "Year", "disabled": True},
 ]) }}
                             ',
+                            'React' => '
+import { Toggle } from "@eko-instruments/design-system/react";
+
+{/* 13.1: onChange gets the chosen value and makes the toggle follow value */}
+<Toggle name="view" label="View" value={view} onChange={setView} options={[
+    { label: "Map View", value: "map", icon: "map-outline" },
+    { label: "List View", value: "list", icon: "list-ul-solid" },
+]} />
+
+{/* 13.2: value is only the starting choice without onChange */}
+<Toggle name="period" label="Period" value="Week" options={[
+    { label: "Day" }, { label: "Week" }, { label: "Month" }, { label: "Year", disabled: true },
+]} />
+                            ',
                         ]); ?>
                     </div>
                     <?php printStates([
@@ -1716,6 +1953,14 @@ echo new Checkbox("Sensor #08 South", name: "sensors[]", value: "8", disabled: t
     attributes = {"onchange": "toggleSensor(this.value, this.checked)"}) }}
 {{ eko.Checkbox("Sensor #08 South", name = "sensors[]", value = "8", disabled = True) }}
                             ',
+                            'React' => '
+import { Checkbox } from "@eko-instruments/design-system/react";
+
+{/* 14.1: onChange gets true or false and makes the checkbox follow checked */}
+<Checkbox label="Sensor #12 Northeast" name="sensors[]" value="12"
+          checked={shown.has(12)} onChange={(checked) => toggleSensor(12, checked)} />
+<Checkbox label="Sensor #08 South" name="sensors[]" value="8" disabled />
+                            ',
                         ]); ?>
                     </div>
                     <?php printStates([
@@ -1776,6 +2021,15 @@ echo new ProgressBar(value: 4, max: 5, label: "Sensors calibrated", showCount: f
 {{ eko.ProgressBar(value = 2, max = 5, label = "Sensors calibrated", status = "error") }}
 {{ eko.ProgressBar(value = 4, max = 5, label = "Sensors calibrated", show_count = False,
     attributes = {"style": "--progress-width: 80px; --progress-min-width: 80px"}) }}
+                            ',
+                            'React' => '
+import { ProgressBar } from "@eko-instruments/design-system/react";
+
+{/* Re-render with a new value to update it live */}
+<ProgressBar value={done} max={total} label="Sensors calibrated" />
+<ProgressBar value={2} max={5} label="Sensors calibrated" status="error" />
+<ProgressBar value={4} max={5} label="Sensors calibrated" showCount={false}
+    attributes={{ style: "--progress-width: 80px; --progress-min-width: 80px" }} />
                             ',
                             'JavaScript' => '
 // Update a bar live: the same markup the components write
@@ -1880,6 +2134,23 @@ echo new StatusTracker(
         {"label": "Deployment done!"},
     ]
 ) }}
+                            ',
+                            'React' => '
+// In the app: import "@eko-instruments/design-system/addons/eko-data/css/eko-data.css" once, after the core CSS
+import { Button } from "@eko-instruments/design-system/react";
+import { StatusTracker } from "@eko-instruments/design-system/react/eko-data";
+
+<StatusTracker
+    title="Deployment status"
+    description="Track the deployment pipeline for this release."
+    icon="list-ul-solid"
+    action={<Button label="Verify" state="negative" attributes={{ onClick: verify }} />}
+    steps={[
+        { label: "Release published", status: "done", detail: "2026-11-27, 11:47:27" },
+        { label: "Workflow: Image build done", status: "error", detail: "Build failed after 2 min 14 s" },
+        { label: "Deployment done!" },
+    ]}
+/>
                             ',
                         ]); ?>
                     </div>
@@ -1992,6 +2263,30 @@ echo new Sidebar(
     ]
 ) }}
                             ',
+                            'React' => '
+// In the app: import "@eko-instruments/design-system/addons/icf-02/css/icf-02.css" once, after the core CSS
+import { Sidebar } from "@eko-instruments/design-system/react/icf-02";
+
+<Sidebar
+    logo="/images/eko-logo.svg"
+    groups={{
+        "Work": [
+            { label: "Home", url: "/", icon: "house-outline" },
+            { label: "Calibrate", url: "/calibrate", icon: "target-outline", active: true },
+        ],
+        "System": [
+            { label: "Settings", url: "/settings", icon: "setting-outline" },
+        ],
+    }}
+    footerTitle="Unit 005"
+    footerDetail="v5.6.0"
+    footerStatus="Developer Mode"
+    actions={[
+        { label: "Send feedback", icon: "feedback-outline", attributes: { onClick: showFeedback } },
+        { label: "Shut down", icon: "power-button-outline", url: "/power" },
+    ]}
+/>
+                            ',
                         ]); ?>
 
                         <?php printFigure('17.2', 'The pincode card. Try it: click the keys or type on your keyboard, then press Enter. <code>1234</code> unlocks it; any other pincode is rejected.', function () {
@@ -2025,6 +2320,31 @@ echo new Pincode(
     logo = url_for("static", filename = "images/eko-logo.svg"),
     link = "Change pincode"
 ) }}
+                            ',
+                            'React' => '
+"use client";
+import { Pincode } from "@eko-instruments/design-system/react/icf-02";
+import { useRouter } from "next/navigation";
+
+const router = useRouter();
+
+<Pincode
+    title="ICF-02 · Unit 005"
+    logo="/images/eko-logo.svg"
+    link="Change pincode"
+    // The app checks the pincode and answers with unlock() or reject()
+    onSubmit={async ({ pincode, unlock, reject }) => {
+        const response = await fetch("/api/system/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ pincode }),
+        });
+        const result = await response.json();
+        result.succes ? unlock() : reject();
+    }}
+    // Called when the unlock animation has finished
+    onUnlocked={() => router.refresh()}
+/>
                             ',
                             'JavaScript' => '
 // The app checks the pincode and answers with unlock() or reject()
@@ -2070,6 +2390,13 @@ echo new StatusBadge("Running", status: "info", active: true, prefix: "Procedure
                             'Jinja' => '
 {{ eko.icf_02.StatusBadge("Expired", status = "error") }}
 {{ eko.icf_02.StatusBadge("Running", status = "info", active = True, prefix = "Procedure: ") }}
+                            ',
+                            'React' => '
+import { StatusBadge } from "@eko-instruments/design-system/react/icf-02";
+
+<StatusBadge label="Expired" status="error" />
+{/* Re-render with new props to update it live (e.g. while polling) */}
+<StatusBadge label={procedure.label} status={procedure.status} active={procedure.running} prefix="Procedure: " />
                             ',
                             'JavaScript' => '
 // Update a badge live (e.g. while polling): the same markup the components write
@@ -2232,6 +2559,35 @@ document.addEventListener("ekoq-table-sort", (event) => {
 });
 </script>
                             ',
+                            'React' => '
+"use client";
+// In the app: import "@eko-instruments/design-system/addons/eko-q/css/eko-q.css" once, after the core CSS
+import { Table } from "@eko-instruments/design-system/react/eko-q";
+
+<Table
+    columns={{
+        name: "Sensor Name",
+        model: "Sensor Model",
+        latitude: "Latitude",
+        altitude: "Altitude",
+        actions: { label: "Actions", sortable: false },
+    }}
+    rows={sensors.map((sensor) => ({
+        name: { text: sensor.name, url: `/sensors/${sensor.id}` },
+        model: sensor.model,
+        latitude: { text: sensor.latitudeText, sort: sensor.latitude },   // sorts by the signed number
+        altitude: `${sensor.altitude} m`,
+        actions: { actions: [
+            { label: "Sensor information", icon: "info-outline", url: `/sensors/${sensor.id}` },
+            { label: "More actions", icon: "ellipsis-v-solid", attributes: { onClick: () => openMenu(sensor.id) } },
+        ] },
+    }))}
+    sort="name"                   // React sorts the rows itself; sortDirection="descending" reverses it
+    label="Sensors"
+    emptyHtml={<>No sensors yet. <a className="link" href="/sensors/new">Add one</a>.</>}
+    onSort={({ column, direction }) => saveSorting(column, direction)}
+/>
+                            ',
                         ]); ?>
 
                         <?php printFigure('18.3', 'Location cards: the site name links to the site, the info and more icons are its actions, and the rows give its position. Without a <code>url</code> the title is plain text; empty rows are left out.', function () {
@@ -2287,6 +2643,20 @@ echo new LocationCard(
     ],
     heading_level = 3
 ) }}
+                            ',
+                            'React' => '
+import { LocationCard } from "@eko-instruments/design-system/react/eko-q";
+
+<LocationCard
+    title="Belgium"
+    url="/sites/belgium"
+    rows={{ "Latitude": "49.8411° (N)", "Longitude": "10.2981° (E)", "Altitude": "10 m" }}
+    actions={[
+        { label: "Site information", icon: "info-outline", url: "/sites/belgium/info" },
+        { label: "More actions", icon: "ellipsis-v-solid", attributes: { onClick: () => openMenu("belgium") } },
+    ]}
+    headingLevel={3}
+/>
                             ',
                         ]); ?>
 
@@ -2344,6 +2714,25 @@ document.getElementById("delete-sensor").addEventListener("ekoq-modal-close", (e
 });
 </script>
                             ',
+                            'React' => '
+"use client";
+import { Button } from "@eko-instruments/design-system/react";
+import { Modal } from "@eko-instruments/design-system/react/eko-q";
+
+{/* Any element with data-ekoq-modal-open opens the modal with that id */}
+<Button label="Delete sensor" attributes={{ "data-ekoq-modal-open": "delete-sensor" }} />
+
+<Modal
+    id="delete-sensor"
+    type="warning"
+    title="Delete this sensor?"
+    message="Deleting the sensor erases all data, analyses and reports for it."
+    // The button value arrives as the result: "yes", "no", or "" when the modal was dismissed
+    onClose={(result) => { if (result === "yes") deleteSensor(); }}
+/>
+
+{/* Or open it from code: document.getElementById("delete-sensor").ekoqModal.open() */}
+                            ',
                         ]); ?>
                     </div>
                     <?php printStates([
@@ -2370,7 +2759,7 @@ document.getElementById("delete-sensor").addEventListener("ekoq-modal-close", (e
         <div class="sc-wrap">
             <div>
                 <h2>Using the system</h2>
-                <p>In PHP, require Composer's <code>vendor/autoload.php</code> and import the components you need, tell <code>DesignSystem::setBaseUrl()</code> where the design system's files are served from, and print <code>DesignSystem::stylesheet()</code> and <code>DesignSystem::scripts()</code> in the page head. In Flask, call <code>EkoDesignSystem(app)</code> once and use <code>{{ eko.stylesheet() }}</code>, <code>{{ eko.scripts() }}</code> and <code>{{ eko.Button(...) }}</code> in your templates. Then create the components where they should appear, passing icons by name (e.g., <code>"envelope-outline"</code>). The README explains every argument.</p>
+                <p>In PHP, require Composer's <code>vendor/autoload.php</code> and import the components you need, tell <code>DesignSystem::setBaseUrl()</code> where the design system's files are served from, and print <code>DesignSystem::stylesheet()</code> and <code>DesignSystem::scripts()</code> in the page head. In Flask, call <code>EkoDesignSystem(app)</code> once and use <code>{{ eko.stylesheet() }}</code>, <code>{{ eko.scripts() }}</code> and <code>{{ eko.Button(...) }}</code> in your templates. In React (Next.js), install the npm package, import its CSS once, copy the icons with <code>eko-publish-icons</code> and import the components from <code>@eko-instruments/design-system/react</code> (addons from <code>…/react/eko-q</code> and so on); their props are the PHP argument names. Then create the components where they should appear, passing icons by name (e.g., <code>"envelope-outline"</code>). The README explains every argument.</p>
             </div>
             <div>
                 <h2>Changing the look</h2>
