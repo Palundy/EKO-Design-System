@@ -1,0 +1,33 @@
+[
+    { "component": "Addons\\EkoData\\StatusTracker", "props": { "title": "Deployment status", "steps": [{ "label": "Release published" }] } },
+    { "component": "Addons\\EkoData\\StatusTracker", "props": {
+        "title": "Deployment status",
+        "description": "Track the deployment pipeline for this release.",
+        "icon": "list-ul-solid",
+        "headingLevel": 3,
+        "attributes": { "id": "deployment-status", "class": "my-tracker", "data-live": true, "hidden": false },
+        "steps": [
+            { "label": "Release published", "status": "done", "detail": "2026-11-27, 11:47:27" },
+            { "label": "Workflow: Image build done", "status": "active", "detail": "" },
+            { "label": "Deployment done!", "status": "pending" }
+        ]
+    } },
+    { "component": "Addons\\EkoData\\StatusTracker", "props": {
+        "title": "<b>Escaped</b> & \"quoted\"",
+        "icon": "/images/it's-mine.svg",
+        "steps": [
+            { "label": "Built", "status": "done" },
+            { "label": "Tests <failed>", "status": "error", "detail": "3 of 120 tests failed" },
+            { "label": "Released", "status": null }
+        ]
+    } },
+    { "component": "Addons\\EkoData\\StatusTracker", "props": { "title": "", "steps": [{ "label": "Step" }] } },
+    { "component": "Addons\\EkoData\\StatusTracker", "props": { "title": "Status", "steps": [] } },
+    { "component": "Addons\\EkoData\\StatusTracker", "props": { "title": "Status", "steps": [{ "label": "Step" }], "headingLevel": 7 } },
+    { "component": "Addons\\EkoData\\StatusTracker", "props": { "title": "Status", "steps": [{ "label": "Step" }], "headingLevel": "2" } },
+    { "component": "Addons\\EkoData\\StatusTracker", "props": { "title": "Status", "steps": [{ "label": "Step" }], "action": "Verify" } },
+    { "component": "Addons\\EkoData\\StatusTracker", "props": { "title": "Status", "steps": [{ "status": "done" }] } },
+    { "component": "Addons\\EkoData\\StatusTracker", "props": { "title": "Status", "steps": ["Step"] } },
+    { "component": "Addons\\EkoData\\StatusTracker", "props": { "title": "Status", "steps": [{ "label": "Step", "time": "now" }] } },
+    { "component": "Addons\\EkoData\\StatusTracker", "props": { "title": "Status", "steps": [{ "label": "Step", "status": "busy" }] } }
+]

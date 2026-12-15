@@ -1,0 +1,21 @@
+[
+    { "component": "Cards\\ContactCard", "props": { "first": "Palau van Helden" } },
+    { "component": "Cards\\ContactCard", "props": { "first": "Palau van Helden", "second": "EKO Instruments B.V.", "third": "Developer", "email": "info@eko-instruments.com", "phone": "+31 (0)70 305-0117", "website": "www.eko-instruments.com", "image": "/assets/images/palau.jpg", "button": "Contact", "buttonIcon": "envelope-outline", "buttonAttributes": { "id": "contact-palau", "data-contact": "palau", "data-flag": true, "data-off": false, "data-none": null } } },
+    { "component": "Cards\\ContactCard", "props": { "first": "Sales", "phone": "+31 70 3050117", "button": "Call us", "buttonIcon": "call-outline" } },
+    { "component": "Cards\\ContactCard", "props": { "first": "Sales", "phone": "  070 (0)305 0117  " } },
+    { "component": "Cards\\ContactCard", "props": { "first": "Sales", "phone": "(+31) 70-305-0117" } },
+    { "component": "Cards\\ContactCard", "props": { "first": "Sales", "website": "https://www.eko-instruments.com" } },
+    { "component": "Cards\\ContactCard", "props": { "first": "Sales", "website": "HTTP://EKO.example" } },
+    { "component": "Cards\\ContactCard", "props": { "first": "Sales", "website": " eko-instruments.com/contact " } },
+    { "component": "Cards\\ContactCard", "props": { "first": "Sales", "website": "ftp://eko.example" } },
+    { "component": "Cards\\ContactCard", "props": { "first": "Sales", "email": " sales@eko.example " } },
+    { "component": "Cards\\ContactCard", "props": { "first": "Sales", "email": "", "phone": "", "website": null, "second": "", "third": "" } },
+    { "component": "Cards\\ContactCard", "props": { "first": "Sales", "image": "/a.jpg", "imageAlt": "" } },
+    { "component": "Cards\\ContactCard", "props": { "first": "Sales", "image": "/a.jpg", "imageAlt": "Our sales team" } },
+    { "component": "Cards\\ContactCard", "props": { "first": "Sales", "button": "Mail", "buttonAttributes": { "class": "ignored", "type": "submit", "aria-label": "Mail sales" } } },
+    { "component": "Cards\\ContactCard", "props": { "first": "Sales", "button": "Own icon", "buttonIcon": "/images/it's-mine.svg" } },
+    { "component": "Cards\\ContactCard", "props": { "first": "Sales", "buttonIcon": "call-outline" } },
+    { "component": "Cards\\ContactCard", "props": { "first": "<b>Escaped</b> & \"quoted\"", "email": "a&b@example.com" } },
+    { "component": "Cards\\ContactCard", "props": { "first": "" } },
+    { "component": "Cards\\ContactCard", "props": { "first": null } }
+]

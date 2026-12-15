@@ -1,0 +1,23 @@
+[
+    { "component": "Fields\\DateField", "props": { "label": "Installation date", "name": "installed" } },
+    { "component": "Fields\\DateField", "props": { "label": "Installation date", "name": "installed", "value": "2020-08-15" } },
+    { "component": "Fields\\DateField", "props": { "label": "Calibration date", "name": "calibrated", "min": "2020-01-01", "max": "2025-12-31", "required": true } },
+    { "component": "Fields\\DateField", "props": { "label": "Date", "name": "date", "state": "error", "info": "Pick a date." } },
+    { "component": "Fields\\DateField", "props": { "label": "Date", "name": "date", "state": "success", "info": "Fine.", "value": "2024-02-29" } },
+    { "component": "Fields\\DateField", "props": { "label": "Date", "id": "date-id", "name": "date", "state": "disabled", "value": "2025-03-01" } },
+    { "component": "Fields\\DateField", "props": { "label": "Date", "name": "date", "value": "", "min": null, "max": "" } },
+    { "component": "Fields\\DateField", "props": { "label": "Date", "name": "date", "attributes": { "title": "Pick a day", "class": "own", "data-x": true } } },
+    { "component": "Fields\\DateField", "props": { "label": "<b>Date</b> & 'x'", "name": "date", "info": "<i>info</i>" } },
+    { "component": "Fields\\DateField", "props": { "label": "Bad", "name": "bad", "value": "2025-02-30" } },
+    { "component": "Fields\\DateField", "props": { "label": "Bad", "name": "bad", "value": "2023-02-29" } },
+    { "component": "Fields\\DateField", "props": { "label": "Bad", "name": "bad", "value": "2025-13-01" } },
+    { "component": "Fields\\DateField", "props": { "label": "Bad", "name": "bad", "value": "0000-01-01" } },
+    { "component": "Fields\\DateField", "props": { "label": "Bad", "name": "bad", "value": "15-08-2020" } },
+    { "component": "Fields\\DateField", "props": { "label": "Bad", "name": "bad", "value": "2020-8-15" } },
+    { "component": "Fields\\DateField", "props": { "label": "Bad", "name": "bad", "min": "yesterday" } },
+    { "component": "Fields\\DateField", "props": { "label": "Bad", "name": "bad", "max": "2025-04-31" } },
+    { "component": "Fields\\DateField", "props": { "label": "Bad", "name": "bad", "value": "2025-01-01\n" } },
+    { "component": "Fields\\DateField", "props": { "label": "Bad", "name": "bad", "state": "busy", "value": "bad" } },
+    { "component": "Fields\\DateField", "props": { "label": "Bad", "name": "bad", "state": "busy" } },
+    { "component": "Fields\\DateField", "props": { "label": "No id" } }
+]

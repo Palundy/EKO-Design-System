@@ -1,0 +1,14 @@
+[
+    { "component": "Toggles\\Toggle", "props": { "name": "view", "options": [ { "label": "Grid", "icon": "grid-outline" }, { "label": "List", "icon": "list-format-outline-1" } ] } },
+    { "component": "Toggles\\Toggle", "props": { "name": "view", "value": "list", "label": "View", "options": [ { "label": "Grid", "value": "grid" }, { "label": "List", "value": "list" }, { "label": "Map", "value": "map", "disabled": true } ] } },
+    { "component": "Toggles\\Toggle", "props": { "name": "count", "value": 2, "options": [ { "label": "One", "value": 1 }, { "label": "Two", "value": 2 }, { "label": "Empty value", "value": "" } ] } },
+    { "component": "Toggles\\Toggle", "props": { "name": "x", "label": "", "attributes": { "class": "my-toggle", "id": "t1", "data-flag": true, "data-off": false }, "options": [ { "label": "A", "attributes": { "aria-describedby": "hint", "data-x": "1" } }, { "label": "B", "attributes": { "class": "own-input", "disabled": true } } ] } },
+    { "component": "Toggles\\Toggle", "props": { "name": "x", "attributes": { "class": "" }, "options": [ { "label": "<A> & 'B'", "icon": "/icons/it's.svg" }, { "label": "\"C\"", "icon": "" } ] } },
+    { "component": "Toggles\\Toggle", "props": { "name": "x", "options": [ { "label": "Only" } ] } },
+    { "component": "Toggles\\Toggle", "props": { "name": "x", "options": null } },
+    { "component": "Toggles\\Toggle", "props": { "name": "", "options": [ { "label": "A" }, { "label": "B" } ] } },
+    { "component": "Toggles\\Toggle", "props": { "name": "x", "options": [ { "label": "A" }, { "value": "b" } ] } },
+    { "component": "Toggles\\Toggle", "props": { "name": "x", "options": [ { "label": "A" }, "B" ] } },
+    { "component": "Toggles\\Toggle", "props": { "name": "x", "options": [ { "label": "A" }, { "label": "B", "value": "A" } ] } },
+    { "component": "Toggles\\Toggle", "props": { "name": "x", "value": "C", "options": [ { "label": "A" }, { "label": "B" } ] } }
+]

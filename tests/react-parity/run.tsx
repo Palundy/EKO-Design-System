@@ -117,6 +117,9 @@ function canonical(node: Node, depth = 0): string {
     const indent = "  ".repeat(depth);
     if (node.nodeName === "#text") return `${indent}${JSON.stringify(node.value)}\n`;
     if (node.nodeName === "#comment") return "";
+    // React 19 adds `<link rel="preload" as="image">` for every eager `<img>`; in a page it goes into <head>, so it is not the component's HTML
+    if (node.tagName === "link" && node.attrs?.some(({ name, value }) => name === "rel" && value === "preload")
+        && node.attrs.some(({ name, value }) => name === "as" && value === "image")) return "";
     const children = (node.content ?? node).childNodes ?? [];
     if (!node.tagName) return children.map((child) => canonical(child, depth)).join("");
     const attributes = (node.attrs ?? [])

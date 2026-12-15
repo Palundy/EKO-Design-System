@@ -1,0 +1,11 @@
+[
+    { "component": "Navigation\\Breadcrumb", "props": { "items": { "Home": "/", "Pyranometers": "/pyranometers", "MS-80SH": "/products/ms-80sh", "Talk to an Expert": null } } },
+    { "component": "Navigation\\Breadcrumb", "props": { "items": { "Home": "/", "Current with link": "/current" }, "label": "You are here" } },
+    { "component": "Navigation\\Breadcrumb", "props": { "items": { "Home": "/", "Empty url": "", "Last": "" } } },
+    { "component": "Navigation\\Breadcrumb", "props": { "items": ["Only labels", "Second"] } },
+    { "component": "Navigation\\Breadcrumb", "props": { "items": ["Single"] } },
+    { "component": "Navigation\\Breadcrumb", "props": { "items": { "<b>Tom & \"Jerry\"</b>": "/a?b=1&c='2'" }, "label": "It's <here>" } },
+    { "component": "Navigation\\Breadcrumb", "props": { "items": [] } },
+    { "component": "Navigation\\Breadcrumb", "props": { "items": {} } },
+    { "component": "Navigation\\Breadcrumb", "props": { "items": null } }
+]

@@ -1,0 +1,12 @@
+[
+    { "component": "Accordion", "props": { "items": [ { "title": "What is a pyranometer?", "content": "An instrument that measures solar radiation.", "open": true }, { "title": "Two paragraphs", "content": ["First.", "", "Second."] } ] } },
+    { "component": "Accordion", "props": { "numbered": true, "name": "faq", "items": [ { "title": "Html only", "html": "<p>Ask <a href=\"/contact\">our team</a>.</p>" }, { "title": "Both", "content": "Text & <escaped>", "html": "<ul><li>Trusted</li></ul>" } ] } },
+    { "component": "Accordion", "props": { "name": "", "attributes": { "class": "my-faq", "id": "faq", "data-flag": true, "data-off": false }, "items": [ { "title": "<b>Tom</b> & 'Jerry'", "content": 42, "open": false } ] } },
+    { "component": "Accordion", "props": { "numbered": false, "attributes": { "class": "" }, "items": [ { "title": "Open not true", "content": "x", "open": 1 } ] } },
+    { "component": "Accordion", "props": { "items": [] } },
+    { "component": "Accordion", "props": { "items": null } },
+    { "component": "Accordion", "props": { "items": [ { "content": "No title" } ] } },
+    { "component": "Accordion", "props": { "items": [ "Just text" ] } },
+    { "component": "Accordion", "props": { "items": [ { "title": "Empty", "content": "", "html": "" } ] } },
+    { "component": "Accordion", "props": { "items": [ { "title": "Ok", "content": "x" }, { "title": "Empty list", "content": [] } ] } }
+]

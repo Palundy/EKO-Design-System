@@ -1,0 +1,19 @@
+[
+    { "component": "Cards\\ApplicationCard", "props": { "title": "Solar Energy" } },
+    { "component": "Cards\\ApplicationCard", "props": { "title": "Solar Energy", "description": "Resource assessment, performance monitoring and plant optimization.", "image": "/assets/images/solar-energy.jpg", "cta": "Learn More", "ctaUrl": "/applications/solar-energy" } },
+    { "component": "Cards\\ApplicationCard", "props": { "title": "Solar Energy", "image": "/assets/images/solar-energy.jpg", "imageAlt": "Solar panels in a field" } },
+    { "component": "Cards\\ApplicationCard", "props": { "title": "Solar Energy", "image": null } },
+    { "component": "Cards\\ApplicationCard", "props": { "title": "Solar Energy", "image": "" } },
+    { "component": "Cards\\ApplicationCard", "props": { "title": "Solar Energy", "image": false, "description": "" } },
+    { "component": "Cards\\ApplicationCard", "props": { "title": "Solar Energy", "headingLevel": 2 } },
+    { "component": "Cards\\ApplicationCard", "props": { "title": "Solar Energy", "headingLevel": 6 } },
+    { "component": "Cards\\ApplicationCard", "props": { "title": "Solar Energy", "ctaUrl": "/ignored" } },
+    { "component": "Cards\\ApplicationCard", "props": { "title": "<b>Escaped</b> & \"quoted\"", "description": "<p>", "cta": "<i>", "ctaUrl": "/?a=1&b=2" } },
+    { "component": "Cards\\ApplicationCard", "props": { "title": "" } },
+    { "component": "Cards\\ApplicationCard", "props": { "title": "Solar Energy", "headingLevel": 1 } },
+    { "component": "Cards\\ApplicationCard", "props": { "title": "Solar Energy", "headingLevel": 7 } },
+    { "component": "Cards\\ApplicationCard", "props": { "title": "Solar Energy", "headingLevel": "3" } },
+    { "component": "Cards\\ApplicationCard", "props": { "title": "Solar Energy", "headingLevel": null } },
+    { "component": "Cards\\ApplicationCard", "props": { "title": "Solar Energy", "cta": "Learn More" } },
+    { "component": "Cards\\ApplicationCard", "props": { "title": "Solar Energy", "cta": "Learn More", "ctaUrl": "" } }
+]

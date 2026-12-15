@@ -1,0 +1,13 @@
+[
+    { "component": "Cards\\IndustryCard", "props": { "title": "Solar Energy" } },
+    { "component": "Cards\\IndustryCard", "props": { "title": "Solar Energy", "description": "Precision instruments for solar resource assessment and PV performance monitoring.", "image": "/assets/images/solar-energy.jpg", "url": "/industries/solar-energy" } },
+    { "component": "Cards\\IndustryCard", "props": { "title": "Solar Energy", "image": "/assets/images/solar-energy.jpg", "imageAlt": "Solar panels" } },
+    { "component": "Cards\\IndustryCard", "props": { "title": "Solar Energy", "image": null, "url": "" } },
+    { "component": "Cards\\IndustryCard", "props": { "title": "Solar Energy", "image": false, "url": "/industries/solar-energy" } },
+    { "component": "Cards\\IndustryCard", "props": { "title": "Solar Energy", "headingLevel": 2 } },
+    { "component": "Cards\\IndustryCard", "props": { "title": "Solar Energy", "headingLevel": 5 } },
+    { "component": "Cards\\IndustryCard", "props": { "title": "<b>Escaped</b> & 'quoted'", "url": "/?a=1&b=\"2\"" } },
+    { "component": "Cards\\IndustryCard", "props": { "title": null } },
+    { "component": "Cards\\IndustryCard", "props": { "title": "Solar Energy", "headingLevel": 1 } },
+    { "component": "Cards\\IndustryCard", "props": { "title": "Solar Energy", "headingLevel": 3.5 } }
+]

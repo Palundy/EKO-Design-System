@@ -1,0 +1,22 @@
+[
+    { "component": "Addons\\Icf02\\Pincode", "props": {} },
+    { "component": "Addons\\Icf02\\Pincode", "props": {
+        "title": "ICF-02 · Unit 005",
+        "logo": "/static/images/eko-logo.svg",
+        "logoAlt": "EKO Instruments",
+        "length": 6,
+        "autoSubmit": true,
+        "message": "Type your <code> & press Enter",
+        "link": "Change pincode",
+        "label": "Log in",
+        "attributes": { "id": "login", "class": "my-pincode", "data-x": true, "hidden": false }
+    } },
+    { "component": "Addons\\Icf02\\Pincode", "props": { "state": "error", "length": 5, "errorMessage": "Nope. Try again.", "link": "Forgot it?", "linkUrl": "/forgot?a=1&b=2" } },
+    { "component": "Addons\\Icf02\\Pincode", "props": { "state": "unlocked", "length": 8, "unlockedMessage": "Welcome", "submitLabel": "Go", "deleteLabel": "Erase", "message": "" } },
+    { "component": "Addons\\Icf02\\Pincode", "props": { "state": "locked", "length": 4, "autoSubmit": false, "logo": "" } },
+    { "component": "Addons\\Icf02\\Pincode", "props": { "title": "" } },
+    { "component": "Addons\\Icf02\\Pincode", "props": { "length": 3 } },
+    { "component": "Addons\\Icf02\\Pincode", "props": { "length": "4" } },
+    { "component": "Addons\\Icf02\\Pincode", "props": { "state": "open" } },
+    { "component": "Addons\\Icf02\\Pincode", "props": { "linkUrl": "/forgot" } }
+]

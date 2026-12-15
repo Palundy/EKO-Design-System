@@ -1,0 +1,47 @@
+[
+    { "component": "Addons\\EkoQ\\Modal", "props": { "id": "delete-sensor", "title": "Delete this sensor?" } },
+    { "component": "Addons\\EkoQ\\Modal", "props": {
+        "id": "delete-sensor",
+        "title": "Delete this sensor?",
+        "type": "warning",
+        "message": "Deleting the sensor erases all data, analyses & reports for it.",
+        "open": true,
+        "headingLevel": 3,
+        "closeLabel": "Close this",
+        "attributes": { "class": "my-modal", "data-x": true, "hidden": false }
+    } },
+    { "component": "Addons\\EkoQ\\Modal", "props": {
+        "id": "saved",
+        "title": "Saved",
+        "type": "success",
+        "message": ["The sensor was saved.", "<b>Not bold</b>"],
+        "html": "<ul><li>Sensor 34</li></ul>",
+        "icon": "info-outline"
+    } },
+    { "component": "Addons\\EkoQ\\Modal", "props": { "id": "failed", "title": "Could not save", "type": "error", "html": "<p>Try <a class=\"link\" href=\"/help\">again</a>.</p>", "actions": [] } },
+    { "component": "Addons\\EkoQ\\Modal", "props": { "id": "empty", "title": "Nothing", "type": "error", "message": [], "html": "" } },
+    { "component": "Addons\\EkoQ\\Modal", "props": { "id": "msg", "title": "Message", "type": "success", "message": "" } },
+    { "component": "Addons\\EkoQ\\Modal", "props": {
+        "id": "choose",
+        "title": "Choose",
+        "open": false,
+        "actions": [
+            { "label": "Cancel" },
+            { "label": "Archive", "value": "archive", "style": "positive", "icon": "trash-outline" },
+            { "label": "Delete", "value": "delete", "style": "destructive", "state": "negative", "attributes": { "id": "delete-button", "data-track": true } },
+            { "label": "Empty value", "value": "" },
+            { "label": "Own class", "value": "own", "attributes": { "class": "my-own-class" } }
+        ]
+    } },
+    { "component": "Addons\\EkoQ\\Modal", "props": { "id": "", "title": "X" } },
+    { "component": "Addons\\EkoQ\\Modal", "props": { "id": "x", "title": "" } },
+    { "component": "Addons\\EkoQ\\Modal", "props": { "id": "x", "title": "X", "type": "info" } },
+    { "component": "Addons\\EkoQ\\Modal", "props": { "id": "x", "title": "X", "headingLevel": 9 } },
+    { "component": "Addons\\EkoQ\\Modal", "props": { "id": "x", "title": "X", "headingLevel": "2" } },
+    { "component": "Addons\\EkoQ\\Modal", "props": { "id": "x", "title": "X", "actions": "yes" } },
+    { "component": "Addons\\EkoQ\\Modal", "props": { "id": "x", "title": "X", "actions": [{ "value": "yes" }] } },
+    { "component": "Addons\\EkoQ\\Modal", "props": { "id": "x", "title": "X", "actions": ["Yes"] } },
+    { "component": "Addons\\EkoQ\\Modal", "props": { "id": "x", "title": "X", "actions": [{ "label": "Yes", "size": "large" }] } },
+    { "component": "Addons\\EkoQ\\Modal", "props": { "id": "x", "title": "X", "actions": [{ "label": "Yes", "style": "purple" }, { "label": "" }] } },
+    { "component": "Addons\\EkoQ\\Modal", "props": { "id": "x", "title": "X", "actions": [{ "label": "Yes", "state": "busy" }] } }
+]

@@ -1,0 +1,22 @@
+[
+    { "component": "Fields\\DateRange", "props": { "label": "Period of Analysis", "name": "period" } },
+    { "component": "Fields\\DateRange", "props": { "label": "Period of Analysis", "name": "period", "startValue": "2025-03-03", "endValue": "2025-03-14" } },
+    { "component": "Fields\\DateRange", "props": { "label": "Measurement period", "name": "period", "max": "2025-12-31", "min": "2020-01-01", "required": true, "labelHidden": false } },
+    { "component": "Fields\\DateRange", "props": { "label": "Period", "name": "period", "state": "error", "info": "The period is too long." } },
+    { "component": "Fields\\DateRange", "props": { "label": "Period", "name": "period", "state": "success", "info": "OK", "startValue": "2025-01-01", "endValue": "2025-01-01" } },
+    { "component": "Fields\\DateRange", "props": { "label": "Period", "name": "period", "state": "disabled", "info": "Locked." } },
+    { "component": "Fields\\DateRange", "props": { "label": "Period", "id": "range", "name": "period", "startLabel": "From", "endLabel": "Until", "startName": "from", "endName": "until" } },
+    { "component": "Fields\\DateRange", "props": { "label": "Period", "id": "range" } },
+    { "component": "Fields\\DateRange", "props": { "label": "Period", "id": "", "name": "period", "info": "" } },
+    { "component": "Fields\\DateRange", "props": { "label": "Period", "name": "period", "attributes": { "class": "own-range", "data-test": "yes", "aria-describedby": "elsewhere" } } },
+    { "component": "Fields\\DateRange", "props": { "label": "Period", "name": "period", "attributes": { "class": "", "role": "region" } } },
+    { "component": "Fields\\DateRange", "props": { "label": "<b>Period</b> & 'x'", "name": "period", "info": "<i>info</i>", "startLabel": "<s>Start</s>" } },
+    { "component": "Fields\\DateRange", "props": { "label": "", "name": "period" } },
+    { "component": "Fields\\DateRange", "props": { "label": "Period", "name": "period", "state": "warning" } },
+    { "component": "Fields\\DateRange", "props": { "label": "Period" } },
+    { "component": "Fields\\DateRange", "props": { "label": "Period", "name": "period", "startValue": "2025-03-14", "endValue": "2025-03-03" } },
+    { "component": "Fields\\DateRange", "props": { "label": "Period", "name": "period", "startValue": "2025-02-30" } },
+    { "component": "Fields\\DateRange", "props": { "label": "Period", "name": "period", "endValue": "nope" } },
+    { "component": "Fields\\DateRange", "props": { "label": "Period", "name": "period", "min": "2025/01/01" } },
+    { "component": "Fields\\DateRange", "props": { "label": "Period", "name": "period", "max": "2025-00-10" } }
+]

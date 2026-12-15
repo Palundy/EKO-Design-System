@@ -1,0 +1,16 @@
+[
+    { "component": "Fields\\Search", "props": { "name": "q" } },
+    { "component": "Fields\\Search", "props": { "label": "Search products", "name": "q", "placeholder": "Product name or model", "labelHidden": false } },
+    { "component": "Fields\\Search", "props": { "name": "q", "value": "MS-80", "required": true, "info": "Type a model." } },
+    { "component": "Fields\\Search", "props": { "name": "q", "state": "error", "info": "No results." } },
+    { "component": "Fields\\Search", "props": { "name": "q", "state": "success" } },
+    { "component": "Fields\\Search", "props": { "name": "q", "state": "disabled" } },
+    { "component": "Fields\\Search", "props": { "label": "Filter", "name": "filter", "button": false, "placeholder": null } },
+    { "component": "Fields\\Search", "props": { "name": "q", "icon": "envelope-outline" } },
+    { "component": "Fields\\Search", "props": { "name": "q", "icon": "/images/it's-mine.svg" } },
+    { "component": "Fields\\Search", "props": { "name": "q", "icon": null } },
+    { "component": "Fields\\Search", "props": { "id": "site-search", "name": "q", "attributes": { "autocomplete": "off", "class": "own", "data-filter": "list" } } },
+    { "component": "Fields\\Search", "props": { "label": "<b>Find</b> & \"go\"", "name": "q", "value": "a<b>" } },
+    { "component": "Fields\\Search", "props": { "name": "q", "state": "hidden" } },
+    { "component": "Fields\\Search", "props": {} }
+]

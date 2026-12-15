@@ -1,0 +1,21 @@
+[
+    { "component": "Cards\\ArticleCard", "props": { "title": "How to choose the right pyranometer" } },
+    { "component": "Cards\\ArticleCard", "props": { "title": "How to choose the right pyranometer", "url": "https://www.eko-instruments.com/blog/choosing-a-pyranometer", "tag": "Instruments", "description": "A short introduction to the ISO 9060 classes and what they mean for your project.", "image": "/assets/images/blog/pyranometer.jpg", "readTime": "6 minutes read", "share": true } },
+    { "component": "Cards\\ArticleCard", "props": { "title": "Rock 'n' roll & (sun)light: 100% *real* ~ \"news\"!", "url": "https://example.com/a b?x=1&y=ü#top", "share": true } },
+    { "component": "Cards\\ArticleCard", "props": { "title": "Only sharing", "url": "https://example.com/post", "share": true, "image": false } },
+    { "component": "Cards\\ArticleCard", "props": { "title": "Only the reading time", "readTime": "3 minutes read", "image": "/a.jpg", "imageAlt": "A pyranometer" } },
+    { "component": "Cards\\ArticleCard", "props": { "title": "Empty parts", "readTime": "", "tag": "", "description": "", "url": "", "image": "" } },
+    { "component": "Cards\\ArticleCard", "props": { "title": "Clickable", "url": "/blog/clickable", "link": "card" } },
+    { "component": "Cards\\ArticleCard", "props": { "title": "Clickable and shared", "url": "https://example.com/blog/clickable", "link": "card", "share": true, "readTime": "2 minutes read", "tag": "News", "headingLevel": 2 } },
+    { "component": "Cards\\ArticleCard", "props": { "title": "Title link", "url": "/blog/title", "link": "title", "headingLevel": 4 } },
+    { "component": "Cards\\ArticleCard", "props": { "title": "Heading six", "headingLevel": 6, "share": false } },
+    { "component": "Cards\\ArticleCard", "props": { "title": "" } },
+    { "component": "Cards\\ArticleCard", "props": { "title": "Bad level", "headingLevel": 0 } },
+    { "component": "Cards\\ArticleCard", "props": { "title": "Bad level", "headingLevel": true } },
+    { "component": "Cards\\ArticleCard", "props": { "title": "No url to share", "share": true } },
+    { "component": "Cards\\ArticleCard", "props": { "title": "Empty url to share", "share": true, "url": "" } },
+    { "component": "Cards\\ArticleCard", "props": { "title": "Bad link", "link": "image" } },
+    { "component": "Cards\\ArticleCard", "props": { "title": "Bad link", "link": null } },
+    { "component": "Cards\\ArticleCard", "props": { "title": "Clickable without url", "link": "card" } },
+    { "component": "Cards\\ArticleCard", "props": { "title": "Validation order", "share": true, "link": "image", "headingLevel": 9 } }
+]

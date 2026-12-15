@@ -1,0 +1,18 @@
+[
+    { "component": "Fields\\Dropdown", "props": { "label": "Product of interest", "name": "product", "options": { "ms-80sh": "MS-80SH", "ms-80": "MS-80" } } },
+    { "component": "Fields\\Dropdown", "props": { "label": "Product of interest", "name": "product", "options": { "ms-80sh": "MS-80SH", "ms-80": "MS-80" }, "value": "ms-80", "required": true } },
+    { "component": "Fields\\Dropdown", "props": { "label": "Product", "name": "product", "options": { "a": "A", "b": "B" }, "placeholder": null } },
+    { "component": "Fields\\Dropdown", "props": { "label": "Product", "name": "product", "options": { "a": "A", "b": "B" }, "placeholder": "Choose a product", "value": "b" } },
+    { "component": "Fields\\Dropdown", "props": { "label": "Product", "name": "product", "options": { "a": "A", "b": "B" }, "value": "unknown" } },
+    { "component": "Fields\\Dropdown", "props": { "label": "Product", "name": "product", "options": { "a": "A", "b": "B" }, "value": "" } },
+    { "component": "Fields\\Dropdown", "props": { "label": "Position", "name": "position", "options": ["First", "Second", "Third"], "value": 1 } },
+    { "component": "Fields\\Dropdown", "props": { "label": "Position", "name": "position", "options": ["First", "Second"], "value": "0", "placeholder": null } },
+    { "component": "Fields\\Dropdown", "props": { "label": "Empty", "name": "empty" } },
+    { "component": "Fields\\Dropdown", "props": { "label": "Country", "id": "country-select", "name": "country", "options": { "nl": "Netherlands" }, "state": "error", "info": "Pick a country." } },
+    { "component": "Fields\\Dropdown", "props": { "label": "Country", "name": "country", "options": { "nl": "Netherlands" }, "state": "success", "info": "OK" } },
+    { "component": "Fields\\Dropdown", "props": { "label": "Country", "name": "country", "options": { "nl": "Netherlands" }, "state": "disabled", "value": "nl" } },
+    { "component": "Fields\\Dropdown", "props": { "label": "Attrs", "name": "attrs", "options": { "x": "X" }, "attributes": { "class": "own", "data-reload": true, "autocomplete": "off" } } },
+    { "component": "Fields\\Dropdown", "props": { "label": "<b>Esc</b> & 'x'", "name": "esc", "options": { "a&b": "<i>A</i> & \"B\"" }, "placeholder": "<Select>", "value": "a&b" } },
+    { "component": "Fields\\Dropdown", "props": { "label": "Bad", "name": "bad", "state": "open" } },
+    { "component": "Fields\\Dropdown", "props": { "label": "No id", "options": { "a": "A" } } }
+]

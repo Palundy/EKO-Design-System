@@ -1,0 +1,16 @@
+[
+    { "component": "SectionHeading", "props": { "title": "Products" } },
+    { "component": "SectionHeading", "props": { "title": "Products", "link": "View all", "linkUrl": "/products" } },
+    { "component": "SectionHeading", "props": { "title": "Level one", "headingLevel": 1 } },
+    { "component": "SectionHeading", "props": { "title": "Level six", "headingLevel": 6, "link": "", "linkUrl": "" } },
+    { "component": "SectionHeading", "props": { "title": "<b>Tom</b> & 'Jerry'", "link": "\"More\"", "linkUrl": "/a?b=1&c=2" } },
+    { "component": "SectionHeading", "props": { "title": "" } },
+    { "component": "SectionHeading", "props": { "title": null } },
+    { "component": "SectionHeading", "props": { "title": "Bad", "headingLevel": 7 } },
+    { "component": "SectionHeading", "props": { "title": "Bad", "headingLevel": 0 } },
+    { "component": "SectionHeading", "props": { "title": "Bad", "headingLevel": "2" } },
+    { "component": "SectionHeading", "props": { "title": "Bad", "headingLevel": 2.5 } },
+    { "component": "SectionHeading", "props": { "title": "Bad", "headingLevel": null } },
+    { "component": "SectionHeading", "props": { "title": "Bad", "link": "View all" } },
+    { "component": "SectionHeading", "props": { "title": "Bad", "link": "View all", "linkUrl": "" } }
+]

@@ -1,0 +1,15 @@
+[
+    { "component": "Fields\\Input", "props": { "label": "Full Name", "name": "name" } },
+    { "component": "Fields\\Input", "props": { "label": "Full Name", "name": "name", "placeholder": "John Doe", "required": true } },
+    { "component": "Fields\\Input", "props": { "label": "E-mail", "name": "email", "type": "email", "state": "error", "info": "Please enter a valid e-mail address." } },
+    { "component": "Fields\\Input", "props": { "label": "E-mail", "name": "email", "type": "email", "state": "success", "info": "Looks good.", "value": "a@b.nl" } },
+    { "component": "Fields\\Input", "props": { "label": "Phone", "id": "phone-field", "name": "phone", "type": "tel", "state": "disabled", "value": "+31 70 123" } },
+    { "component": "Fields\\Input", "props": { "label": "Only an id", "id": "only-id" } },
+    { "component": "Fields\\Input", "props": { "label": "Amount", "name": "amount", "type": "number", "value": 5, "info": "" } },
+    { "component": "Fields\\Input", "props": { "label": "Attrs", "name": "attrs", "attributes": { "autocomplete": "email", "maxlength": 20, "data-test": true, "readonly": true, "title": false, "aria-label": null } } },
+    { "component": "Fields\\Input", "props": { "label": "Own class", "name": "own", "attributes": { "class": "my-input", "type": "url", "placeholder": "https://", "value": "x" }, "placeholder": "ignored" } },
+    { "component": "Fields\\Input", "props": { "label": "<b>Escaped</b> & \"quoted\" 'single'", "name": "esc", "value": "<script>&'\"", "placeholder": "a & b", "info": "<i>info</i>" } },
+    { "component": "Fields\\Input", "props": { "label": "Bad", "name": "bad", "state": "warning" } },
+    { "component": "Fields\\Input", "props": { "label": "No id" } },
+    { "component": "Fields\\Input", "props": { "label": "Empty id", "id": "", "name": "fallback" } }
+]

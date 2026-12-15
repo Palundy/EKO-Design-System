@@ -1,0 +1,19 @@
+[
+    { "component": "Cards\\ProductCard", "props": { "title": "MS-80SH" } },
+    { "component": "Cards\\ProductCard", "props": { "title": "MS-80SH", "label": "Class A", "description": "Class A pyranometer with ventilator and heater for utility-scale PV", "image": "assets/images/ms80sh.png", "table": { "ISO 9060:2018": "spectrally flat, Class A", "Warranty": "5 years", "Weight": 0.5, "Heated": true }, "cta": "View product", "ctaUrl": "/products/ms-80sh" } },
+    { "component": "Cards\\ProductCard", "props": { "title": "MS-80SH", "image": "assets/images/ms80sh.png", "imageAlt": "The MS-80SH on a mount" } },
+    { "component": "Cards\\ProductCard", "props": { "title": "MS-80SH", "image": "assets/images/ms80sh.png", "imageAlt": "" } },
+    { "component": "Cards\\ProductCard", "props": { "title": "MS-80SH", "image": "", "label": "", "description": "", "cta": "" } },
+    { "component": "Cards\\ProductCard", "props": { "title": "MS-80SH", "table": [["Warranty", "5 years"], ["Warranty", "10 years (extended)"], ["Range", "0", "2000", "W/m²"]] } },
+    { "component": "Cards\\ProductCard", "props": { "title": "MS-80SH", "table": ["first", 2, ["Own", "cells"]] } },
+    { "component": "Cards\\ProductCard", "props": { "title": "MS-80SH", "table": { "Ranges": ["Ranges", "0–2000", "W/m²"], "Output": "4–20 mA" } } },
+    { "component": "Cards\\ProductCard", "props": { "title": "MS-80SH", "table": [] } },
+    { "component": "Cards\\ProductCard", "props": { "title": "MS-80SH", "table": null } },
+    { "component": "Cards\\ProductCard", "props": { "title": "MS-80SH", "cta": "Ask us" } },
+    { "component": "Cards\\ProductCard", "props": { "title": "MS-80SH", "cta": "Ask us", "ctaUrl": "" } },
+    { "component": "Cards\\ProductCard", "props": { "title": "<b>Escaped</b> & \"quoted\" 'single'", "label": "<i>", "image": "/a\"b.png" } },
+    { "component": "Cards\\ProductCard", "props": { "title": "" } },
+    { "component": "Cards\\ProductCard", "props": { "title": null } },
+    { "component": "Cards\\ProductCard", "props": { "title": "MS-80SH", "table": { "Warranty": "5 years", "Broken": null } } },
+    { "component": "Cards\\ProductCard", "props": { "title": "MS-80SH", "table": { "Broken": { "nested": "object" } } } }
+]

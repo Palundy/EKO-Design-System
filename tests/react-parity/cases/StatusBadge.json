@@ -1,0 +1,11 @@
+[
+    { "component": "Addons\\Icf02\\StatusBadge", "props": { "label": "Idle" } },
+    { "component": "Addons\\Icf02\\StatusBadge", "props": { "label": "Running", "status": "info", "active": true, "prefix": "Procedure: " } },
+    { "component": "Addons\\Icf02\\StatusBadge", "props": { "label": "Connected", "status": "success", "active": false, "prefix": "" } },
+    { "component": "Addons\\Icf02\\StatusBadge", "props": { "label": "Scan needed", "status": "warning", "attributes": { "class": "my-badge", "id": "scan", "data-live": true, "title": null } } },
+    { "component": "Addons\\Icf02\\StatusBadge", "props": { "label": "<Expired> & 'gone'", "status": "error", "attributes": { "class": "" } } },
+    { "component": "Addons\\Icf02\\StatusBadge", "props": { "label": "Truthy only", "active": 1 } },
+    { "component": "Addons\\Icf02\\StatusBadge", "props": { "label": "" } },
+    { "component": "Addons\\Icf02\\StatusBadge", "props": { "label": [] } },
+    { "component": "Addons\\Icf02\\StatusBadge", "props": { "label": "Odd", "status": "purple" } }
+]

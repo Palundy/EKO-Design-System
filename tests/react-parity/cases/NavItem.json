@@ -1,0 +1,9 @@
+[
+    { "component": "Navigation\\NavItem", "props": { "label": "Products", "url": "/products" } },
+    { "component": "Navigation\\NavItem", "props": { "label": "Products", "url": "/products", "active": true } },
+    { "component": "Navigation\\NavItem", "props": { "label": "Products", "url": "/products", "active": false } },
+    { "component": "Navigation\\NavItem", "props": { "label": "<Tom> & 'Jerry'", "url": "/a?b=1&c=\"2\"" } },
+    { "component": "Navigation\\NavItem", "props": { "label": "", "url": "/products" } },
+    { "component": "Navigation\\NavItem", "props": { "label": "Products", "url": "" } },
+    { "component": "Navigation\\NavItem", "props": { "label": null, "url": null } }
+]

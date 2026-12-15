@@ -1,0 +1,19 @@
+[
+    { "component": "SpecTable", "props": { "rows": { "Warranty": "5 years", "Response time 95%": "< 0.5s", "Weight": 1.5, "Heated": true } } },
+    { "component": "SpecTable", "props": { "title": "Comparison", "header": ["ISO 9060:2018 Parameters", "CLASS A", "MS-80SH"], "rows": { "Response time 95%": ["< 10s", "< 0.5s"], "Zero offset": ["± 7 W/m²", "± 1 W/m²"] } } },
+    { "component": "SpecTable", "props": { "title": "Lists", "headingLevel": 4, "rows": [["Warranty", "5 years"], ["Warranty", "10 years"]] } },
+    { "component": "SpecTable", "props": { "title": "", "header": [], "headingLevel": 6, "rows": [["A", "1", "2"], { "x": "B", "y": "3", "z": "4" }] } },
+    { "component": "SpecTable", "props": { "header": null, "rows": { "Keyed list": { "a": "1", "b": "2" } } } },
+    { "component": "SpecTable", "props": { "title": "<b>Escaped</b> & 'quoted'", "rows": { "<i>Label</i>": "\"value\" & <more>" } } },
+    { "component": "SpecTable", "props": { "rows": [] } },
+    { "component": "SpecTable", "props": { "rows": {} } },
+    { "component": "SpecTable", "props": { "rows": null } },
+    { "component": "SpecTable", "props": { "rows": { "A": "1" }, "headingLevel": 1 } },
+    { "component": "SpecTable", "props": { "rows": { "A": "1" }, "headingLevel": "3" } },
+    { "component": "SpecTable", "props": { "rows": [] , "headingLevel": 7 } },
+    { "component": "SpecTable", "props": { "rows": [["Only label"]] } },
+    { "component": "SpecTable", "props": { "rows": { "Empty": [] } } },
+    { "component": "SpecTable", "props": { "rows": { "Nothing": null } } },
+    { "component": "SpecTable", "props": { "rows": { "A": "1", "B": ["2", "3"] } } },
+    { "component": "SpecTable", "props": { "rows": { "A": "1" }, "header": ["One", "Two", "Three"] } }
+]

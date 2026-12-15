@@ -1,0 +1,29 @@
+[
+    { "component": "Addons\\EkoQ\\LocationCard", "props": { "title": "Belgium" } },
+    { "component": "Addons\\EkoQ\\LocationCard", "props": {
+        "title": "Belgium",
+        "url": "/sites/belgium",
+        "rows": { "Latitude": "49.8411° (N)", "Longitude": "10.2981° (E)", "Altitude": 10, "Notes": null, "Owner": "" },
+        "actions": [
+            { "label": "Site information", "icon": "info-outline", "url": "/sites/belgium/info" },
+            { "label": "More actions", "icon": "ellipsis-v-solid", "attributes": { "class": "more", "data-menu": true, "aria-haspopup": "menu" } },
+            { "label": "Own icon", "icon": "/images/it's-mine.svg", "url": "" }
+        ],
+        "headingLevel": 2,
+        "attributes": { "id": "site-be", "class": "my-card", "hidden": false, "data-x": true }
+    } },
+    { "component": "Addons\\EkoQ\\LocationCard", "props": { "title": "<Escaped> & 'quoted'", "rows": { "A & B": "<b>x</b>" }, "attributes": { "class": "" } } },
+    { "component": "Addons\\EkoQ\\LocationCard", "props": { "title": "Empty rows", "rows": { "Notes": null } } },
+    { "component": "Addons\\EkoQ\\LocationCard", "props": { "title": "" } },
+    { "component": "Addons\\EkoQ\\LocationCard", "props": { "title": "X", "headingLevel": 0 } },
+    { "component": "Addons\\EkoQ\\LocationCard", "props": { "title": "X", "headingLevel": "3" } },
+    { "component": "Addons\\EkoQ\\LocationCard", "props": { "title": "X", "rows": "Latitude" } },
+    { "component": "Addons\\EkoQ\\LocationCard", "props": { "title": "X", "actions": "none" } },
+    { "component": "Addons\\EkoQ\\LocationCard", "props": { "title": "X", "rows": ["49.8411° (N)"] } },
+    { "component": "Addons\\EkoQ\\LocationCard", "props": { "title": "X", "rows": { "": "value" } } },
+    { "component": "Addons\\EkoQ\\LocationCard", "props": { "title": "X", "rows": { "Latitude": ["49", "N"] } } },
+    { "component": "Addons\\EkoQ\\LocationCard", "props": { "title": "X", "actions": [{ "label": "No icon" }] } },
+    { "component": "Addons\\EkoQ\\LocationCard", "props": { "title": "X", "actions": ["info"] } },
+    { "component": "Addons\\EkoQ\\LocationCard", "props": { "title": "X", "actions": [{ "label": "Info", "icon": "info-outline", "target": "_blank" }] } },
+    { "component": "Addons\\EkoQ\\LocationCard", "props": { "title": "X", "rows": { "": "value" }, "actions": [{ "label": "No icon" }] } }
+]

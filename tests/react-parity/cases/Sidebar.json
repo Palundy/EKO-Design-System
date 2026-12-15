@@ -1,0 +1,60 @@
+[
+    { "component": "Addons\\Icf02\\Sidebar", "props": {
+        "logo": "/static/images/eko-logo.svg",
+        "groups": { "Work": [{ "label": "Home", "url": "/" }] }
+    } },
+    { "component": "Addons\\Icf02\\Sidebar", "props": {
+        "logo": "/static/images/eko-logo.svg",
+        "title": "ICF-02 · Unit 005",
+        "logoAlt": "EKO Instruments",
+        "url": "/home",
+        "label": "Main menu",
+        "attributes": { "id": "sidebar", "class": "my-sidebar", "data-open": true, "hidden": false },
+        "groups": {
+            "Work": [
+                { "label": "Home", "url": "/", "icon": "house-outline", "active": true },
+                { "label": "Calibrate", "url": "/calibrate", "icon": "target-outline", "active": false }
+            ],
+            "System & <more>": [
+                { "label": "Settings", "url": "/settings?a=1&b=2", "icon": "/images/it's-mine.svg" }
+            ]
+        },
+        "footerTitle": "Unit 005",
+        "footerDetail": "v5.6.0",
+        "footerStatus": "Developer Mode",
+        "actions": [
+            { "label": "Send feedback", "icon": "feedback-outline", "attributes": { "aria-haspopup": "dialog", "class": "extra", "data-x": true } },
+            { "label": "Shut down", "icon": "power-button-outline", "url": "/power" },
+            { "label": "Empty url", "icon": "setting-outline", "url": "" }
+        ]
+    } },
+    { "component": "Addons\\Icf02\\Sidebar", "props": {
+        "logo": "/logo.svg",
+        "groups": [[{ "label": "Home", "url": "/" }], [{ "label": "Help", "url": "/help" }]],
+        "footerDetail": "v5.6.0"
+    } },
+    { "component": "Addons\\Icf02\\Sidebar", "props": {
+        "logo": "/logo.svg",
+        "groups": { "": [{ "label": "Home", "url": "/" }] },
+        "footerStatus": "New Update Available"
+    } },
+    { "component": "Addons\\Icf02\\Sidebar", "props": {
+        "logo": "/logo.svg",
+        "groups": { "Work": [{ "label": "Home", "url": "/" }] },
+        "actions": [{ "label": "Shut down", "icon": "power-button-outline" }]
+    } },
+    { "component": "Addons\\Icf02\\Sidebar", "props": { "logo": "/logo.svg", "groups": {} } },
+    { "component": "Addons\\Icf02\\Sidebar", "props": { "logo": "/logo.svg", "groups": [] } },
+    { "component": "Addons\\Icf02\\Sidebar", "props": { "logo": "", "groups": { "Work": [{ "label": "Home", "url": "/" }] } } },
+    { "component": "Addons\\Icf02\\Sidebar", "props": { "logo": "/logo.svg", "title": "", "groups": { "Work": [{ "label": "Home", "url": "/" }] } } },
+    { "component": "Addons\\Icf02\\Sidebar", "props": { "logo": "/logo.svg", "groups": { "Work": [{ "label": "Home", "url": "/" }] }, "actions": "none" } },
+    { "component": "Addons\\Icf02\\Sidebar", "props": { "logo": "/logo.svg", "groups": { "Work": [] } } },
+    { "component": "Addons\\Icf02\\Sidebar", "props": { "logo": "/logo.svg", "groups": { "Work": "Home" } } },
+    { "component": "Addons\\Icf02\\Sidebar", "props": { "logo": "/logo.svg", "groups": { "Work": [{ "url": "/" }] } } },
+    { "component": "Addons\\Icf02\\Sidebar", "props": { "logo": "/logo.svg", "groups": { "Work": ["Home"] } } },
+    { "component": "Addons\\Icf02\\Sidebar", "props": { "logo": "/logo.svg", "groups": { "Work": [{ "label": "Home", "url": "" }] } } },
+    { "component": "Addons\\Icf02\\Sidebar", "props": { "logo": "/logo.svg", "groups": { "Work": [{ "label": "Home", "url": "/", "badge": 3 }] } } },
+    { "component": "Addons\\Icf02\\Sidebar", "props": { "logo": "/logo.svg", "groups": { "Work": [{ "label": "Home", "url": "/" }] }, "actions": [{ "label": "No icon" }] } },
+    { "component": "Addons\\Icf02\\Sidebar", "props": { "logo": "/logo.svg", "groups": { "Work": [{ "label": "Home", "url": "/" }] }, "actions": ["Shut down"] } },
+    { "component": "Addons\\Icf02\\Sidebar", "props": { "logo": "/logo.svg", "groups": { "Work": [{ "label": "Home", "url": "/" }] }, "actions": [{ "label": "Off", "icon": "power-button-outline", "target": "_blank" }] } }
+]

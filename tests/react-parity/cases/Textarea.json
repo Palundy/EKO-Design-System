@@ -1,0 +1,11 @@
+[
+    { "component": "Fields\\Textarea", "props": { "label": "Message", "name": "message" } },
+    { "component": "Fields\\Textarea", "props": { "label": "Message", "name": "message", "placeholder": "Your question", "info": "Max. 500 characters.", "required": true } },
+    { "component": "Fields\\Textarea", "props": { "label": "Message", "name": "message", "state": "error", "info": "Please fill in this field." } },
+    { "component": "Fields\\Textarea", "props": { "label": "Message", "name": "message", "state": "success", "value": "Thanks" } },
+    { "component": "Fields\\Textarea", "props": { "label": "Message", "id": "msg", "name": "message", "state": "disabled", "value": "Line 1\nLine 2" } },
+    { "component": "Fields\\Textarea", "props": { "label": "Attrs", "name": "attrs", "attributes": { "maxlength": 500, "rows": 4, "class": "my-textarea", "spellcheck": "false" } } },
+    { "component": "Fields\\Textarea", "props": { "label": "<b>Esc</b> & 'x'", "name": "esc", "value": "<p>& \"text\"</p>", "placeholder": "<a>" } },
+    { "component": "Fields\\Textarea", "props": { "label": "Bad", "name": "bad", "state": "busy" } },
+    { "component": "Fields\\Textarea", "props": { "label": "No id" } }
+]

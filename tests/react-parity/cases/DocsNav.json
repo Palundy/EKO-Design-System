@@ -1,0 +1,38 @@
+[
+    { "component": "Navigation\\DocsNav", "props": {
+        "logo": "/images/eko-q.svg",
+        "title": "Dev handoff · EKO Library 2027",
+        "items": [
+            { "label": "Getting started", "url": "#s1", "number": "1.0", "items": [
+                { "label": "How to use", "url": "#s1-1", "number": "1.1" },
+                { "label": "Files", "url": "#s1-2", "number": "1.2", "active": true }
+            ] },
+            { "label": "Tokens", "url": "#s2", "number": 2 },
+            { "label": "Button", "url": "#s3", "number": "3.0", "open": false, "items": [
+                { "label": "States", "url": "#s3-1" }
+            ] }
+        ],
+        "metadata": { "Source": "EKO Library 2027 (Figma)", "Contact": { "text": "design@eko-instruments.com", "url": "mailto:design@eko-instruments.com" } }
+    } },
+    { "component": "Navigation\\DocsNav", "props": { "items": [ { "label": "Only", "url": "/only", "active": true, "items": [] } ], "metadata": ["v04 · 30 Nov 2026", { "text": "Source", "url": "" }, { "text": "Link", "url": "https://example.com" }] } },
+    { "component": "Navigation\\DocsNav", "props": { "items": [ { "label": "A", "url": "#a", "open": null, "items": [ { "label": "A1", "url": "#a1" } ] } ], "search": false, "collapseAll": false, "scrollSpy": false, "label": "Inhoud", "id": "nav-2", "searchPlaceholder": "Zoek" } },
+    { "component": "Navigation\\DocsNav", "props": { "items": [ { "label": "A", "url": "#a", "items": null } ], "logo": "/logo.svg", "logoAlt": "EKO Q", "url": "/home", "attributes": { "class": "my-nav", "data-empty-text": "Nothing for “{query}”.", "data-flag": true, "data-off": false, "hidden": null } } },
+    { "component": "Navigation\\DocsNav", "props": { "items": [ { "label": "A", "url": "#a" } ], "title": "Title only", "attributes": { "class": "", "id": "own-id" } } },
+    { "component": "Navigation\\DocsNav", "props": { "items": [ { "label": "<A> & 'B'", "url": "#a\"b", "number": "<1>" } ], "metadata": { "<Label>": "<Value> & 'x'" }, "label": "It's \"here\"" } },
+    { "component": "Navigation\\DocsNav", "props": { "items": [] } },
+    { "component": "Navigation\\DocsNav", "props": { "items": null } },
+    { "component": "Navigation\\DocsNav", "props": { "items": [ { "label": "A", "url": "#a" } ], "id": "" } },
+    { "component": "Navigation\\DocsNav", "props": { "items": [ { "label": "A", "url": "#a" } ], "metadata": null } },
+    { "component": "Navigation\\DocsNav", "props": { "items": [ { "label": "A", "url": "#a" } ], "metadata": "v1" } },
+    { "component": "Navigation\\DocsNav", "props": { "items": [ { "url": "#a" } ] } },
+    { "component": "Navigation\\DocsNav", "props": { "items": [ "Just text" ] } },
+    { "component": "Navigation\\DocsNav", "props": { "items": [ { "label": "A", "url": "" } ] } },
+    { "component": "Navigation\\DocsNav", "props": { "items": [ { "label": "A", "url": "#a", "icon": "x" } ] } },
+    { "component": "Navigation\\DocsNav", "props": { "items": [ { "label": "A", "url": "#a", "items": "B" } ] } },
+    { "component": "Navigation\\DocsNav", "props": { "items": [ { "label": "A", "url": "#a", "items": [ { "label": "A1", "url": "#a1", "open": false } ] } ] } },
+    { "component": "Navigation\\DocsNav", "props": { "items": [ { "label": "A", "url": "#a", "items": [ { "label": "A1" } ] } ] } },
+    { "component": "Navigation\\DocsNav", "props": { "items": [ { "label": "A", "url": "#a" } ], "metadata": { "Version": "" } } },
+    { "component": "Navigation\\DocsNav", "props": { "items": [ { "label": "A", "url": "#a" } ], "metadata": [ { "url": "/x" } ] } },
+    { "component": "Navigation\\DocsNav", "props": { "items": [ { "label": "A", "url": "#a" } ], "metadata": [ { "text": "x", "href": "/x" } ] } },
+    { "component": "Navigation\\DocsNav", "props": { "items": [ { "label": "A", "url": "#a" }, { "label": "B" } ], "metadata": [ "" ] } }
+]

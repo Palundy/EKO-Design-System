@@ -1,0 +1,73 @@
+[
+    { "component": "Addons\\EkoQ\\Table", "props": { "columns": { "name": "Sensor Name" } } },
+    { "component": "Addons\\EkoQ\\Table", "props": {
+        "columns": {
+            "name": "Sensor Name",
+            "model": "Sensor Model",
+            "altitude": { "label": "Altitude", "type": "number" },
+            "serial": { "label": "Serial", "type": "text", "sortable": true },
+            "actions": { "label": "Actions", "sortable": false }
+        },
+        "rows": [
+            { "name": { "text": "Sensor 2 East", "url": "/sensors/2" }, "model": "MS-80SH", "altitude": "86 m", "serial": "S2",
+              "actions": { "actions": [
+                  { "label": "Sensor information", "icon": "info-outline", "url": "/sensors/2" },
+                  { "label": "Delete", "icon": "trash-outline", "attributes": { "class": "danger", "data-id": 2, "aria-haspopup": "dialog" } }
+              ] } },
+            { "name": { "text": "Sensor 10 North", "url": "/sensors/10" }, "model": "MS-60", "altitude": { "text": "1,284 m", "sort": 1284 } },
+            { "name": "Sensor 34 <Southeast>", "model": null, "altitude": "", "serial": 34 }
+        ],
+        "sort": "name",
+        "label": "Sensors",
+        "id": "sensors",
+        "attributes": { "class": "my-table", "data-x": true, "hidden": false }
+    } },
+    { "component": "Addons\\EkoQ\\Table", "props": {
+        "columns": { "name": "Name", "latitude": "Latitude" },
+        "rows": [
+            { "name": "Gamma", "latitude": { "text": "34.1° N", "sort": 34.1 } },
+            { "name": "Beta", "latitude": { "text": "12.5° N", "sort": 12.5 } },
+            { "name": "Alpha", "latitude": { "text": "3.2° S", "sort": -3.2 } }
+        ],
+        "sort": "latitude",
+        "sortDirection": "descending"
+    } },
+    { "component": "Addons\\EkoQ\\Table", "props": {
+        "columns": ["Name", "City"],
+        "rows": [["Alpha", "Delft"], ["Beta"], []],
+        "sort": 0
+    } },
+    { "component": "Addons\\EkoQ\\Table", "props": {
+        "columns": { "name": "Name", "info": { "label": "Info", "sortable": false } },
+        "rows": [
+            { "name": { "html": "<strong>Alpha</strong> & co" }, "info": { "html": "<em>linked</em>", "url": "/alpha", "actions": [{ "label": "Info", "icon": "info-outline" }] } },
+            { "name": { "html": "<em>Beta</em>", "actions": [{ "label": "Edit", "icon": "pen-outline", "url": "/beta?a=1&b=2", "attributes": { "class": "edit", "data-on": true, "data-off": false } }] }, "info": { "text": "" } },
+            { "name": { "text": "Gamma", "sort": "" }, "info": { "actions": [] } }
+        ],
+        "sort": "name"
+    } },
+    { "component": "Addons\\EkoQ\\Table", "props": { "columns": { "name": "Name", "city": "City" }, "rows": [], "emptyText": "Nothing <here> yet" } },
+    { "component": "Addons\\EkoQ\\Table", "props": { "columns": { "name": "Name" }, "emptyText": null } },
+    { "component": "Addons\\EkoQ\\Table", "props": { "columns": { "name": "Name" }, "emptyText": "" } },
+    { "component": "Addons\\EkoQ\\Table", "props": { "columns": { "name": "Name", "city": "City" }, "emptyHtml": "No open orders. Create one with <a class=\"link\" href=\"/order\">New order</a>." } },
+    { "component": "Addons\\EkoQ\\Table", "props": { "columns": { "name": "Name" }, "emptyHtml": "", "attributes": { "class": "" }, "label": "", "id": "" } },
+    { "component": "Addons\\EkoQ\\Table", "props": { "columns": {} } },
+    { "component": "Addons\\EkoQ\\Table", "props": { "columns": [] } },
+    { "component": "Addons\\EkoQ\\Table", "props": { "columns": { "name": { "label": "Name", "width": 100 } } } },
+    { "component": "Addons\\EkoQ\\Table", "props": { "columns": { "name": { "sortable": false } } } },
+    { "component": "Addons\\EkoQ\\Table", "props": { "columns": { "name": "" } } },
+    { "component": "Addons\\EkoQ\\Table", "props": { "columns": { "name": { "label": ["Name"] } } } },
+    { "component": "Addons\\EkoQ\\Table", "props": { "columns": { "name": { "label": "Name", "type": "date" } } } },
+    { "component": "Addons\\EkoQ\\Table", "props": { "columns": { "name": "Name" }, "sortDirection": "up" } },
+    { "component": "Addons\\EkoQ\\Table", "props": { "columns": { "name": "Name" }, "sort": "city" } },
+    { "component": "Addons\\EkoQ\\Table", "props": { "columns": { "name": { "label": "Name", "sortable": false } }, "sort": "name" } },
+    { "component": "Addons\\EkoQ\\Table", "props": { "columns": { "name": "Name" }, "rows": "none" } },
+    { "component": "Addons\\EkoQ\\Table", "props": { "columns": { "name": "Name" }, "rows": ["Alpha"] } },
+    { "component": "Addons\\EkoQ\\Table", "props": { "columns": { "name": "Name" }, "rows": [{ "city": "Delft" }] } },
+    { "component": "Addons\\EkoQ\\Table", "props": { "columns": { "name": "Name" }, "rows": [{ "name": { "label": "Alpha" } }] } },
+    { "component": "Addons\\EkoQ\\Table", "props": { "columns": { "name": "Name" }, "rows": [{ "name": { "text": "Alpha", "html": "<b>Alpha</b>" } }] } },
+    { "component": "Addons\\EkoQ\\Table", "props": { "columns": { "name": "Name" }, "rows": [{ "name": { "text": "Alpha", "actions": "edit" } }] } },
+    { "component": "Addons\\EkoQ\\Table", "props": { "columns": { "name": "Name" }, "rows": [{ "name": { "actions": [{ "label": "Edit" }] } }] } },
+    { "component": "Addons\\EkoQ\\Table", "props": { "columns": { "name": "Name" }, "rows": [{ "name": { "actions": ["Edit"] } }] } },
+    { "component": "Addons\\EkoQ\\Table", "props": { "columns": { "name": "Name" }, "rows": [{ "name": { "actions": [{ "label": "Edit", "icon": "pen-outline", "target": "_blank" }] } }] } }
+]

@@ -1,0 +1,11 @@
+[
+    { "component": "Toggles\\Checkbox", "props": { "label": "Send me the newsletter" } },
+    { "component": "Toggles\\Checkbox", "props": { "label": "Newsletter", "name": "newsletter", "value": "yes", "checked": true, "id": "nl" } },
+    { "component": "Toggles\\Checkbox", "props": { "label": "Off", "disabled": true, "checked": true, "value": 3 } },
+    { "component": "Toggles\\Checkbox", "props": { "label": "Empty parts", "name": "", "id": "", "value": "" } },
+    { "component": "Toggles\\Checkbox", "props": { "label": "Attrs", "attributes": { "class": "own", "aria-describedby": "hint", "data-flag": true, "data-off": false, "required": true } } },
+    { "component": "Toggles\\Checkbox", "props": { "label": "Attr checked", "attributes": { "class": "", "checked": true } } },
+    { "component": "Toggles\\Checkbox", "props": { "label": "<b>Tom</b> & 'Jerry'", "name": "a\"b" } },
+    { "component": "Toggles\\Checkbox", "props": { "label": "" } },
+    { "component": "Toggles\\Checkbox", "props": { "label": null } }
+]
