@@ -229,6 +229,8 @@ class DesignSystem {
      * Builds the `<script>` tags the components need (`assets/js/dropdowns.js`, for `Fields\Dropdown`,
      * `assets/js/datefields.js`, for `Fields\DateField` and `Fields\DateRange`, and `assets/js/docs-nav.js`,
      * for `Navigation\DocsNav`), followed by those of every enabled addon.
+     * The scripts load as ES modules (`type="module"`, which also defers them until the page has been parsed),
+     * so they can import the per-component modules in `assets/js/components/`.
      *
      * @return string
      * The tags' HTML, one per line.
@@ -243,7 +245,7 @@ class DesignSystem {
 
         $tags = [];
         foreach ($paths as $path) {
-            $tags[] = '<script src="' . self::escape(self::url($path)) . '" defer></script>';
+            $tags[] = '<script type="module" src="' . self::escape(self::url($path)) . '"></script>';
         }
         return implode("\n", $tags);
     }

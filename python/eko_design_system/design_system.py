@@ -233,6 +233,8 @@ class DesignSystem:
         Build the `<script>` tags the components need (`assets/js/dropdowns.js`, for `fields.Dropdown`,
         `assets/js/datefields.js`, for `fields.DateField` and `fields.DateRange`, and `assets/js/docs-nav.js`,
         for `navigation.DocsNav`), followed by those of every enabled addon.
+        The scripts load as ES modules (`type="module"`, which also defers them until the page has been parsed),
+        so they can import the per-component modules in `assets/js/components/`.
 
         ### Returns
         - `str`: The tags' HTML, one per line.
@@ -242,7 +244,7 @@ class DesignSystem:
             paths += [addon.path(file) for file in addon.SCRIPTS]
 
         return "\n".join(
-            "<script src=\"" + DesignSystem._escape(DesignSystem.url(path)) + "\" defer></script>"
+            "<script type=\"module\" src=\"" + DesignSystem._escape(DesignSystem.url(path)) + "\"></script>"
             for path in paths
         )
 

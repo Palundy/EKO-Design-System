@@ -3,6 +3,7 @@
     "version": "0.8.0",
     "description": "The design system for alignment with EKO Instruments branding and visual identity.",
     "private": true,
+    "type": "module",
     "license": "UNLICENSED",
     "author": "Palau van Helden",
     "homepage": "https://eko-instruments.com",
